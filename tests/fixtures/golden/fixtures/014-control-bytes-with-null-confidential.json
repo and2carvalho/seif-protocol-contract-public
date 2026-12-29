@@ -1,0 +1,19 @@
+{
+  "description": "Slot 4: NUL byte embedded in content, confidential, base64",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "YmVmb3JlAGFmdGVy",
+    "content_encoding": "base64",
+    "content_type": "application/octet-stream",
+    "kind": "evidence_frame",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_014"
+  },
+  "expected": {
+    "canonical_hash": "5afc7c696243fef61ae20e684a8b9164ffd8369828b66a7b6b28cac502a86a15",
+    "signature": "55932736f67dcf80e75e5a074f1dcdc9bdf5b5d7c4461c71493e75ce99a8b54834e186cabc96437a8e330004249c2f59a03618ec75dfdbcc8a9bbf99b220cd0b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "014-control-bytes-with-null-confidential"
+}

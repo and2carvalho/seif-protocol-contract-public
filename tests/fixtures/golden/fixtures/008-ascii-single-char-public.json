@@ -1,0 +1,19 @@
+{
+  "description": "Slot 2: single ASCII char 'a', public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "a",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_008"
+  },
+  "expected": {
+    "canonical_hash": "5833dbcb6b778b2d29f7ad3ece225b1189229a94af9fde99bc91e634268fc211",
+    "signature": "014ad0fc84a13d0e42df318c07608872086c086ef2060fbaf148a78f7556791b66aed72af162ea79597f7db250f9318a81905c71f5c727ae64129e420635d20d",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "008-ascii-single-char-public"
+}

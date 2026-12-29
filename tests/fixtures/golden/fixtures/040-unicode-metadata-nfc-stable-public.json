@@ -1,0 +1,23 @@
+{
+  "description": "Slot 10: metadata with pre-composed NFC accented chars, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "unicode-metadata-test-4\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "module",
+    "metadata": {
+      "cafe": "café",
+      "naive": "naïve",
+      "resume": "résumé"
+    },
+    "workspace_id": "ws_test_fixture_040"
+  },
+  "expected": {
+    "canonical_hash": "b61a4b451010d08a56b4950801749f58d122df44b7723623b5b8351a24372894",
+    "signature": "cfe0cf7f46639fa9204972a0db9aaa0801d1872da8654b6472acaa05c1c1e5607011a9173d1792bb4f1878a9b513c6926a20911d182cc4a0a5857245db04de04",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "040-unicode-metadata-nfc-stable-public"
+}

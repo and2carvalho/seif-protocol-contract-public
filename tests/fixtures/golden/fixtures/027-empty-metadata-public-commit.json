@@ -1,0 +1,19 @@
+{
+  "description": "Slot 7: empty metadata {} with commit kind, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "commit message\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "commit",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_027"
+  },
+  "expected": {
+    "canonical_hash": "bf4c7520fd7657c0ad9468b60a2a15538d0b4d2f5e0dcc859fe45a6f830a338d",
+    "signature": "bfb2d376a82db821751b8a479cb5dd885601f45fb2de22b816c11c5729956077d69781c0989c9afee04529dc6321e831524ede6667ac6b9ef1ea40ca1d4faf05",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "027-empty-metadata-public-commit"
+}

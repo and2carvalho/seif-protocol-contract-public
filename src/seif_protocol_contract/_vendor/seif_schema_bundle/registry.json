@@ -1,0 +1,90 @@
+{
+  "protocol": "SEIF-SCHEMA-REGISTRY-v1",
+  "envelope_contract": "SEIF-ENVELOPE-v1.1",
+  "description": "Manifest of every first-class SEIF artifact type. Single source of truth for Go/Python/TS. State is always in volatile frontmatter; body encoding is declared per type.",
+  "body_encodings": [
+    "application/json",
+    "text/markdown"
+  ],
+  "types": [
+    {
+      "name": "memo",
+      "protocol": "SEIF-MEMO-v1",
+      "body": "text/markdown",
+      "schema": "types/memo.schema.json",
+      "store_glob": ".seif/memos/DESIGN-MEMO-*.md",
+      "derived_indexes": [
+        "coherence-graph node"
+      ],
+      "note": "Prose artifact. Metadata (constrained_by, status) moves ONTO the memo frontmatter; the coherence-graph becomes a derived edge index, not the home of the metadata."
+    },
+    {
+      "name": "cycle",
+      "protocol": "SEIF-CYCLE-v1",
+      "body": "application/json",
+      "schema": "types/cycle.schema.json",
+      "store_glob": ".seif/cycles/*.seif",
+      "derived_indexes": [
+        "filename suffix -OPEN/-SEALED",
+        "active-cycle[-track].json pointer"
+      ],
+      "note": "status is authoritative in volatile frontmatter (OPEN|MEDITATING|PARKED|SEALED|UNKNOWN). Filename suffix remains -OPEN for OPEN/MEDITATING/PARKED and -SEALED for SEALED; active-cycle pointer is cleared while PARKED."
+    },
+    {
+      "name": "session",
+      "protocol": "SEIF-SESSION-v1",
+      "body": "application/json",
+      "schema": "types/session.schema.json",
+      "store_glob": ".seif/sessions/session-*.seif",
+      "derived_indexes": [],
+      "note": "Reference model: status + updated_at already live as volatile frontmatter (c282). All other types converge to this shape."
+    },
+    {
+      "name": "pending",
+      "protocol": "SEIF-PENDING-v1",
+      "body": "application/json",
+      "schema": "types/pending.schema.json",
+      "store_glob": ".seif/modules/pending/pending-*.seif",
+      "derived_indexes": [
+        "host registry ~/.seif/registry.json"
+      ],
+      "note": "resolution.status is promoted to a volatile frontmatter `status` (open|consumed|quarantined); body keeps resolution detail."
+    },
+    {
+      "name": "seed",
+      "protocol": "SEIF-SEED-v3",
+      "body": "application/json",
+      "schema": "types/seed.schema.json",
+      "store_glob": ".seif/seeds/SEED-*.seif",
+      "derived_indexes": [
+        ".consumed_at sidecar (NOTIFIER, not store)",
+        "daemon inbox bus"
+      ],
+      "supersedes": "SEIF-SEED-v2 (plain JSON — violated INV-ENVELOPE-V1)",
+      "note": "Now an envelope. `consumed`/`consumed_at` become volatile frontmatter; the sidecar + bus remain as derived ACK optimizations."
+    },
+    {
+      "name": "memory",
+      "protocol": "SEIF-MEMORY-v1",
+      "body": "text/markdown",
+      "schema": "types/memory.schema.json",
+      "store_glob": ".seif/memory/*.md",
+      "derived_indexes": [
+        "MEMORY.md section index",
+        "related [[wiki]] graph"
+      ],
+      "note": "Already prose+frontmatter; formalized onto the same envelope contract with content_type text/markdown."
+    },
+    {
+      "name": "knowledge",
+      "protocol": "SEIF-KNOWLEDGE-v1",
+      "body": "application/json",
+      "schema": "types/knowledge.schema.json",
+      "store_glob": ".seif/knowledge/*.seif",
+      "derived_indexes": [
+        "mapper.json registration"
+      ],
+      "note": "Ingested knowledge units with JSON semantic body (Go KnowledgeUnit). content_type omitted (= application/json) for hash compat."
+    }
+  ]
+}

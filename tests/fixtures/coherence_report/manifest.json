@@ -1,0 +1,14 @@
+{
+  "fixtures": [
+    "001-workspace-clean-no-findings.json",
+    "002-workspace-dangling-reference.json",
+    "003-workspace-mixed-severity.json",
+    "004-error-response-422-scope-invalid.json"
+  ],
+  "generated_at": "2026-05-27T13:41:37Z",
+  "protocol_id": "SEIF-COHERENCE-REPORT-v1",
+  "reference_module": "seif_protocol_contract.coherence_report_v1",
+  "schema_id": "https://seifprotocol.com/schemas/SEIF-COHERENCE-REPORT-v1.json",
+  "scope": "signed_body_excluding_engine_signature_and_transparency_log",
+  "spec_version": "coherence-report-v1"
+}

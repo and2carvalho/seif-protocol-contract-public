@@ -1,0 +1,12 @@
+{
+  "schema": "seif.object-resolution.v1",
+  "ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "resource",
+    "id": "asset.fixture-1",
+    "scope": {"kind": "project", "id": "project:fixture"},
+    "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "status": "known",
+  "resolved": {"digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"}
+}

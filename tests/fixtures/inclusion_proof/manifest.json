@@ -1,0 +1,15 @@
+{
+  "accept_media_type": "application/vnd.seif.inclusion-proof.v1+json",
+  "fixtures": [
+    "001-anchored-small-tree.json",
+    "002-anchored-leaf-zero-singleton.json",
+    "003-pending-not-yet-anchored.json",
+    "004-error-422-entry-not-found.json"
+  ],
+  "generated_at": "2026-05-27T16:12:07Z",
+  "protocol_id": "SEIF-INCLUSION-PROOF-v1",
+  "reference_module": "seif_protocol_contract.inclusion_proof_v1",
+  "schema_id": "https://seifprotocol.com/schemas/SEIF-INCLUSION-PROOF-v1.json",
+  "scope": "envelope_canonical_bytes_plus_sth_payload_bytes",
+  "spec_version": "inclusion-proof-v1"
+}

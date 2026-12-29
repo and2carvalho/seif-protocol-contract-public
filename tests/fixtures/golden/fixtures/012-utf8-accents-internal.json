@@ -1,0 +1,21 @@
+{
+  "description": "Slot 3: Latin-with-diacritics (Portuguese), internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "André Carvalho — coração\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "module",
+    "metadata": {
+      "locale": "pt-BR"
+    },
+    "workspace_id": "ws_test_fixture_012"
+  },
+  "expected": {
+    "canonical_hash": "911424f7652b3a302add5449c3028367fbf4a7162fd3ce0fdbe8c3067a506b43",
+    "signature": "08cd706d562050aa24f3623fca359766bce78e8284be3e808245f8cd8f4fc30b1f5d04f8538f5e57c70e6033d5ec2da9b169dfbe5f70fbb53ed61e08d8f4a60a",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "012-utf8-accents-internal"
+}

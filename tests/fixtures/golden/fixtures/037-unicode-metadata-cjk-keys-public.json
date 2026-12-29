@@ -1,0 +1,22 @@
+{
+  "description": "Slot 10: unicode CJK keys + values in metadata, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "unicode-metadata-test-1\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {
+      "名前": "André",
+      "言語": "ja"
+    },
+    "workspace_id": "ws_test_fixture_037"
+  },
+  "expected": {
+    "canonical_hash": "edfe1f6f8213b282bed6ed5e61afa3f5e96711c825bb350e953f655f9f509a69",
+    "signature": "7abf90b61e33c754ba06290d9ed52d811155f60a822cb5afb101e423e128576f172fb52db46feda89090abd464026af6ce532899cd212d333f251a67a1daab0b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "037-unicode-metadata-cjk-keys-public"
+}

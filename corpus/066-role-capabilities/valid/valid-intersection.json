@@ -1,0 +1,37 @@
+{
+  "id": "valid-intersection",
+  "kind": "inheritance",
+  "expected": "valid",
+  "parent_effective": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "a/b",
+          "c/d"
+        ]
+      }
+    }
+  ],
+  "child_role": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "c/d",
+          "e/f"
+        ]
+      }
+    }
+  ],
+  "child_effective": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "c/d"
+        ]
+      }
+    }
+  ]
+}

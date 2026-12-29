@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: PUBLIC
+instruction: "Golden corpus fixture: ASCII body payload."
+---
+{"status":"DRAFT","tags":["alpha","beta"],"title":"Hello SEIF"}

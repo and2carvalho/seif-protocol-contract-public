@@ -1,0 +1,19 @@
+{
+  "description": "Slot 11: commit kind, public, longer commit message",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "feat: add canonical hash parity corpus\n\nSpans 11 input slots from consumer schema. Used by Go CLI for byte-parity.\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "commit",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_046"
+  },
+  "expected": {
+    "canonical_hash": "5f48fd7a2cc5503e2216a0d8012087862dd022089fe9fac3c1fee480c613d4b6",
+    "signature": "43c3ce4dbba860f771a51ec9c16a9b6598607991b9347c51348d15323a378250a012ad06edc686189f06e59ebdc97612b305bbffeb23b060ded9cb91def55a0f",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "046-round-commit-public-empty-meta"
+}

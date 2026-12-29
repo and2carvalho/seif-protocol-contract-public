@@ -1,0 +1,8 @@
+{
+  "schema": "seif.typed-relation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "package", "id": "package:app", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "predicate": "depends-on",
+  "target": {"schema": "seif.object-ref.v1", "kind": "package", "id": "package:runtime", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "scope": {"schema": "seif.object-ref.v1", "kind": "workspace", "id": "workspace:fixture", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "access_condition": {"state": "requires-evaluation", "authority_contract": "read-grant"}
+}

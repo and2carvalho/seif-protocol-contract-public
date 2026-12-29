@@ -1,0 +1,9 @@
+{
+  "name": "010-classification-confidential",
+  "description": "CONFIDENTIAL classification level",
+  "input_file": "010-classification-confidential.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "a55b70963b590379bd86934b9385b0ecbb1224a3cc05b835df9bae34a3ef61eb"
+  }
+}

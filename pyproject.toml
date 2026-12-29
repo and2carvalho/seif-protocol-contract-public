@@ -1,0 +1,98 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seif-protocol-contract"
+version = "0.0.1"
+description = "SEIF wire protocol spec + conformance test suite (D6, Phase A)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "André Cunha Antero de Carvalho" },
+]
+keywords = ["seif", "provenance", "protocol", "contract-tests"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    "requests>=2.31",
+    "pytest>=7.4",
+    "PyYAML>=6.0",
+    "rfc8785>=0.1.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "cryptography>=44",
+    "jsonschema>=4.18",
+    "pytest-cov>=4.1",
+    "pytest-xdist>=3.5",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/and2carvalho/seif-protocol-contract-public"
+Repository = "https://github.com/and2carvalho/seif-protocol-contract-public"
+"Decision file" = "https://github.com/and2carvalho/seif-workspace-meta/blob/main/DESIGN-MEMO-2026-05-15-product-architecture.md"
+
+[tool.setuptools]
+packages = [
+    "seif_protocol_contract",
+    "seif_protocol_contract.tests",
+    "seif_protocol_contract.tests.fixtures",
+    "seif_protocol_contract.tests.client",
+    "seif_protocol_contract.tests.client.cli",
+    "seif_protocol_contract.tests.client.skill",
+    "seif_protocol_contract.tests.client.fixtures",
+    "seif_protocol_contract.tests.server",
+]
+
+[tool.setuptools.package-dir]
+"seif_protocol_contract" = "src/seif_protocol_contract"
+"seif_protocol_contract.tests" = "tests"
+"seif_protocol_contract.tests.fixtures" = "tests/fixtures"
+"seif_protocol_contract.tests.client" = "tests/client"
+"seif_protocol_contract.tests.client.cli" = "tests/client/cli"
+"seif_protocol_contract.tests.client.skill" = "tests/client/skill"
+"seif_protocol_contract.tests.client.fixtures" = "tests/client/fixtures"
+"seif_protocol_contract.tests.server" = "tests/server"
+
+[tool.setuptools.package-data]
+seif_protocol_contract = [
+    "_vendor/*.json",
+    "_vendor/seif_schema_bundle/*.json",
+    "_vendor/seif_schema_bundle/*.md",
+    "_vendor/seif_schema_bundle/types/*.json",
+]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--strict-config",
+]
+markers = [
+    "server: tests against a live server (require SEIF_CONTRACT_BASE_URL env)",
+    "client_cli: tests exercising the seif CLI as client",
+    "client_skill: tests exercising the seif-provenance SKILL.md flow",
+    "needs_oauth: requires OAuth-issued session token (skipped if not configured)",
+    "needs_api_key: requires API-key auth (skipped if not configured)",
+    "needs_magic_link: requires magic-link infrastructure (skipped if not configured)",
+    "needs_cli: requires `seif` CLI binary invokable (SEIF_CLI_BIN; auto-skipped if absent)",
+    "needs_skill: requires SEIF_SKILL_PATH pointing at a readable SKILL.md (auto-skipped if absent)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

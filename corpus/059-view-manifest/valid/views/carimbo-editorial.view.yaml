@@ -1,0 +1,215 @@
+# Carimbó, read only, existing sources only. Carimbó is a langchain-seif
+# project: its team, agents, tools and sources come from the project graph
+# that langchain-seif emits today (projeto grafo --json, 578c2d6,
+# langchain-seif.project-graph.v1), and its SEIF state from the local read
+# model (seif inspect, seif.inspect.v2; seif graph, seif.graph.v1). Unlike the
+# lab console it has a side inspector, tabs, a project variable, a node table
+# with transforms and the operations the project's inspect response lists.
+# Coverage, indicators and approvals have no published source type yet, so
+# the view shows no panel for them; a text panel says so.
+schema: seif.view.v1
+id: carimbo.editorial
+version: 1
+title: Carimbó · projeto editorial
+description: >-
+  Somente leitura. Mostra a equipe, os agentes e as ferramentas do projeto
+  Carimbó como o langchain-seif os registra, e o estado SEIF do projeto com
+  evidências, incógnitas e operações listadas pela própria fonte.
+compat:
+  renderer: 1.0.0
+  components:
+    resource-graph: 1.0.0
+    table: 1.0.0
+    text: 1.0.0
+    inspector: 1.0.0
+    evidence-viewer: 1.0.0
+    operation-launcher: 1.0.0
+    resource-tree: 1.0.0
+project:
+  ref: project:lcs:carimbo
+provenance:
+  producer: langchain-seif-studio
+  producer_version: 0.1.0
+  source_revision: 578c2d6
+  generated_at: "2026-12-05T12:00:00Z"
+perspectives:
+  - id: editorial
+    title: Projeto editorial
+    views: [project, environment]
+variables:
+  - id: project
+    type: project
+    label: Projeto
+    default: project:lcs:carimbo
+sources:
+  graph:
+    type: langchain-seif.project-graph.v1
+    binding: carimbo-lcs
+    params:
+      max_nodes: 500
+  project:
+    type: seif.inspect.v2
+    binding: local-seif
+    params:
+      ref: {var: project}
+  environment:
+    type: seif.graph.v1
+    binding: local-seif
+    params:
+      scope: project:lcs:carimbo
+      level: project
+      depth: 3
+views:
+  - id: project
+    title: Projeto
+    layout:
+      columns: 24
+      regions:
+        - {id: main, role: main}
+        - {id: side, role: side, title: Inspector}
+      tabs:
+        - {id: team, title: Equipe}
+        - {id: evidence, title: Evidências}
+        - {id: unknowns, title: Incógnitas}
+      items:
+        - {panel: team-graph, region: main, tab: team, col: 0, row: 0, width: 24, height: 9}
+        - {panel: team-nodes, region: main, tab: team, col: 0, row: 9, width: 14, height: 6}
+        - {panel: scope-note, region: main, tab: team, col: 14, row: 9, width: 10, height: 6}
+        - {panel: project-evidence, region: main, tab: evidence, col: 0, row: 0, width: 24, height: 10}
+        - {panel: project-unknowns, region: main, tab: unknowns, col: 0, row: 0, width: 12, height: 8}
+        - {panel: environment-unknowns, region: main, tab: unknowns, col: 12, row: 0, width: 12, height: 8}
+        - {panel: project-inspector, region: side, col: 0, row: 0, width: 24, height: 12}
+        - {panel: project-operations, region: side, col: 0, row: 12, width: 24, height: 4}
+  - id: environment
+    title: Ambiente
+    layout:
+      columns: 24
+      items:
+        - {panel: environment-tree, col: 0, row: 0, width: 8, height: 10}
+        - {panel: environment-graph, col: 8, row: 0, width: 16, height: 10}
+panels:
+  - id: team-graph
+    title: Equipe, agentes e ferramentas
+    component: resource-graph
+    version: 1.0.0
+    source: graph
+    output: graph
+    options:
+      layout: radial
+      max_nodes: 500
+  - id: team-nodes
+    title: Recursos do projeto
+    component: table
+    version: 1.0.0
+    source: graph
+    output: nodes
+    transform:
+      - {type: sort, field: kind, order: asc}
+      - {type: limit, count: 200}
+    options:
+      row_key: id
+      columns:
+        - {field: kind, label: Tipo}
+        - {field: label, label: Recurso}
+  - id: scope-note
+    title: O que esta view não mostra
+    component: text
+    version: 1.0.0
+    options:
+      tone: note
+      content: >-
+        Cobertura editorial, indicadores e aprovações ainda não têm source type
+        publicado. Esta view não os mostra nem os estima.
+  - id: project-evidence
+    title: Evidências do projeto
+    component: evidence-viewer
+    version: 1.0.0
+    source: project
+    output: evidence
+    options:
+      mode: summary
+  - id: project-unknowns
+    title: Incógnitas do projeto
+    component: table
+    version: 1.0.0
+    source: project
+    output: unknowns
+    options:
+      row_key: id
+      columns:
+        - {field: id, label: Campo}
+        - {field: label, label: Motivo}
+  - id: environment-unknowns
+    title: Incógnitas do ambiente
+    component: table
+    version: 1.0.0
+    source: environment
+    output: unknowns
+    options:
+      row_key: id
+      columns:
+        - {field: id, label: Recurso}
+        - {field: label, label: Motivo}
+  - id: project-inspector
+    title: Inspector · Carimbó
+    component: inspector
+    version: 1.0.0
+    source: project
+    output: resource
+    options:
+      sections: [identity, state, declared, effective, related, evidence, operations, unknowns]
+  - id: project-operations
+    title: Operações listadas pela fonte
+    component: operation-launcher
+    version: 1.0.0
+    operations: [show-graph, seal-cycle]
+    options:
+      layout: list
+  - id: environment-tree
+    title: Ambiente do projeto
+    component: resource-tree
+    version: 1.0.0
+    source: environment
+    output: tree
+    options:
+      max_depth: 3
+      show_counts: true
+  - id: environment-graph
+    title: Grafo do ambiente
+    component: resource-graph
+    version: 1.0.0
+    source: environment
+    output: graph
+    options:
+      layout: layered
+      max_nodes: 400
+interactions:
+  - id: graph-selects-inspector
+    panel: team-graph
+    trigger: select
+    do: select
+    target: project-inspector
+  - id: nodes-inspect
+    panel: team-nodes
+    trigger: select
+    do: inspect
+    target: project-inspector
+  - id: graph-opens-environment
+    panel: team-graph
+    trigger: activate
+    do: navigate
+    view: environment
+  - id: tree-inspects
+    panel: environment-tree
+    trigger: select
+    do: inspect
+    target: project-inspector
+operations:
+  - id: show-graph
+    label: Mostrar grafo
+    ref: {source: project, id: graph.show}
+  - id: seal-cycle
+    label: Selar ciclo
+    ref: {source: project, id: cycle.seal}
+exposure:
+  evidence: summary

@@ -1,0 +1,5 @@
+{
+  "fixture": "valid/minimal-profile.json",
+  "leading_whitespace_bytes": 1048577,
+  "expected": "reject_before_parse"
+}

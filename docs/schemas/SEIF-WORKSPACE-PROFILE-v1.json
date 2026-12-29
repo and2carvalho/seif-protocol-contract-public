@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-WORKSPACE-PROFILE-v1.json",
+  "title": "SEIF-WORKSPACE-PROFILE-v1",
+  "description": "Workspace flavor preset under profiles/*.json at umbrella root.",
+  "type": "object",
+  "required": ["protocol", "name"],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "SEIF-WORKSPACE-PROFILE-v1"
+    },
+    "_doc": { "type": "string" },
+    "name": { "type": "string", "minLength": 1 },
+    "extends": { "type": "string" },
+    "adapters": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "gate_policy": {
+      "type": "object",
+      "properties": {
+        "coherence": { "type": "string" },
+        "classification_ceiling": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "orchestration": {
+      "type": "string",
+      "enum": ["engine", "hub", "hybrid"]
+    }
+  },
+  "additionalProperties": false
+}

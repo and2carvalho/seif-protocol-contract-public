@@ -1,0 +1,31 @@
+{
+  "id": "072-object-ref-v1",
+  "status": "candidate",
+  "contract": ["seif.object-ref.v1", "seif.object-resolution.v1"],
+  "valid": [
+    "valid/scoped-version.json",
+    "valid/scoped-digest.json",
+    "valid/known-resolution.json",
+    "valid/unknown-resolution.json"
+  ],
+  "invalid": [
+    "invalid/missing-scope.json",
+    "invalid/empty-id.json",
+    "invalid/absolute-path-id.json",
+    "invalid/malformed-digest.json",
+    "invalid/unknown-member.json",
+    "invalid/known-without-resolved.json",
+    "invalid/unknown-with-resolved.json",
+    "invalid/pinned-version-mismatch.json",
+    "invalid/pinned-digest-mismatch.json"
+  ],
+  "coverage": {
+    "authority_is_separate": true,
+    "scope_is_explicit": true,
+    "unknown_does_not_claim_access_denial": true,
+    "pin_mismatch_semantic_vectors": [
+      "invalid/pinned-version-mismatch.json",
+      "invalid/pinned-digest-mismatch.json"
+    ]
+  }
+}

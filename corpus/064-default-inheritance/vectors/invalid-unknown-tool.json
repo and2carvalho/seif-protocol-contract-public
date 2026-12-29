@@ -1,0 +1,74 @@
+{
+  "id": "invalid-unknown-tool",
+  "document": {
+    "schema": "seif.default-inheritance.v1",
+    "defaults_source": {
+      "ref": {
+        "kind": "default-collection",
+        "id": "product/defaults"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:11583cd241dca279d3ac1676fbcbf5b9e32063db2543465ad2268146542152c4",
+      "items": [
+        {
+          "ref": {
+            "kind": "tool",
+            "id": "not-registered"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-executor"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "classification": "INTERNAL"
+        }
+      ]
+    },
+    "layers": [
+      {
+        "level": "product",
+        "context_policy": {
+          "ref": {
+            "kind": "context-policy",
+            "id": "product/default-policy"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:ff002f50f721df9b42dbe7c123579714389c2af91700e31c419ff0ac53eacc02"
+        }
+      },
+      {
+        "level": "host"
+      },
+      {
+        "level": "workspace"
+      },
+      {
+        "level": "session"
+      },
+      {
+        "level": "child"
+      }
+    ]
+  },
+  "expected": "R3",
+  "source_registry": [
+    {
+      "ref": {
+        "kind": "default-collection",
+        "id": "product/defaults"
+      },
+      "version": "1.0.0",
+      "file": "sources/defaults-unknown.json"
+    },
+    {
+      "ref": {
+        "kind": "context-policy",
+        "id": "product/default-policy"
+      },
+      "version": "1.0.0",
+      "file": "sources/policy-product.json"
+    }
+  ]
+}

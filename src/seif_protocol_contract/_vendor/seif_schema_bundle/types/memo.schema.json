@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/memo.schema.json",
+  "title": "SEIF-MEMO-v1",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction",
+            "memo_id",
+            "constrained_by"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-MEMO-v1"
+            },
+            "memo_id": {
+              "type": "string",
+              "description": "DESIGN-MEMO-<YYYY-MM-DD>-<slug>"
+            },
+            "as_of": {
+              "type": "string",
+              "format": "date"
+            },
+            "constrained_by": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^INV-"
+              },
+              "description": "≥1 INV-* id, each resolving in the Product Invariant Registry."
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "supersedes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "PROPOSAL",
+                "RATIFIED",
+                "ROADMAP",
+                "SUPERSEDED",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "body": {
+          "type": "string",
+          "description": "Raw markdown prose of the design memo. Diffable, human-authored; NOT JSON-stringified."
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "text/markdown",
+  "x-frontmatter": {
+    "protocol": "SEIF-MEMO-v1",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction",
+      "memo_id",
+      "constrained_by"
+    ],
+    "status": {
+      "authoritative": true,
+      "enum": [
+        "PROPOSAL",
+        "RATIFIED",
+        "ROADMAP",
+        "SUPERSEDED",
+        "UNKNOWN"
+      ]
+    },
+    "extra": {
+      "memo_id": {
+        "type": "string",
+        "description": "DESIGN-MEMO-<YYYY-MM-DD>-<slug>"
+      },
+      "as_of": {
+        "type": "string",
+        "format": "date"
+      },
+      "constrained_by": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "pattern": "^INV-"
+        },
+        "description": "≥1 INV-* id, each resolving in the Product Invariant Registry."
+      },
+      "depends_on": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "supersedes": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "x-body": {
+    "type": "string",
+    "description": "Raw markdown prose of the design memo. Diffable, human-authored; NOT JSON-stringified."
+  }
+}

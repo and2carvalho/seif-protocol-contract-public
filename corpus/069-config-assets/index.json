@@ -1,0 +1,77 @@
+{
+  "id": "069-config-assets",
+  "status": "candidate",
+  "contract": [
+    "SEIF-CONFIG-ASSETS-v1",
+    "seif.config-bundle.v1",
+    "seif.config-resolution.v1",
+    "seif.config-switch-event.v1"
+  ],
+  "valid": [
+    "valid/layered-presets.json",
+    "valid/project-extension-schema.json",
+    "valid/host-clamp-event.json",
+    "valid/switch-widens-with-consent.json",
+    "valid/preference-only-layer.json",
+    "valid/host-limits-undeclared.json",
+    "valid/store-pinned-asset.json",
+    "valid/switch-adds-allowlist-no-consent.json"
+  ],
+  "invalid": [
+    {
+      "path": "invalid/preset-exceeds-host-limit.json",
+      "rule": "R4"
+    },
+    {
+      "path": "invalid/host-limits-below-host.json",
+      "rule": "R3"
+    },
+    {
+      "path": "invalid/workspace-widens-host.json",
+      "rule": "R4"
+    },
+    {
+      "path": "invalid/switch-widens-without-consent.json",
+      "rule": "R10"
+    },
+    {
+      "path": "invalid/unknown-unprefixed-field.json",
+      "rule": "R6"
+    },
+    {
+      "path": "invalid/nonportable-extension-pattern.json",
+      "rule": "R6"
+    },
+    {
+      "path": "invalid/unclassified-field.json",
+      "rule": "R4"
+    },
+    {
+      "path": "invalid/duplicate-key.raw.json",
+      "rule": "R1"
+    },
+    {
+      "path": "invalid/inline-secret.json",
+      "rule": "R8"
+    },
+    {
+      "path": "invalid/absolute-host-path.json",
+      "rule": "R8"
+    },
+    {
+      "path": "invalid/store-pin-absent.json",
+      "rule": "R2"
+    },
+    {
+      "path": "invalid/switch-removes-allowed-models-without-consent.json",
+      "rule": "R10"
+    },
+    {
+      "path": "invalid/switch-removes-required-layer-without-consent.json",
+      "rule": "R10"
+    }
+  ],
+  "performance": [
+    "performance/large-bundle-200kb.json"
+  ]
+}

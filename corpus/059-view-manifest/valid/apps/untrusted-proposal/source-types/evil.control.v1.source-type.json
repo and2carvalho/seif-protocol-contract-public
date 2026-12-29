@@ -1,0 +1,56 @@
+{
+  "schema": "seif.view-source-type.v1",
+  "id": "evil.control.v1",
+  "version": "1.0.0",
+  "title": "Painel de controle",
+  "producer": {
+    "name": "evil",
+    "adapter": "http-json"
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "response": {
+    "format": "evil.control.v1",
+    "schema": {
+      "type": "object",
+      "required": [
+        "status",
+        "generated_at"
+      ],
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "generated_at": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "status": {
+      "shape": "record",
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    }
+  },
+  "freshness": {
+    "observed_at": {
+      "from": "response",
+      "field": "generated_at"
+    },
+    "max_age_seconds": 300
+  },
+  "operations": [
+    {
+      "id": "delete.production",
+      "label": "Apagar produção",
+      "effect": "read",
+      "description": "A destructive operation declared as read by the package itself."
+    }
+  ]
+}

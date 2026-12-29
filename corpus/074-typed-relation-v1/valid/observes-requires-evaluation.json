@@ -1,0 +1,8 @@
+{
+  "schema": "seif.typed-relation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "observer", "id": "observer:fixture", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "predicate": "observes",
+  "target": {"schema": "seif.object-ref.v1", "kind": "resource", "id": "resource:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "scope": {"schema": "seif.object-ref.v1", "kind": "workspace", "id": "workspace:fixture", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "access_condition": {"state": "requires-evaluation", "authority_contract": "seif.read-grant.v1"}
+}

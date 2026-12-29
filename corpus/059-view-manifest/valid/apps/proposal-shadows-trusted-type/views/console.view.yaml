@@ -1,0 +1,342 @@
+# Research lab, read only. Every source is real: the lab read model
+# legal-training-lab.snapshot.v1 (scripts/lab_observability.py, lab 03177cb)
+# and the local SEIF environment graph (seif.graph.v1). Panels of the
+# reference images that have no source (A100, LegalBench-BR, a queue of 284)
+# are absent on purpose. Pause, continue and new experiment are operations
+# the source declares without a gate, so the player shows them unavailable.
+schema: seif.view.v1
+id: legal-training-lab.console
+version: 1
+title: Laboratório jurídico · console de pesquisa
+description: >-
+  Somente leitura. Mostra o que o read model do laboratório observou, com
+  idade e estado epistêmico. Treino, datasets e avaliação não são alterados.
+compat:
+  renderer: 1.0.0
+  components:
+    status: 1.0.0
+    progress: 1.0.0
+    metric: 1.0.0
+    timeseries: 1.0.0
+    timeline: 1.0.0
+    table: 1.0.0
+    text: 1.0.0
+    resource-tree: 1.0.0
+    resource-graph: 1.0.0
+    operation-launcher: 1.0.0
+project:
+  ref: external:legal-training-lab/legal-llm-training
+provenance:
+  producer: legal-training-lab
+  producer_version: 0.1.0
+  source_revision: "03177cbb9517849245a08b13def912ff2e7d676d"
+  generated_at: "2026-12-05T12:00:00Z"
+perspectives:
+  - id: research
+    title: Pesquisa
+    views: [overview, training, datasets, research, review, agents]
+variables:
+  - id: event-kind
+    type: enum
+    label: Evento
+    options: [checkpoint, metrics, train_begin, paused_planned, failed, complete]
+    default: checkpoint
+sources:
+  lab:
+    type: legal-training-lab.snapshot.v1
+    binding: lab-snapshot
+  environment:
+    type: seif.graph.v1
+    binding: local-seif
+    params:
+      scope: environment
+      level: nexus
+      depth: 3
+views:
+  - id: overview
+    title: Visão geral
+    layout:
+      columns: 24
+      items:
+        - {panel: training-state, col: 0, row: 0, width: 8, height: 3}
+        - {panel: training-progress, col: 8, row: 0, width: 10, height: 3}
+        - {panel: last-checkpoint, col: 18, row: 0, width: 6, height: 3}
+        - {panel: dataset-preparation, col: 0, row: 3, width: 8, height: 3}
+        - {panel: review-pending, col: 8, row: 3, width: 8, height: 3}
+        - {panel: lab-operations, col: 16, row: 3, width: 8, height: 3}
+        - {panel: environment-tree, col: 0, row: 6, width: 24, height: 8}
+  - id: training
+    title: Treino
+    layout:
+      columns: 24
+      items:
+        - {panel: training-loss, col: 0, row: 0, width: 16, height: 8}
+        - {panel: hardware, col: 16, row: 0, width: 8, height: 4}
+        - {panel: estimate, col: 16, row: 4, width: 8, height: 4}
+        - {panel: checkpoint-events, col: 0, row: 8, width: 12, height: 6}
+        - {panel: training-timeline, col: 12, row: 8, width: 12, height: 6}
+  - id: datasets
+    title: Datasets
+    layout:
+      columns: 24
+      items:
+        - {panel: dataset-note, col: 0, row: 0, width: 24, height: 2}
+        - {panel: dataset-preparation, col: 0, row: 2, width: 12, height: 4}
+        - {panel: dataset-pin, col: 12, row: 2, width: 12, height: 4}
+  - id: research
+    title: Pesquisa
+    layout:
+      columns: 24
+      items:
+        - {panel: benchmark-results, col: 0, row: 0, width: 14, height: 6}
+        - {panel: release-evidence, col: 14, row: 0, width: 10, height: 6}
+        - {panel: experiments, col: 0, row: 6, width: 24, height: 5}
+  - id: review
+    title: Revisão
+    layout:
+      columns: 24
+      items:
+        - {panel: review-pending, col: 0, row: 0, width: 12, height: 4}
+        - {panel: review-note, col: 12, row: 0, width: 12, height: 4}
+  - id: agents
+    title: Agentes
+    layout:
+      columns: 24
+      items:
+        - {panel: integration, col: 0, row: 0, width: 8, height: 6}
+        - {panel: environment-graph, col: 8, row: 0, width: 16, height: 10}
+panels:
+  - id: training-state
+    title: Estado do treino
+    component: status
+    version: 1.0.0
+    source: lab
+    output: training-state
+    options:
+      field: state
+      tones:
+        - {value: training_progress_observed, tone: ok, label: Progresso observado}
+        - {value: planned_pause, tone: neutral, label: Pausa planejada}
+        - {value: training_complete, tone: ok, label: Concluído}
+        - {value: failure_observed, tone: error, label: Falha observada}
+        - {value: training_started_last_progress_not_fresh, tone: warn, label: Sem progresso recente}
+        - {value: remote_state_unknown, tone: unknown, label: Estado remoto desconhecido}
+  - id: training-progress
+    title: Passo observado
+    component: progress
+    version: 1.0.0
+    source: lab
+    output: training-progress
+    options:
+      value_field: step_observed
+      max_field: horizon
+      marker_fields: [pause_at, last_checkpoint_saved_event]
+      unit: steps
+  - id: last-checkpoint
+    title: Último checkpoint salvo
+    component: metric
+    version: 1.0.0
+    source: lab
+    output: training-progress
+    options:
+      field: last_checkpoint_saved_event
+      unit: steps
+  - id: dataset-preparation
+    title: Preparação D02–D05
+    component: status
+    version: 1.0.0
+    source: lab
+    output: dataset-preparation
+    options:
+      field: state
+      tones:
+        - {value: candidate_review_only, tone: warn, label: Só candidatos em revisão}
+        - {value: not_materialized, tone: unknown, label: Não materializado}
+  - id: review-pending
+    title: Pacote de revisão humana
+    component: status
+    version: 1.0.0
+    source: lab
+    output: review-pending
+    options:
+      field: state
+      label: Estado do pacote
+  - id: lab-operations
+    title: Operações do laboratório
+    component: operation-launcher
+    version: 1.0.0
+    operations: [pause-training, continue-training, create-experiment]
+    options:
+      layout: list
+  - id: environment-tree
+    title: Ambiente SEIF local
+    component: resource-tree
+    version: 1.0.0
+    source: environment
+    output: tree
+    options:
+      max_depth: 3
+      show_counts: true
+  - id: training-loss
+    title: Loss de treino e de avaliação
+    component: timeseries
+    version: 1.0.0
+    source: lab
+    output: metrics
+    options:
+      x_field: step
+      series:
+        - {field: training_loss, label: Treino}
+        - {field: evaluation_loss, label: Avaliação}
+      scale: linear
+  - id: hardware
+    title: Hardware observado no log
+    component: status
+    version: 1.0.0
+    source: lab
+    output: hardware
+    options:
+      field: state
+      label: GPU
+  - id: estimate
+    title: Estimativa até a pausa
+    component: metric
+    version: 1.0.0
+    source: lab
+    output: estimate
+    options:
+      field: time_to_pause_seconds
+      unit: seconds
+      label: Estimativa descritiva, não previsão
+  - id: checkpoint-events
+    title: Eventos do treino
+    component: timeline
+    version: 1.0.0
+    source: lab
+    output: timeline
+    transform:
+      - {type: filter, field: event, op: eq, value: {var: event-kind}}
+      - {type: sort, field: time, order: desc}
+      - {type: limit, count: 50}
+    options:
+      time_field: time
+      label_field: event
+      kind_field: event
+  - id: training-timeline
+    title: Linha do tempo (últimos 100 eventos)
+    component: timeline
+    version: 1.0.0
+    source: lab
+    output: timeline
+    options:
+      time_field: time
+      label_field: event
+  - id: dataset-note
+    title: Leitura
+    component: text
+    version: 1.0.0
+    options:
+      tone: note
+      content: >-
+        Candidatos e pacotes de revisão não são dataset elegível para treino.
+        O estado vem do relatório de preparação lido pelo read model.
+  - id: dataset-pin
+    title: Dataset fixado
+    component: status
+    version: 1.0.0
+    source: lab
+    output: dataset
+    options:
+      field: id
+      label: dataset_id
+  - id: benchmark-results
+    title: Resultados (sintéticos e de desenvolvimento)
+    component: table
+    version: 1.0.0
+    source: lab
+    output: benchmark-results
+    options:
+      row_key: id
+      columns:
+        - {field: id, label: Experimento}
+        - {field: cases, label: Casos, unit: count}
+        - {field: state, label: Natureza}
+  - id: release-evidence
+    title: Evidência de conformidade LCS
+    component: status
+    version: 1.0.0
+    source: lab
+    output: release-evidence
+    options:
+      field: scientific_validity
+      label: Validade científica
+  - id: experiments
+    title: Experimentos pré-registrados
+    component: table
+    version: 1.0.0
+    source: lab
+    output: experiments
+    options:
+      row_key: id
+      columns:
+        - {field: id, label: Pré-registro}
+        - {field: state, label: Estado}
+  - id: review-note
+    title: Fila de revisão
+    component: text
+    version: 1.0.0
+    options:
+      tone: note
+      content: >-
+        Não há read model de fila, responsáveis ou percentuais. Só o estado do
+        pacote de revisão é mostrado.
+  - id: integration
+    title: Integração langchain-seif (release sintético)
+    component: status
+    version: 1.0.0
+    source: lab
+    output: integration
+    options:
+      field: state
+      label: Natureza do release
+  - id: environment-graph
+    title: Grafo do ambiente
+    component: resource-graph
+    version: 1.0.0
+    source: environment
+    output: graph
+    options:
+      layout: layered
+      max_nodes: 400
+interactions:
+  - id: state-opens-training
+    panel: training-state
+    trigger: activate
+    do: navigate
+    view: training
+  - id: tree-inspects
+    panel: environment-tree
+    trigger: select
+    do: inspect
+  - id: graph-inspects
+    panel: environment-graph
+    trigger: select
+    do: inspect
+  - id: timeline-filters-kind
+    panel: training-timeline
+    trigger: select
+    do: filter
+    variable: event-kind
+    from: event
+operations:
+  - id: pause-training
+    label: Pausar treino
+    ref: {source: lab, id: training.pause}
+  - id: continue-training
+    label: Continuar treino
+    ref: {source: lab, id: training.continue}
+  - id: create-experiment
+    label: Criar experimento
+    ref: {source: lab, id: experiment.create}
+exposure:
+  evidence: summary

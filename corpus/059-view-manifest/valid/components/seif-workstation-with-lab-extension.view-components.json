@@ -1,0 +1,787 @@
+{
+  "schema": "seif.view-components.v1",
+  "id": "seif-workstation.with-lab",
+  "version": "1.0.0",
+  "title": "Catálogo com a extensão x-lab registrada",
+  "renderer": {
+    "name": "seif-workstation",
+    "version": "1.0.0"
+  },
+  "provenance": {
+    "producer": "seif-workstation",
+    "producer_version": "1.0.0"
+  },
+  "components": [
+    {
+      "type": "text",
+      "version": "1.0.0",
+      "title": "Texto",
+      "description": "Plain text written in the manifest. No markup, no link.",
+      "accepts": [],
+      "events": [],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "tone": {
+            "enum": [
+              "plain",
+              "note",
+              "warning"
+            ]
+          }
+        },
+        "required": [
+          "content"
+        ]
+      }
+    },
+    {
+      "type": "metric",
+      "version": "1.0.0",
+      "title": "Métrica",
+      "accepts": [
+        "record"
+      ],
+      "events": [
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "unit": {
+            "enum": [
+              "none",
+              "count",
+              "percent",
+              "ratio",
+              "seconds",
+              "milliseconds",
+              "bytes",
+              "steps",
+              "tokens",
+              "brl",
+              "usd",
+              "points"
+            ]
+          },
+          "decimals": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 6
+          }
+        },
+        "required": [
+          "field"
+        ]
+      }
+    },
+    {
+      "type": "status",
+      "version": "1.0.0",
+      "title": "Estado",
+      "description": "Shows a source value. A value the source does not record stays UNKNOWN.",
+      "accepts": [
+        "record"
+      ],
+      "events": [
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "tones": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "tone": {
+                  "enum": [
+                    "ok",
+                    "warn",
+                    "error",
+                    "neutral",
+                    "unknown"
+                  ]
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                }
+              },
+              "required": [
+                "value",
+                "tone"
+              ]
+            }
+          }
+        },
+        "required": [
+          "field"
+        ]
+      }
+    },
+    {
+      "type": "progress",
+      "version": "1.0.0",
+      "title": "Progresso",
+      "accepts": [
+        "record"
+      ],
+      "events": [
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "value_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "max_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "marker_fields": {
+            "type": "array",
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+            }
+          },
+          "unit": {
+            "enum": [
+              "none",
+              "count",
+              "percent",
+              "ratio",
+              "seconds",
+              "milliseconds",
+              "bytes",
+              "steps",
+              "tokens",
+              "brl",
+              "usd",
+              "points"
+            ]
+          }
+        },
+        "required": [
+          "value_field",
+          "max_field"
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "version": "1.0.0",
+      "title": "Tabela",
+      "accepts": [
+        "table"
+      ],
+      "events": [
+        "select",
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 24,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "unit": {
+                  "enum": [
+                    "none",
+                    "count",
+                    "percent",
+                    "ratio",
+                    "seconds",
+                    "milliseconds",
+                    "bytes",
+                    "steps",
+                    "tokens",
+                    "brl",
+                    "usd",
+                    "points"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "label"
+              ]
+            }
+          },
+          "row_key": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [
+          "columns"
+        ]
+      }
+    },
+    {
+      "type": "timeseries",
+      "version": "1.0.0",
+      "title": "Série temporal",
+      "accepts": [
+        "series"
+      ],
+      "events": [
+        "select"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "x_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "series": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "unit": {
+                  "enum": [
+                    "none",
+                    "count",
+                    "percent",
+                    "ratio",
+                    "seconds",
+                    "milliseconds",
+                    "bytes",
+                    "steps",
+                    "tokens",
+                    "brl",
+                    "usd",
+                    "points"
+                  ]
+                }
+              },
+              "required": [
+                "field",
+                "label"
+              ]
+            }
+          },
+          "scale": {
+            "enum": [
+              "linear",
+              "log"
+            ]
+          }
+        },
+        "required": [
+          "x_field",
+          "series"
+        ]
+      }
+    },
+    {
+      "type": "timeline",
+      "version": "1.0.0",
+      "title": "Linha do tempo",
+      "accepts": [
+        "events"
+      ],
+      "events": [
+        "select"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "time_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "label_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "kind_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          }
+        },
+        "required": [
+          "time_field",
+          "label_field"
+        ]
+      }
+    },
+    {
+      "type": "event-log",
+      "version": "1.0.0",
+      "title": "Registro de eventos",
+      "accepts": [
+        "events"
+      ],
+      "events": [
+        "select"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "time_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "message_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "level_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "max_rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "time_field",
+          "message_field"
+        ]
+      }
+    },
+    {
+      "type": "resource-graph",
+      "version": "1.0.0",
+      "title": "Grafo de recursos",
+      "description": "Layout is derived by the renderer. Coordinates never come from the manifest.",
+      "accepts": [
+        "graph"
+      ],
+      "events": [
+        "select",
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "layout": {
+            "enum": [
+              "radial",
+              "layered",
+              "force"
+            ]
+          },
+          "max_nodes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          }
+        }
+      }
+    },
+    {
+      "type": "resource-tree",
+      "version": "1.0.0",
+      "title": "Árvore de recursos",
+      "accepts": [
+        "tree"
+      ],
+      "events": [
+        "select",
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "show_counts": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    {
+      "type": "inspector",
+      "version": "1.0.0",
+      "title": "Inspector",
+      "description": "Declared, effective and persisted values stay separate. Unknowns are shown, never filled.",
+      "accepts": [
+        "resource"
+      ],
+      "events": [],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": true,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "identity",
+                "state",
+                "declared",
+                "effective",
+                "persisted",
+                "facts",
+                "related",
+                "evidence",
+                "operations",
+                "unknowns"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "review-queue",
+      "version": "1.0.0",
+      "title": "Fila de revisão",
+      "accepts": [
+        "queue"
+      ],
+      "events": [
+        "select",
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": true,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "title_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "status_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          },
+          "priority_field": {
+            "type": "string",
+            "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+          }
+        },
+        "required": [
+          "id_field",
+          "title_field",
+          "status_field"
+        ]
+      }
+    },
+    {
+      "type": "evidence-viewer",
+      "version": "1.0.0",
+      "title": "Evidências",
+      "description": "The effective level is the lower of the view exposure and the player policy.",
+      "accepts": [
+        "evidence"
+      ],
+      "events": [
+        "select"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "mode": {
+            "enum": [
+              "summary",
+              "detail"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "operation-launcher",
+      "version": "1.0.0",
+      "title": "Operações",
+      "description": "Lists the operations of the panel with their state and reason. An unavailable operation has no active control.",
+      "accepts": [],
+      "events": [
+        "activate"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": true,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "layout": {
+            "enum": [
+              "list",
+              "buttons"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "x-lab.checkpoint-compare",
+      "version": "1.0.0",
+      "title": "Comparação de checkpoints",
+      "accepts": [
+        "table"
+      ],
+      "events": [
+        "select"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "unknown",
+        "stale",
+        "unavailable"
+      ],
+      "operations": false,
+      "options": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "metric_fields": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z_][a-z0-9_]{0,63}(\\.[a-z0-9_]{1,64}){0,7}$"
+            }
+          }
+        },
+        "required": [
+          "metric_fields"
+        ]
+      }
+    }
+  ],
+  "extensions": [
+    {
+      "ns": "x-lab",
+      "version": "1.0.0",
+      "title": "Anotações do laboratório",
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reviewed_by_owner": {
+            "type": "boolean"
+          },
+          "track": {
+            "enum": [
+              "research",
+              "operations"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

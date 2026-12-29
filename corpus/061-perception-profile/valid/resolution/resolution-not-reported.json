@@ -1,0 +1,58 @@
+{
+  "schema": "seif.perception-resolution.v1",
+  "profile": {
+    "id": "agent-c15"
+  },
+  "reason": null,
+  "scope": {
+    "workspace": "ws_0123456789abcdef",
+    "task": "c15"
+  },
+  "daemon": "reachable",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "id": "daemon-beat",
+      "type": "signal",
+      "name": "daemon_heartbeat",
+      "requested": {
+        "interval_seconds": 30,
+        "validity_seconds": 90,
+        "scope": {
+          "task": "own",
+          "workspace": "own"
+        },
+        "stop": {
+          "when": [
+            "session-ended"
+          ],
+          "at": null
+        },
+        "on_failure": {
+          "action": "report",
+          "after": 3
+        }
+      },
+      "allowed": {
+        "allowed": true,
+        "reason": null,
+        "granted": {
+          "interval_seconds": 30,
+          "validity_seconds": 90
+        }
+      },
+      "enabled": {
+        "enabled": null,
+        "reason": "NOT_REPORTED_BY_DAEMON"
+      },
+      "effective": {
+        "state": "unknown",
+        "source": null,
+        "observed_at": null,
+        "validity_from": null,
+        "valid_until": null,
+        "reason": "NO_OBSERVATION"
+      }
+    }
+  ]
+}

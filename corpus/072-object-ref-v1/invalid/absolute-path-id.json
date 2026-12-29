@@ -1,0 +1,6 @@
+{
+  "schema": "seif.object-ref.v1",
+  "kind": "resource",
+  "id": "/var/lib/seif/private.json",
+  "scope": {"kind": "workspace", "id": "workspace:fixture"}
+}

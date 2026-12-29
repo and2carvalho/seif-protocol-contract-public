@@ -1,0 +1,35 @@
+{
+  "schema": "seif.build-capability-profile.v1",
+  "build": {
+    "application_id": "example.echo",
+    "build_id": "echo-1",
+    "version": "1.0.0"
+  },
+  "composition_lock": {
+    "schema": "seif.runtime.source-composition-lock.v1",
+    "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+  },
+  "tools": [
+    {
+      "server_id": "seif.context",
+      "name": "context_resolve",
+      "version": "1.0.0",
+      "descriptor_digest": "sha256:a50432ac43277de8e282278d045bf10587de51f29ad3749a36289510a78b7933"
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill:example.echo",
+      "version_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    }
+  ],
+  "context_sources": [
+    {
+      "id": "context:example.echo:instructions",
+      "version": "1",
+      "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "classification": "INTERNAL"
+    }
+  ],
+  "digest": "sha256:d0d3037ed7526da0c6afdecfc8ca670928a45c6cee11e54c6c0fe1f2f009dad9"
+}

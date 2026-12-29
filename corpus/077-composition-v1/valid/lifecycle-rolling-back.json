@@ -1,0 +1,82 @@
+{
+  "schema": "seif.composition-lifecycle.v1",
+  "composition_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "composition",
+    "id": "demo.release",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b"
+  },
+  "composition_digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b",
+  "state": "rolling-back",
+  "previous_state": "rollback-required",
+  "observed_at": "2026-12-20T15:00:00Z",
+  "dependency_closure": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "package",
+      "id": "demo.foundation",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "package",
+      "id": "demo.widget",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+    }
+  ],
+  "plan_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "composition-plan",
+    "id": "demo.plan",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    }
+  },
+  "operation_refs": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "operation",
+      "id": "demo.op",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      }
+    }
+  ],
+  "observation_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "observation",
+    "id": "demo.observation",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    }
+  },
+  "rollback_target": {
+    "schema": "seif.object-ref.v1",
+    "kind": "composition",
+    "id": "demo.previous",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "0.9.0",
+    "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  }
+}

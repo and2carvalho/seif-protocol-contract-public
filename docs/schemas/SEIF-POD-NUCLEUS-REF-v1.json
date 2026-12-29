@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-POD-NUCLEUS-REF-v1.json",
+  "title": "SEIF-POD-NUCLEUS-REF-v1",
+  "type": "object",
+  "required": ["protocol", "workspace_id", "root"],
+  "additionalProperties": true,
+  "properties": {
+    "protocol": { "const": "SEIF-POD-NUCLEUS-REF-v1" },
+    "workspace_id": { "type": "string", "minLength": 1 },
+    "root": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "parent": { "type": ["string", "null"] },
+    "recorded_at": { "type": "string" }
+  }
+}

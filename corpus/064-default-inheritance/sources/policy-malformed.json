@@ -1,0 +1,9 @@
+{
+  "protocol": "SEIF-CONTEXT-POLICY-v1",
+  "profile": "workspace",
+  "verbs": {
+    "unblock": {
+      "expand": "false"
+    }
+  }
+}

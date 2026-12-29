@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: INTERNAL
+instruction: "Golden corpus fixture: nested body."
+---
+{"config":{"items":[{"id":1},{"id":2,"name":"b"}],"nested":{"depth":3,"flags":{"count":42,"enabled":true}}},"version":1}

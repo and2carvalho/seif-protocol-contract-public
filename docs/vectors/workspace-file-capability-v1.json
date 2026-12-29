@@ -1,0 +1,1319 @@
+[
+  {
+    "id": "FW-001",
+    "case": "exact explicit grant allows one update",
+    "outcome": "ALLOW",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-001"
+    },
+    "receipt": {
+      "completed_at": "2026-12-14T12:30:00Z",
+      "decision_id": "decision-FW-001",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "operation": "update",
+      "path_digest": "sha256:2e5ad92c43aa96cc3a9cef6c6aec998b216f1379c43b1f651013d25e55989312",
+      "principal_id": "user-1",
+      "request_id": "request-FW-001",
+      "result_revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "schema": "seif.workspace.file-write-receipt.v1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "workspace_id": "workspace-1"
+    }
+  },
+  {
+    "id": "FW-002",
+    "case": "owner role alone does not authorize write",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-002"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-003",
+    "case": "foreign workspace grant denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-foreign",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-003"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-004",
+    "case": "revocation is read live and denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": true
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-004"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-005",
+    "case": "expiry boundary is exclusive",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T13:00:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-005"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-006",
+    "case": "target mismatch denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "simulation",
+        "id": "sim-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-006"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-007",
+    "case": "wrong operation denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "delete",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-007"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-008",
+    "case": "invalid traversal path denies with no effect",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "../outside.txt",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-008"
+    },
+    "request_schema_valid": false,
+    "receipt": null
+  },
+  {
+    "id": "FW-009",
+    "case": "stale revision denies with no effect",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-009"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-010",
+    "case": "consumed decision replay denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "consumed_decision_id": "decision-FW-010",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-010"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-011",
+    "case": "unavailable authority denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": false,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "now": "2026-12-14T12:30:00Z",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-011"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-012",
+    "case": "read role alone does not authorize write",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "read",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-012"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-013",
+    "case": "contribute role alone does not authorize write",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "contribute",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-013"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-014",
+    "case": "maintain role alone does not authorize write",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "maintain",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-014"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-015",
+    "case": "admin role alone does not authorize write",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "admin",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-015"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-016",
+    "case": "grant for another principal denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-2",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-2",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-016"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-017",
+    "case": "grant expiry before issue denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T13:00:00Z",
+      "expires_at": "2026-12-14T12:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-017"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-018",
+    "case": "membership denial overrides otherwise valid grant",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "denied",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-018"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-019",
+    "case": "exact explicit grant allows one create with matching receipt",
+    "outcome": "ALLOW",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "create"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "create",
+      "path": "src/new.py",
+      "request_id": "request-FW-019"
+    },
+    "receipt": {
+      "completed_at": "2026-12-14T12:30:00Z",
+      "decision_id": "decision-FW-019",
+      "operation": "create",
+      "path_digest": "sha256:64c815f173079806cee9731ba37d586d5d347fe1bcb16198466432ac5e8619cc",
+      "principal_id": "user-1",
+      "request_id": "request-FW-019",
+      "result_revision": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "schema": "seif.workspace.file-write-receipt.v1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "workspace_id": "workspace-1"
+    }
+  },
+  {
+    "id": "FW-020",
+    "case": "exact explicit grant allows one delete with matching receipt",
+    "outcome": "ALLOW",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "delete"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "delete",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-020"
+    },
+    "receipt": {
+      "completed_at": "2026-12-14T12:30:00Z",
+      "decision_id": "decision-FW-020",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "operation": "delete",
+      "path_digest": "sha256:2e5ad92c43aa96cc3a9cef6c6aec998b216f1379c43b1f651013d25e55989312",
+      "principal_id": "user-1",
+      "request_id": "request-FW-020",
+      "result_revision": null,
+      "schema": "seif.workspace.file-write-receipt.v1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "workspace_id": "workspace-1"
+    }
+  },
+  {
+    "id": "FW-021",
+    "case": "revoked session denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "revoked",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-021"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-022",
+    "case": "expired session denies",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T12:30:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-022"
+    },
+    "receipt": null
+  },
+  {
+    "id": "FW-023",
+    "case": "revoked grant denies independently of active session",
+    "outcome": "DENY",
+    "authority": {
+      "available": true,
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "role": "owner",
+      "now": "2026-12-14T12:30:00Z",
+      "current_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "membership_status": "active",
+      "session": {
+        "status": "active",
+        "principal_id": "user-1",
+        "expires_at": "2026-12-14T14:00:00Z",
+        "session_id": "session-1"
+      },
+      "grant_revoked": true
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-1",
+      "capability": "workspace.file.write",
+      "principal": {
+        "kind": "user",
+        "id": "user-1",
+        "issuer": "engine"
+      },
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operations": [
+        "update"
+      ],
+      "issued_at": "2026-12-14T12:00:00Z",
+      "expires_at": "2026-12-14T13:00:00Z",
+      "source": {
+        "ref": "owner-policy:project-1",
+        "pointer": "/file_writers/0"
+      }
+    },
+    "request": {
+      "schema": "seif.workspace.file-decision-request.v1",
+      "workspace_id": "workspace-1",
+      "target": {
+        "type": "project",
+        "id": "project-1"
+      },
+      "operation": "update",
+      "path": "src/main.py",
+      "expected_revision": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "request_id": "request-FW-023"
+    },
+    "receipt": null
+  }
+]

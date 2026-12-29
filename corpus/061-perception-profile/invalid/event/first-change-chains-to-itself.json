@@ -1,0 +1,21 @@
+{
+  "schema": "seif.perception-event.v1",
+  "daemon_instance": "9f2c41aa0b7d3e11",
+  "kind": "change",
+  "source": "signals",
+  "counter": 1,
+  "previous_counter": 1,
+  "observed_at": "2026-12-05T12:00:30Z",
+  "changes": [
+    {
+      "item": "claim-keepalive",
+      "kind": "state",
+      "from": "fresh",
+      "to": "stale",
+      "reason": null,
+      "count": null
+    }
+  ],
+  "snapshot": null,
+  "reason": null
+}

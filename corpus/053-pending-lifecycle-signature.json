@@ -1,0 +1,32 @@
+{
+  "name": "053-pending-lifecycle-signature",
+  "description": "A signed pending keeps its fingerprint and Ed25519 signature when volatile lifecycle fields change in frontmatter.",
+  "frontmatter_before": {
+    "protocol": "SEIF-PENDING-v1",
+    "module_id": "pending-2026-01-01-vector",
+    "classification": "INTERNAL",
+    "instruction": "pending signature parity",
+    "status": "open"
+  },
+  "frontmatter_after": {
+    "protocol": "SEIF-PENDING-v1",
+    "module_id": "pending-2026-01-01-vector",
+    "classification": "INTERNAL",
+    "instruction": "pending signature parity",
+    "status": "consumed",
+    "consumed_at": "2026-01-02T00:00:00Z",
+    "consumed_in_cycle": "c1-vector"
+  },
+  "body": {
+    "title": "signed pending",
+    "severity": "HIGH",
+    "category": "test",
+    "discovered_at": "2026-01-01",
+    "target_consumer": "next_cycle",
+    "resolution": {"status": "open"},
+    "_amendments": []
+  },
+  "canonical_hash": "abfe38d28cd275b8b230b9be9b4c86807dd589c293324903e6fa4dc7869a80d1",
+  "public_key_b64": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=",
+  "signature_hex": "e841e357054c5f5ea4e88876c1acd3cd04763db8af4b2e5d4f2efccb0f294f442990d6354bf0e9f7376706fd51496b303ed070f129b5322376ec0a7e4d74f404"
+}

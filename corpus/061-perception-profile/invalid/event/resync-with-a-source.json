@@ -1,0 +1,198 @@
+{
+  "schema": "seif.perception-event.v1",
+  "daemon_instance": "9f2c41aa0b7d3e11",
+  "kind": "resync",
+  "source": "signals",
+  "counter": 5,
+  "previous_counter": null,
+  "observed_at": "2026-12-05T12:00:30Z",
+  "changes": [],
+  "snapshot": {
+    "schema": "seif.perception-resolution.v1",
+    "profile": {
+      "id": "agent-c15"
+    },
+    "reason": null,
+    "scope": {
+      "workspace": "ws_0123456789abcdef",
+      "task": "c15"
+    },
+    "daemon": "reachable",
+    "observed_at": "2026-12-05T12:00:00Z",
+    "items": [
+      {
+        "id": "claim-keepalive",
+        "type": "signal",
+        "name": "claim_renewal",
+        "requested": {
+          "interval_seconds": 120,
+          "validity_seconds": 600,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "claim-released"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        "allowed": {
+          "allowed": true,
+          "reason": null,
+          "granted": {
+            "interval_seconds": 120,
+            "validity_seconds": 600
+          }
+        },
+        "enabled": {
+          "enabled": true,
+          "reason": null
+        },
+        "effective": {
+          "state": "fresh",
+          "source": "claim-record",
+          "observed_at": "2026-12-05T11:58:00Z",
+          "validity_from": "source",
+          "valid_until": "2026-12-05T12:08:00Z",
+          "reason": null
+        }
+      },
+      {
+        "id": "daemon-beat",
+        "type": "signal",
+        "name": "daemon_heartbeat",
+        "requested": {
+          "interval_seconds": 30,
+          "validity_seconds": 90,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        "allowed": {
+          "allowed": true,
+          "reason": null,
+          "granted": {
+            "interval_seconds": 30,
+            "validity_seconds": 90
+          }
+        },
+        "enabled": {
+          "enabled": true,
+          "reason": null
+        },
+        "effective": {
+          "state": "fresh",
+          "source": "daemon-process",
+          "observed_at": "2026-12-05T11:59:40Z",
+          "validity_from": "profile",
+          "valid_until": "2026-12-05T12:01:10Z",
+          "reason": null
+        }
+      },
+      {
+        "id": "graph-hints",
+        "type": "event",
+        "name": "graph",
+        "requested": {
+          "interval_seconds": 30,
+          "validity_seconds": 120,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        "allowed": {
+          "allowed": true,
+          "reason": null,
+          "granted": {
+            "interval_seconds": 30,
+            "validity_seconds": 120
+          }
+        },
+        "enabled": {
+          "enabled": true,
+          "reason": null
+        },
+        "effective": {
+          "state": "fresh",
+          "source": "graph-watch",
+          "observed_at": "2026-12-05T11:59:50Z",
+          "validity_from": "profile",
+          "valid_until": "2026-12-05T12:01:50Z",
+          "reason": null
+        }
+      },
+      {
+        "id": "presence",
+        "type": "signal",
+        "name": "session_presence",
+        "requested": {
+          "interval_seconds": 30,
+          "validity_seconds": 120,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        "allowed": {
+          "allowed": true,
+          "reason": null,
+          "granted": {
+            "interval_seconds": 30,
+            "validity_seconds": 120
+          }
+        },
+        "enabled": {
+          "enabled": true,
+          "reason": null
+        },
+        "effective": {
+          "state": "fresh",
+          "source": "workspace-lease",
+          "observed_at": "2026-12-05T11:59:50Z",
+          "validity_from": "profile",
+          "valid_until": "2026-12-05T12:01:50Z",
+          "reason": null
+        }
+      }
+    ]
+  },
+  "reason": null
+}

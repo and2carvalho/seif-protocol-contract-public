@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-INBOX-MESSAGE-v0.5.json",
+  "title": "SEIF inbox message body v0.5",
+  "description": "Request body for POST /v1/inbox/<workspace_id>/messages per protocol-spec-v0.md §12.2 (DRAFT v0.5, s263).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["channel", "priority", "envelope_seif", "watermark_hash", "sent_at"],
+  "properties": {
+    "channel": {
+      "type": "string",
+      "description": "Message channel. Reserved values cover known kernel surfaces; 'custom:*' is open for runtime channels.",
+      "pattern": "^(cycle|seed|decision|handoff|control|custom:[a-z0-9._-]+)$"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "envelope_seif": {
+      "type": "string",
+      "description": "Base64-encoded SEIF-ENVELOPE-v1 signed by the sender (Ed25519). Decoded payload MUST be <= 1 MiB (1048576 bytes); enforced at HTTP layer (413 payload_too_large).",
+      "minLength": 1,
+      "contentEncoding": "base64"
+    },
+    "watermark_hash": {
+      "type": "string",
+      "description": "Cross-transport dedup key: sha256(sender_identity || envelope_seif || sent_at) as 64 lowercase hex.",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sent_at": {
+      "type": "string",
+      "description": "Sender wall-clock at message creation, ISO-8601 UTC.",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "Optional explicit expiry, ISO-8601 UTC. Default = queued_at + receptor.retention_days. Must lie within the receptor's retention_days range (1-90).",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "description": "status=pending, poll_url present, audit_path empty. The server has seen the entry but it is not yet in an STH (e.g. batched anchoring). Mirrors engine #125 G2 poll-hint semantics.",
+  "expected": {
+    "envelope_canonical_hash": "beb50540243c7bc420acd4b7cc1283450ef459bb33608194b51a71c91ddbe87e",
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "sth_canonical_payload_hash": "39e21ba78279bf8a20b4fc1c77fb4e13b2045834856ca0376a8cfbcb278958f6"
+  },
+  "input_body": {
+    "audit_path": [],
+    "entry_id": "log_eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee5",
+    "leaf_index": 0,
+    "poll_url": "https://log.seifprotocol.com/v1/log/proof/log_eeeeeeee-eeee-4eee-8eee-eeeeeeeeeee5",
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "status": "pending",
+    "tree_head_pubkey_b64": "yFOtDwzSthmuqSzuxP1Wok1kmdWEznklfkXP2BObYKc=",
+    "tree_head_signature": "hw8CYpb3Pamd4TtAgUIMKgBYW2WkuPzf46sd+K7fJfEE4gYhDaf4A609GXP5Nqdy5JIdlktGKldR/PE5aNPtAA==",
+    "tree_head_signed_at": "2026-05-27T16:00:00Z",
+    "tree_size": 0
+  },
+  "name": "003-pending-not-yet-anchored",
+  "scope": "envelope_canonical_bytes_plus_sth_payload_bytes"
+}

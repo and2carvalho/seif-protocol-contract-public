@@ -1,0 +1,391 @@
+{
+  "name": "054-pending-links",
+  "description": "Shared SEIF-SCHEMA 0.3.0 pending links conformance vectors. Valid cases bind canonical UTF-8 envelope bytes and SHA-256; invalid cases identify the expected schema rejection.",
+  "schema_version": "0.3.0",
+  "schema_path": "src/seif_protocol_contract/_vendor/seif_schema_bundle/types/pending.schema.json",
+  "valid": [
+    {
+      "id": "depends_on",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-001",
+            "links": [
+              {
+                "rel": "depends_on",
+                "target": {
+                  "type": "pending",
+                  "id": "pending-requirement-1"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-001-observed/depends_on",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                },
+                "note": "Requires the referenced requirement."
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "canonical_bytes_utf8": "protocol: SEIF-PENDING-v1\nmodule_id: pending-fixture\nclassification: INTERNAL\ninstruction: \"links corpus conformance\"\n---\n{\"_amendments\":[{\"appended_at\":\"2026-11-30T12:00:00Z\",\"appended_by\":\"agent-a\",\"links\":[{\"note\":\"Requires the referenced requirement.\",\"rel\":\"depends_on\",\"source\":{\"artifact\":{\"id\":\"pending-fixture\",\"type\":\"pending\"},\"locator\":\"amend-001-observed/depends_on\",\"sha256\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"},\"target\":{\"id\":\"pending-requirement-1\",\"type\":\"pending\"}}],\"review_ref\":\"review-001\",\"review_result\":\"accepted\",\"reviewed_by\":\"reviewer-a\"}],\"category\":\"test\",\"discovered_at\":\"2026-11-30\",\"severity\":\"LOW\",\"title\":\"Fixture pending\"}",
+        "sha256": "626614545fa5834bb9e55d685d9c20c3124bc9b0362aff400bbf4e5f04776f57"
+      }
+    },
+    {
+      "id": "supersedes",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-002",
+            "links": [
+              {
+                "rel": "supersedes",
+                "target": {
+                  "type": "memo",
+                  "id": "design-memo-v2"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-002-observed/supersedes",
+                  "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "canonical_bytes_utf8": "protocol: SEIF-PENDING-v1\nmodule_id: pending-fixture\nclassification: INTERNAL\ninstruction: \"links corpus conformance\"\n---\n{\"_amendments\":[{\"appended_at\":\"2026-11-30T12:00:00Z\",\"appended_by\":\"agent-a\",\"links\":[{\"rel\":\"supersedes\",\"source\":{\"artifact\":{\"id\":\"pending-fixture\",\"type\":\"pending\"},\"locator\":\"amend-002-observed/supersedes\",\"sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"},\"target\":{\"id\":\"design-memo-v2\",\"type\":\"memo\"}}],\"review_ref\":\"review-002\",\"review_result\":\"accepted\",\"reviewed_by\":\"reviewer-a\"}],\"category\":\"test\",\"discovered_at\":\"2026-11-30\",\"severity\":\"LOW\",\"title\":\"Fixture pending\"}",
+        "sha256": "6e79f9b42e55d37d623cbab3930e7a4550a1e1647f62283ef6cd10d5c7f924b4"
+      }
+    },
+    {
+      "id": "fulfills",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-003",
+            "links": [
+              {
+                "rel": "fulfills",
+                "target": {
+                  "type": "invariant",
+                  "id": "INV-EXAMPLE"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-003-observed/fulfills",
+                  "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "canonical_bytes_utf8": "protocol: SEIF-PENDING-v1\nmodule_id: pending-fixture\nclassification: INTERNAL\ninstruction: \"links corpus conformance\"\n---\n{\"_amendments\":[{\"appended_at\":\"2026-11-30T12:00:00Z\",\"appended_by\":\"agent-a\",\"links\":[{\"rel\":\"fulfills\",\"source\":{\"artifact\":{\"id\":\"pending-fixture\",\"type\":\"pending\"},\"locator\":\"amend-003-observed/fulfills\",\"sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\"},\"target\":{\"id\":\"INV-EXAMPLE\",\"type\":\"invariant\"}}],\"review_ref\":\"review-003\",\"review_result\":\"accepted\",\"reviewed_by\":\"reviewer-a\"}],\"category\":\"test\",\"discovered_at\":\"2026-11-30\",\"severity\":\"LOW\",\"title\":\"Fixture pending\"}",
+        "sha256": "298bdb0deeb1bf4f6ecda07dcc939d95c8d06fa6a1c73dcb020ccf24aac77891"
+      }
+    },
+    {
+      "id": "legacy_without_links",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Legacy pending",
+        "severity": "MEDIUM",
+        "category": "maintenance",
+        "discovered_at": "2025-04-10",
+        "_amendments": [
+          {
+            "id": "amend-001-legacy",
+            "text": "Historical amendment with no links or review metadata.",
+            "review_result": "pending"
+          }
+        ]
+      },
+      "expected": {
+        "canonical_bytes_utf8": "protocol: SEIF-PENDING-v1\nmodule_id: pending-fixture\nclassification: INTERNAL\ninstruction: \"links corpus conformance\"\n---\n{\"_amendments\":[{\"id\":\"amend-001-legacy\",\"review_result\":\"pending\",\"text\":\"Historical amendment with no links or review metadata.\"}],\"category\":\"maintenance\",\"discovered_at\":\"2025-04-10\",\"severity\":\"MEDIUM\",\"title\":\"Legacy pending\"}",
+        "sha256": "c62c7d0a612e1150479d3454d877d6b36036c204abe7458d90ebd1dd4c8b5900"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "id": "invalid_relation",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-004",
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "links": [
+              {
+                "rel": "mentions",
+                "target": {
+                  "type": "pending",
+                  "id": "pending-target"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-004-observed/links",
+                  "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected_rejection": {
+        "keyword": "enum",
+        "reason": "links[].rel must be one of depends_on, supersedes, fulfills"
+      }
+    },
+    {
+      "id": "malformed_target",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-005",
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "links": [
+              {
+                "rel": "depends_on",
+                "target": {
+                  "type": "pending"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-005-observed/links",
+                  "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected_rejection": {
+        "keyword": "required",
+        "reason": "schema-required field is missing"
+      }
+    },
+    {
+      "id": "incomplete_source",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-006",
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "links": [
+              {
+                "rel": "depends_on",
+                "target": {
+                  "type": "pending",
+                  "id": "pending-target"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected_rejection": {
+        "keyword": "required",
+        "reason": "schema-required field is missing"
+      }
+    },
+    {
+      "id": "missing_review_fields",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "links": [
+              {
+                "rel": "depends_on",
+                "target": {
+                  "type": "pending",
+                  "id": "pending-target"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-007-observed/links",
+                  "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected_rejection": {
+        "keyword": "required",
+        "reason": "schema-required field is missing"
+      }
+    },
+    {
+      "id": "sha256_trailing_newline",
+      "frontmatter": {
+        "protocol": "SEIF-PENDING-v1",
+        "module_id": "pending-fixture",
+        "classification": "INTERNAL",
+        "instruction": "links corpus conformance"
+      },
+      "body": {
+        "title": "Fixture pending",
+        "severity": "LOW",
+        "category": "test",
+        "discovered_at": "2026-11-30",
+        "_amendments": [
+          {
+            "appended_by": "agent-a",
+            "appended_at": "2026-11-30T12:00:00Z",
+            "reviewed_by": "reviewer-a",
+            "review_result": "accepted",
+            "review_ref": "review-001",
+            "links": [
+              {
+                "rel": "depends_on",
+                "target": {
+                  "type": "pending",
+                  "id": "pending-target"
+                },
+                "source": {
+                  "artifact": {
+                    "type": "pending",
+                    "id": "pending-fixture"
+                  },
+                  "locator": "amend-007-observed/links",
+                  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "expected_rejection": {
+        "keyword": "maxLength",
+        "reason": "source.sha256 must be exactly 64 hexadecimal characters"
+      }
+    }
+  ]
+}

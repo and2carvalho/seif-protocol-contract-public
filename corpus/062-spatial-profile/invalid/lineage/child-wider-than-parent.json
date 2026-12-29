@@ -1,0 +1,111 @@
+{
+  "schema": "seif.session-lineage.v1",
+  "session": {
+    "kind": "session",
+    "id": "plain-b/sess-child"
+  },
+  "spawned_from": {
+    "kind": "session",
+    "id": "plain-b/sess-parent"
+  },
+  "task": {
+    "ref": {
+      "kind": "pending",
+      "id": "plain-b/task-1"
+    },
+    "objective": "Review the contract"
+  },
+  "anchor": {
+    "ref": "workspace:other",
+    "coord": {
+      "path": [
+        [
+          "server",
+          "self"
+        ],
+        [
+          "nexus",
+          "host"
+        ],
+        [
+          "workspace",
+          "other"
+        ]
+      ],
+      "key": "seif:/server=self/nexus=host/workspace=other",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "anchored": false
+    }
+  },
+  "scope_check": {
+    "parent_scope": {
+      "mode": "subtree",
+      "refs": [
+        {
+          "kind": "workspace",
+          "id": "plain-b"
+        }
+      ]
+    },
+    "child_anchor": "workspace:other",
+    "result": "contained"
+  },
+  "handback": {
+    "destination": {
+      "kind": "session",
+      "id": "plain-b/sess-parent"
+    },
+    "state": "pending"
+  },
+  "context_family": {
+    "siblings": [
+      {
+        "kind": "session",
+        "id": "plain-b/sess-a"
+      },
+      {
+        "kind": "session",
+        "id": "plain-b/sess-b"
+      }
+    ],
+    "nucleus": [
+      {
+        "kind": "cycle",
+        "id": "plain-b/c1"
+      },
+      {
+        "kind": "invariant",
+        "id": "plain-b/i1"
+      }
+    ],
+    "petals": [
+      {
+        "session": {
+          "kind": "session",
+          "id": "plain-b/sess-a"
+        },
+        "items": [
+          {
+            "kind": "agent",
+            "id": "plain-b/a"
+          }
+        ]
+      },
+      {
+        "session": {
+          "kind": "session",
+          "id": "plain-b/sess-b"
+        },
+        "items": [
+          {
+            "kind": "agent",
+            "id": "plain-b/b"
+          }
+        ]
+      }
+    ],
+    "is_sunflower": true,
+    "method": "set-intersection-disjoint-petals",
+    "epistemic": "INFERRED"
+  }
+}

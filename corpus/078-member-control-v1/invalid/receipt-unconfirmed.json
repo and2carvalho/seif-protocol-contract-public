@@ -1,0 +1,168 @@
+{
+  "control": {
+    "schema": "seif.member-control.v1",
+    "control_id": "control-001",
+    "composition_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "composition",
+      "id": "demo.release",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b"
+    },
+    "member_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "composition-member",
+      "id": "43ce1831f710f56c748057ff41096a3d3a0972f73f52b0dfc4b1c9275cd74ed8",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:43ce1831f710f56c748057ff41096a3d3a0972f73f52b0dfc4b1c9275cd74ed8"
+    },
+    "state": "paused",
+    "valid_until": "2030-01-01T00:00:00Z",
+    "reason": "Owner requested temporary front pause",
+    "operation_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "operation",
+      "id": "op-001",
+      "scope": {
+        "kind": "authority",
+        "id": "fixture"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:15635bccdec9b0eb545ca2517e76b87a181cbd5becc937639f1e57e2248f9609"
+    }
+  },
+  "operation": {
+    "schema": "seif.operation.v1",
+    "operation_id": "op-001",
+    "authority_contract": "seif.owner-control.v1",
+    "request": {
+      "request_id": "req-001",
+      "caller": {
+        "schema": "seif.object-ref.v1",
+        "kind": "principal",
+        "id": "owner-1",
+        "scope": {
+          "kind": "authority",
+          "id": "fixture"
+        }
+      },
+      "target": {
+        "schema": "seif.object-ref.v1",
+        "kind": "composition-member",
+        "id": "43ce1831f710f56c748057ff41096a3d3a0972f73f52b0dfc4b1c9275cd74ed8",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        },
+        "version": "1.0.0",
+        "digest": "sha256:43ce1831f710f56c748057ff41096a3d3a0972f73f52b0dfc4b1c9275cd74ed8"
+      },
+      "capability": "member-control.change",
+      "expected_effect": {
+        "kind": "member-control:paused",
+        "reversibility": "reversible"
+      },
+      "requested_at": "2026-12-20T12:00:00Z"
+    },
+    "decision": {
+      "request_id": "req-001",
+      "outcome": "allowed",
+      "decision_id": "decision-001",
+      "decided_at": "2026-12-20T12:01:00Z",
+      "reason": "owner decision"
+    },
+    "effect": {
+      "decision_id": "decision-001",
+      "state": "applied",
+      "effect_id": "effect-001",
+      "observed_at": "2026-12-20T12:02:00Z",
+      "result_digest": null
+    },
+    "receipt": {
+      "effect_id": "effect-001",
+      "state": "PENDING",
+      "receipt_id": null,
+      "consumer": null,
+      "confirmed_at": null
+    }
+  },
+  "composition": {
+    "schema": "seif.composition.v1",
+    "id": "demo.release",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b",
+    "target_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "workspace",
+      "id": "demo.ws",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      }
+    },
+    "project_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "project",
+      "id": "demo.project",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "build_profile_ref": {
+      "schema": "seif.object-ref.v1",
+      "kind": "build-capability-profile",
+      "id": "demo.build",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+    },
+    "members": [
+      {
+        "package_ref": {
+          "schema": "seif.object-ref.v1",
+          "kind": "package",
+          "id": "demo.widget",
+          "scope": {
+            "kind": "project",
+            "id": "demo"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+        },
+        "composition_point_id": "main-view",
+        "target_ref": {
+          "schema": "seif.object-ref.v1",
+          "kind": "view-source",
+          "id": "main",
+          "scope": {
+            "kind": "project",
+            "id": "demo"
+          }
+        }
+      }
+    ]
+  },
+  "violates": "R3"
+}

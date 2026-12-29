@@ -1,0 +1,3391 @@
+{
+  "schema": "seif.view.v1",
+  "id": "lab.compact",
+  "version": 2,
+  "title": "Laboratório · compacto",
+  "compat": {
+    "renderer": "1.0.0",
+    "components": {
+      "status": "1.0.0",
+      "timeline": "1.0.0",
+      "operation-launcher": "1.0.0",
+      "resource-tree": "1.0.0",
+      "text": "1.0.0"
+    }
+  },
+  "project": {
+    "ref": "external:legal-training-lab/legal-llm-training"
+  },
+  "provenance": {
+    "producer": "seif-protocol-contract",
+    "producer_version": "0.0.1",
+    "generated_at": "2026-12-05T12:00:00Z"
+  },
+  "perspectives": [
+    {
+      "id": "research",
+      "title": "Pesquisa",
+      "views": [
+        "overview",
+        "events"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "event-kind",
+      "type": "enum",
+      "options": [
+        "checkpoint",
+        "metrics"
+      ],
+      "default": "checkpoint"
+    }
+  ],
+  "sources": {
+    "lab": {
+      "type": "legal-training-lab.snapshot.v1",
+      "binding": "lab-snapshot"
+    },
+    "environment": {
+      "type": "seif.graph.v1",
+      "binding": "local-seif",
+      "params": {
+        "scope": "environment",
+        "depth": 2
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "overview",
+      "title": "Visão geral",
+      "layout": {
+        "columns": 24,
+        "items": [
+          {
+            "panel": "state",
+            "col": 0,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          },
+          {
+            "panel": "ops",
+            "col": 12,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          },
+          {
+            "panel": "tree",
+            "col": 0,
+            "row": 3,
+            "width": 24,
+            "height": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "title": "Eventos",
+      "layout": {
+        "columns": 24,
+        "items": [
+          {
+            "panel": "timeline",
+            "col": 0,
+            "row": 0,
+            "width": 24,
+            "height": 6
+          }
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "state",
+      "title": "Estado",
+      "component": "status",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "training-state",
+      "options": {
+        "field": "state"
+      }
+    },
+    {
+      "id": "ops",
+      "title": "Operações",
+      "component": "operation-launcher",
+      "version": "1.0.0",
+      "operations": [
+        "pause-training"
+      ],
+      "options": {
+        "layout": "list"
+      }
+    },
+    {
+      "id": "tree",
+      "title": "Ambiente",
+      "component": "resource-tree",
+      "version": "1.0.0",
+      "source": "environment",
+      "output": "tree",
+      "options": {
+        "max_depth": 2
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Eventos",
+      "component": "timeline",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "timeline",
+      "transform": [
+        {
+          "type": "filter",
+          "field": "event",
+          "op": "eq",
+          "value": {
+            "var": "event-kind"
+          }
+        }
+      ],
+      "options": {
+        "time_field": "time",
+        "label_field": "event"
+      }
+    },
+    {
+      "id": "p0",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 0."
+      }
+    },
+    {
+      "id": "p1",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 1."
+      }
+    },
+    {
+      "id": "p2",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 2."
+      }
+    },
+    {
+      "id": "p3",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 3."
+      }
+    },
+    {
+      "id": "p4",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 4."
+      }
+    },
+    {
+      "id": "p5",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 5."
+      }
+    },
+    {
+      "id": "p6",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 6."
+      }
+    },
+    {
+      "id": "p7",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 7."
+      }
+    },
+    {
+      "id": "p8",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 8."
+      }
+    },
+    {
+      "id": "p9",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 9."
+      }
+    },
+    {
+      "id": "p10",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 10."
+      }
+    },
+    {
+      "id": "p11",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 11."
+      }
+    },
+    {
+      "id": "p12",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 12."
+      }
+    },
+    {
+      "id": "p13",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 13."
+      }
+    },
+    {
+      "id": "p14",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 14."
+      }
+    },
+    {
+      "id": "p15",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 15."
+      }
+    },
+    {
+      "id": "p16",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 16."
+      }
+    },
+    {
+      "id": "p17",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 17."
+      }
+    },
+    {
+      "id": "p18",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 18."
+      }
+    },
+    {
+      "id": "p19",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 19."
+      }
+    },
+    {
+      "id": "p20",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 20."
+      }
+    },
+    {
+      "id": "p21",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 21."
+      }
+    },
+    {
+      "id": "p22",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 22."
+      }
+    },
+    {
+      "id": "p23",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 23."
+      }
+    },
+    {
+      "id": "p24",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 24."
+      }
+    },
+    {
+      "id": "p25",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 25."
+      }
+    },
+    {
+      "id": "p26",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 26."
+      }
+    },
+    {
+      "id": "p27",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 27."
+      }
+    },
+    {
+      "id": "p28",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 28."
+      }
+    },
+    {
+      "id": "p29",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 29."
+      }
+    },
+    {
+      "id": "p30",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 30."
+      }
+    },
+    {
+      "id": "p31",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 31."
+      }
+    },
+    {
+      "id": "p32",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 32."
+      }
+    },
+    {
+      "id": "p33",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 33."
+      }
+    },
+    {
+      "id": "p34",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 34."
+      }
+    },
+    {
+      "id": "p35",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 35."
+      }
+    },
+    {
+      "id": "p36",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 36."
+      }
+    },
+    {
+      "id": "p37",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 37."
+      }
+    },
+    {
+      "id": "p38",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 38."
+      }
+    },
+    {
+      "id": "p39",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 39."
+      }
+    },
+    {
+      "id": "p40",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 40."
+      }
+    },
+    {
+      "id": "p41",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 41."
+      }
+    },
+    {
+      "id": "p42",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 42."
+      }
+    },
+    {
+      "id": "p43",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 43."
+      }
+    },
+    {
+      "id": "p44",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 44."
+      }
+    },
+    {
+      "id": "p45",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 45."
+      }
+    },
+    {
+      "id": "p46",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 46."
+      }
+    },
+    {
+      "id": "p47",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 47."
+      }
+    },
+    {
+      "id": "p48",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 48."
+      }
+    },
+    {
+      "id": "p49",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 49."
+      }
+    },
+    {
+      "id": "p50",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 50."
+      }
+    },
+    {
+      "id": "p51",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 51."
+      }
+    },
+    {
+      "id": "p52",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 52."
+      }
+    },
+    {
+      "id": "p53",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 53."
+      }
+    },
+    {
+      "id": "p54",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 54."
+      }
+    },
+    {
+      "id": "p55",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 55."
+      }
+    },
+    {
+      "id": "p56",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 56."
+      }
+    },
+    {
+      "id": "p57",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 57."
+      }
+    },
+    {
+      "id": "p58",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 58."
+      }
+    },
+    {
+      "id": "p59",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 59."
+      }
+    },
+    {
+      "id": "p60",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 60."
+      }
+    },
+    {
+      "id": "p61",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 61."
+      }
+    },
+    {
+      "id": "p62",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 62."
+      }
+    },
+    {
+      "id": "p63",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 63."
+      }
+    },
+    {
+      "id": "p64",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 64."
+      }
+    },
+    {
+      "id": "p65",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 65."
+      }
+    },
+    {
+      "id": "p66",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 66."
+      }
+    },
+    {
+      "id": "p67",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 67."
+      }
+    },
+    {
+      "id": "p68",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 68."
+      }
+    },
+    {
+      "id": "p69",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 69."
+      }
+    },
+    {
+      "id": "p70",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 70."
+      }
+    },
+    {
+      "id": "p71",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 71."
+      }
+    },
+    {
+      "id": "p72",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 72."
+      }
+    },
+    {
+      "id": "p73",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 73."
+      }
+    },
+    {
+      "id": "p74",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 74."
+      }
+    },
+    {
+      "id": "p75",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 75."
+      }
+    },
+    {
+      "id": "p76",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 76."
+      }
+    },
+    {
+      "id": "p77",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 77."
+      }
+    },
+    {
+      "id": "p78",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 78."
+      }
+    },
+    {
+      "id": "p79",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 79."
+      }
+    },
+    {
+      "id": "p80",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 80."
+      }
+    },
+    {
+      "id": "p81",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 81."
+      }
+    },
+    {
+      "id": "p82",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 82."
+      }
+    },
+    {
+      "id": "p83",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 83."
+      }
+    },
+    {
+      "id": "p84",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 84."
+      }
+    },
+    {
+      "id": "p85",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 85."
+      }
+    },
+    {
+      "id": "p86",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 86."
+      }
+    },
+    {
+      "id": "p87",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 87."
+      }
+    },
+    {
+      "id": "p88",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 88."
+      }
+    },
+    {
+      "id": "p89",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 89."
+      }
+    },
+    {
+      "id": "p90",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 90."
+      }
+    },
+    {
+      "id": "p91",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 91."
+      }
+    },
+    {
+      "id": "p92",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 92."
+      }
+    },
+    {
+      "id": "p93",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 93."
+      }
+    },
+    {
+      "id": "p94",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 94."
+      }
+    },
+    {
+      "id": "p95",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 95."
+      }
+    },
+    {
+      "id": "p96",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 96."
+      }
+    },
+    {
+      "id": "p97",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 97."
+      }
+    },
+    {
+      "id": "p98",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 98."
+      }
+    },
+    {
+      "id": "p99",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 99."
+      }
+    },
+    {
+      "id": "p100",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 100."
+      }
+    },
+    {
+      "id": "p101",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 101."
+      }
+    },
+    {
+      "id": "p102",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 102."
+      }
+    },
+    {
+      "id": "p103",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 103."
+      }
+    },
+    {
+      "id": "p104",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 104."
+      }
+    },
+    {
+      "id": "p105",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 105."
+      }
+    },
+    {
+      "id": "p106",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 106."
+      }
+    },
+    {
+      "id": "p107",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 107."
+      }
+    },
+    {
+      "id": "p108",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 108."
+      }
+    },
+    {
+      "id": "p109",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 109."
+      }
+    },
+    {
+      "id": "p110",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 110."
+      }
+    },
+    {
+      "id": "p111",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 111."
+      }
+    },
+    {
+      "id": "p112",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 112."
+      }
+    },
+    {
+      "id": "p113",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 113."
+      }
+    },
+    {
+      "id": "p114",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 114."
+      }
+    },
+    {
+      "id": "p115",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 115."
+      }
+    },
+    {
+      "id": "p116",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 116."
+      }
+    },
+    {
+      "id": "p117",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 117."
+      }
+    },
+    {
+      "id": "p118",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 118."
+      }
+    },
+    {
+      "id": "p119",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 119."
+      }
+    },
+    {
+      "id": "p120",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 120."
+      }
+    },
+    {
+      "id": "p121",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 121."
+      }
+    },
+    {
+      "id": "p122",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 122."
+      }
+    },
+    {
+      "id": "p123",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 123."
+      }
+    },
+    {
+      "id": "p124",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 124."
+      }
+    },
+    {
+      "id": "p125",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 125."
+      }
+    },
+    {
+      "id": "p126",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 126."
+      }
+    },
+    {
+      "id": "p127",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 127."
+      }
+    },
+    {
+      "id": "p128",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 128."
+      }
+    },
+    {
+      "id": "p129",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 129."
+      }
+    },
+    {
+      "id": "p130",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 130."
+      }
+    },
+    {
+      "id": "p131",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 131."
+      }
+    },
+    {
+      "id": "p132",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 132."
+      }
+    },
+    {
+      "id": "p133",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 133."
+      }
+    },
+    {
+      "id": "p134",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 134."
+      }
+    },
+    {
+      "id": "p135",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 135."
+      }
+    },
+    {
+      "id": "p136",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 136."
+      }
+    },
+    {
+      "id": "p137",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 137."
+      }
+    },
+    {
+      "id": "p138",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 138."
+      }
+    },
+    {
+      "id": "p139",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 139."
+      }
+    },
+    {
+      "id": "p140",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 140."
+      }
+    },
+    {
+      "id": "p141",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 141."
+      }
+    },
+    {
+      "id": "p142",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 142."
+      }
+    },
+    {
+      "id": "p143",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 143."
+      }
+    },
+    {
+      "id": "p144",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 144."
+      }
+    },
+    {
+      "id": "p145",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 145."
+      }
+    },
+    {
+      "id": "p146",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 146."
+      }
+    },
+    {
+      "id": "p147",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 147."
+      }
+    },
+    {
+      "id": "p148",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 148."
+      }
+    },
+    {
+      "id": "p149",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 149."
+      }
+    },
+    {
+      "id": "p150",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 150."
+      }
+    },
+    {
+      "id": "p151",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 151."
+      }
+    },
+    {
+      "id": "p152",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 152."
+      }
+    },
+    {
+      "id": "p153",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 153."
+      }
+    },
+    {
+      "id": "p154",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 154."
+      }
+    },
+    {
+      "id": "p155",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 155."
+      }
+    },
+    {
+      "id": "p156",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 156."
+      }
+    },
+    {
+      "id": "p157",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 157."
+      }
+    },
+    {
+      "id": "p158",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 158."
+      }
+    },
+    {
+      "id": "p159",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 159."
+      }
+    },
+    {
+      "id": "p160",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 160."
+      }
+    },
+    {
+      "id": "p161",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 161."
+      }
+    },
+    {
+      "id": "p162",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 162."
+      }
+    },
+    {
+      "id": "p163",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 163."
+      }
+    },
+    {
+      "id": "p164",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 164."
+      }
+    },
+    {
+      "id": "p165",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 165."
+      }
+    },
+    {
+      "id": "p166",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 166."
+      }
+    },
+    {
+      "id": "p167",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 167."
+      }
+    },
+    {
+      "id": "p168",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 168."
+      }
+    },
+    {
+      "id": "p169",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 169."
+      }
+    },
+    {
+      "id": "p170",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 170."
+      }
+    },
+    {
+      "id": "p171",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 171."
+      }
+    },
+    {
+      "id": "p172",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 172."
+      }
+    },
+    {
+      "id": "p173",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 173."
+      }
+    },
+    {
+      "id": "p174",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 174."
+      }
+    },
+    {
+      "id": "p175",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 175."
+      }
+    },
+    {
+      "id": "p176",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 176."
+      }
+    },
+    {
+      "id": "p177",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 177."
+      }
+    },
+    {
+      "id": "p178",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 178."
+      }
+    },
+    {
+      "id": "p179",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 179."
+      }
+    },
+    {
+      "id": "p180",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 180."
+      }
+    },
+    {
+      "id": "p181",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 181."
+      }
+    },
+    {
+      "id": "p182",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 182."
+      }
+    },
+    {
+      "id": "p183",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 183."
+      }
+    },
+    {
+      "id": "p184",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 184."
+      }
+    },
+    {
+      "id": "p185",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 185."
+      }
+    },
+    {
+      "id": "p186",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 186."
+      }
+    },
+    {
+      "id": "p187",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 187."
+      }
+    },
+    {
+      "id": "p188",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 188."
+      }
+    },
+    {
+      "id": "p189",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 189."
+      }
+    },
+    {
+      "id": "p190",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 190."
+      }
+    },
+    {
+      "id": "p191",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 191."
+      }
+    },
+    {
+      "id": "p192",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 192."
+      }
+    },
+    {
+      "id": "p193",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 193."
+      }
+    },
+    {
+      "id": "p194",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 194."
+      }
+    },
+    {
+      "id": "p195",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 195."
+      }
+    },
+    {
+      "id": "p196",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 196."
+      }
+    },
+    {
+      "id": "p197",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 197."
+      }
+    },
+    {
+      "id": "p198",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 198."
+      }
+    },
+    {
+      "id": "p199",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 199."
+      }
+    },
+    {
+      "id": "p200",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 200."
+      }
+    },
+    {
+      "id": "p201",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 201."
+      }
+    },
+    {
+      "id": "p202",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 202."
+      }
+    },
+    {
+      "id": "p203",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 203."
+      }
+    },
+    {
+      "id": "p204",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 204."
+      }
+    },
+    {
+      "id": "p205",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 205."
+      }
+    },
+    {
+      "id": "p206",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 206."
+      }
+    },
+    {
+      "id": "p207",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 207."
+      }
+    },
+    {
+      "id": "p208",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 208."
+      }
+    },
+    {
+      "id": "p209",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 209."
+      }
+    },
+    {
+      "id": "p210",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 210."
+      }
+    },
+    {
+      "id": "p211",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 211."
+      }
+    },
+    {
+      "id": "p212",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 212."
+      }
+    },
+    {
+      "id": "p213",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 213."
+      }
+    },
+    {
+      "id": "p214",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 214."
+      }
+    },
+    {
+      "id": "p215",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 215."
+      }
+    },
+    {
+      "id": "p216",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 216."
+      }
+    },
+    {
+      "id": "p217",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 217."
+      }
+    },
+    {
+      "id": "p218",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 218."
+      }
+    },
+    {
+      "id": "p219",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 219."
+      }
+    },
+    {
+      "id": "p220",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 220."
+      }
+    },
+    {
+      "id": "p221",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 221."
+      }
+    },
+    {
+      "id": "p222",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 222."
+      }
+    },
+    {
+      "id": "p223",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 223."
+      }
+    },
+    {
+      "id": "p224",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 224."
+      }
+    },
+    {
+      "id": "p225",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 225."
+      }
+    },
+    {
+      "id": "p226",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 226."
+      }
+    },
+    {
+      "id": "p227",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 227."
+      }
+    },
+    {
+      "id": "p228",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 228."
+      }
+    },
+    {
+      "id": "p229",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 229."
+      }
+    },
+    {
+      "id": "p230",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 230."
+      }
+    },
+    {
+      "id": "p231",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 231."
+      }
+    },
+    {
+      "id": "p232",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 232."
+      }
+    },
+    {
+      "id": "p233",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 233."
+      }
+    },
+    {
+      "id": "p234",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 234."
+      }
+    },
+    {
+      "id": "p235",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 235."
+      }
+    },
+    {
+      "id": "p236",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 236."
+      }
+    },
+    {
+      "id": "p237",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 237."
+      }
+    },
+    {
+      "id": "p238",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 238."
+      }
+    },
+    {
+      "id": "p239",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 239."
+      }
+    },
+    {
+      "id": "p240",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 240."
+      }
+    },
+    {
+      "id": "p241",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 241."
+      }
+    },
+    {
+      "id": "p242",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 242."
+      }
+    },
+    {
+      "id": "p243",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 243."
+      }
+    },
+    {
+      "id": "p244",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 244."
+      }
+    },
+    {
+      "id": "p245",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 245."
+      }
+    },
+    {
+      "id": "p246",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 246."
+      }
+    },
+    {
+      "id": "p247",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 247."
+      }
+    },
+    {
+      "id": "p248",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 248."
+      }
+    },
+    {
+      "id": "p249",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 249."
+      }
+    },
+    {
+      "id": "p250",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 250."
+      }
+    },
+    {
+      "id": "p251",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 251."
+      }
+    },
+    {
+      "id": "p252",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 252."
+      }
+    },
+    {
+      "id": "p253",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 253."
+      }
+    },
+    {
+      "id": "p254",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 254."
+      }
+    },
+    {
+      "id": "p255",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 255."
+      }
+    },
+    {
+      "id": "p256",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 256."
+      }
+    },
+    {
+      "id": "p257",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 257."
+      }
+    },
+    {
+      "id": "p258",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 258."
+      }
+    },
+    {
+      "id": "p259",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 259."
+      }
+    },
+    {
+      "id": "p260",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 260."
+      }
+    },
+    {
+      "id": "p261",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 261."
+      }
+    },
+    {
+      "id": "p262",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 262."
+      }
+    },
+    {
+      "id": "p263",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 263."
+      }
+    },
+    {
+      "id": "p264",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 264."
+      }
+    },
+    {
+      "id": "p265",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 265."
+      }
+    },
+    {
+      "id": "p266",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 266."
+      }
+    },
+    {
+      "id": "p267",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 267."
+      }
+    },
+    {
+      "id": "p268",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 268."
+      }
+    },
+    {
+      "id": "p269",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 269."
+      }
+    },
+    {
+      "id": "p270",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 270."
+      }
+    },
+    {
+      "id": "p271",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 271."
+      }
+    },
+    {
+      "id": "p272",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 272."
+      }
+    },
+    {
+      "id": "p273",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 273."
+      }
+    },
+    {
+      "id": "p274",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 274."
+      }
+    },
+    {
+      "id": "p275",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 275."
+      }
+    },
+    {
+      "id": "p276",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 276."
+      }
+    },
+    {
+      "id": "p277",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 277."
+      }
+    },
+    {
+      "id": "p278",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 278."
+      }
+    },
+    {
+      "id": "p279",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 279."
+      }
+    },
+    {
+      "id": "p280",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 280."
+      }
+    },
+    {
+      "id": "p281",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 281."
+      }
+    },
+    {
+      "id": "p282",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 282."
+      }
+    },
+    {
+      "id": "p283",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 283."
+      }
+    },
+    {
+      "id": "p284",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 284."
+      }
+    },
+    {
+      "id": "p285",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 285."
+      }
+    },
+    {
+      "id": "p286",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 286."
+      }
+    },
+    {
+      "id": "p287",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 287."
+      }
+    },
+    {
+      "id": "p288",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 288."
+      }
+    },
+    {
+      "id": "p289",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 289."
+      }
+    },
+    {
+      "id": "p290",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 290."
+      }
+    },
+    {
+      "id": "p291",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 291."
+      }
+    },
+    {
+      "id": "p292",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 292."
+      }
+    },
+    {
+      "id": "p293",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 293."
+      }
+    },
+    {
+      "id": "p294",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 294."
+      }
+    },
+    {
+      "id": "p295",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 295."
+      }
+    },
+    {
+      "id": "p296",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 296."
+      }
+    },
+    {
+      "id": "p297",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 297."
+      }
+    },
+    {
+      "id": "p298",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 298."
+      }
+    },
+    {
+      "id": "p299",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 299."
+      }
+    },
+    {
+      "id": "p300",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 300."
+      }
+    },
+    {
+      "id": "p301",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 301."
+      }
+    },
+    {
+      "id": "p302",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 302."
+      }
+    },
+    {
+      "id": "p303",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 303."
+      }
+    },
+    {
+      "id": "p304",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 304."
+      }
+    },
+    {
+      "id": "p305",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 305."
+      }
+    },
+    {
+      "id": "p306",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 306."
+      }
+    },
+    {
+      "id": "p307",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 307."
+      }
+    },
+    {
+      "id": "p308",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 308."
+      }
+    },
+    {
+      "id": "p309",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 309."
+      }
+    },
+    {
+      "id": "p310",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 310."
+      }
+    },
+    {
+      "id": "p311",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 311."
+      }
+    },
+    {
+      "id": "p312",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 312."
+      }
+    },
+    {
+      "id": "p313",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 313."
+      }
+    },
+    {
+      "id": "p314",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 314."
+      }
+    },
+    {
+      "id": "p315",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 315."
+      }
+    },
+    {
+      "id": "p316",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 316."
+      }
+    },
+    {
+      "id": "p317",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 317."
+      }
+    },
+    {
+      "id": "p318",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 318."
+      }
+    },
+    {
+      "id": "p319",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 319."
+      }
+    },
+    {
+      "id": "p320",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 320."
+      }
+    },
+    {
+      "id": "p321",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 321."
+      }
+    },
+    {
+      "id": "p322",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 322."
+      }
+    },
+    {
+      "id": "p323",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 323."
+      }
+    },
+    {
+      "id": "p324",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 324."
+      }
+    },
+    {
+      "id": "p325",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 325."
+      }
+    },
+    {
+      "id": "p326",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 326."
+      }
+    },
+    {
+      "id": "p327",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 327."
+      }
+    },
+    {
+      "id": "p328",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 328."
+      }
+    },
+    {
+      "id": "p329",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 329."
+      }
+    },
+    {
+      "id": "p330",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 330."
+      }
+    },
+    {
+      "id": "p331",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 331."
+      }
+    },
+    {
+      "id": "p332",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 332."
+      }
+    },
+    {
+      "id": "p333",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 333."
+      }
+    },
+    {
+      "id": "p334",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 334."
+      }
+    },
+    {
+      "id": "p335",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 335."
+      }
+    },
+    {
+      "id": "p336",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 336."
+      }
+    },
+    {
+      "id": "p337",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 337."
+      }
+    },
+    {
+      "id": "p338",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 338."
+      }
+    },
+    {
+      "id": "p339",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 339."
+      }
+    },
+    {
+      "id": "p340",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 340."
+      }
+    },
+    {
+      "id": "p341",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 341."
+      }
+    },
+    {
+      "id": "p342",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 342."
+      }
+    },
+    {
+      "id": "p343",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 343."
+      }
+    },
+    {
+      "id": "p344",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 344."
+      }
+    },
+    {
+      "id": "p345",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 345."
+      }
+    },
+    {
+      "id": "p346",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 346."
+      }
+    },
+    {
+      "id": "p347",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 347."
+      }
+    },
+    {
+      "id": "p348",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 348."
+      }
+    },
+    {
+      "id": "p349",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 349."
+      }
+    },
+    {
+      "id": "p350",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 350."
+      }
+    },
+    {
+      "id": "p351",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 351."
+      }
+    },
+    {
+      "id": "p352",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 352."
+      }
+    },
+    {
+      "id": "p353",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 353."
+      }
+    },
+    {
+      "id": "p354",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 354."
+      }
+    },
+    {
+      "id": "p355",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 355."
+      }
+    },
+    {
+      "id": "p356",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 356."
+      }
+    },
+    {
+      "id": "p357",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 357."
+      }
+    },
+    {
+      "id": "p358",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 358."
+      }
+    },
+    {
+      "id": "p359",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 359."
+      }
+    },
+    {
+      "id": "p360",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 360."
+      }
+    },
+    {
+      "id": "p361",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 361."
+      }
+    },
+    {
+      "id": "p362",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 362."
+      }
+    },
+    {
+      "id": "p363",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 363."
+      }
+    },
+    {
+      "id": "p364",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 364."
+      }
+    },
+    {
+      "id": "p365",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 365."
+      }
+    },
+    {
+      "id": "p366",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 366."
+      }
+    },
+    {
+      "id": "p367",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 367."
+      }
+    },
+    {
+      "id": "p368",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 368."
+      }
+    },
+    {
+      "id": "p369",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 369."
+      }
+    },
+    {
+      "id": "p370",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 370."
+      }
+    },
+    {
+      "id": "p371",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 371."
+      }
+    },
+    {
+      "id": "p372",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 372."
+      }
+    },
+    {
+      "id": "p373",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 373."
+      }
+    },
+    {
+      "id": "p374",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 374."
+      }
+    },
+    {
+      "id": "p375",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 375."
+      }
+    },
+    {
+      "id": "p376",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 376."
+      }
+    },
+    {
+      "id": "p377",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 377."
+      }
+    },
+    {
+      "id": "p378",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 378."
+      }
+    },
+    {
+      "id": "p379",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 379."
+      }
+    },
+    {
+      "id": "p380",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 380."
+      }
+    },
+    {
+      "id": "p381",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 381."
+      }
+    },
+    {
+      "id": "p382",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 382."
+      }
+    },
+    {
+      "id": "p383",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 383."
+      }
+    },
+    {
+      "id": "p384",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 384."
+      }
+    },
+    {
+      "id": "p385",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 385."
+      }
+    },
+    {
+      "id": "p386",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 386."
+      }
+    },
+    {
+      "id": "p387",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 387."
+      }
+    },
+    {
+      "id": "p388",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 388."
+      }
+    },
+    {
+      "id": "p389",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 389."
+      }
+    },
+    {
+      "id": "p390",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 390."
+      }
+    },
+    {
+      "id": "p391",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 391."
+      }
+    },
+    {
+      "id": "p392",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 392."
+      }
+    },
+    {
+      "id": "p393",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 393."
+      }
+    },
+    {
+      "id": "p394",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 394."
+      }
+    },
+    {
+      "id": "p395",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 395."
+      }
+    },
+    {
+      "id": "p396",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 396."
+      }
+    },
+    {
+      "id": "p397",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 397."
+      }
+    },
+    {
+      "id": "p398",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 398."
+      }
+    },
+    {
+      "id": "p399",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Painel 399."
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "state-opens-events",
+      "panel": "state",
+      "trigger": "activate",
+      "do": "navigate",
+      "view": "events"
+    },
+    {
+      "id": "ops-pause",
+      "panel": "ops",
+      "trigger": "activate",
+      "do": "invoke-operation",
+      "operation": "pause-training"
+    }
+  ],
+  "operations": [
+    {
+      "id": "pause-training",
+      "label": "Pausar treino",
+      "ref": {
+        "source": "lab",
+        "id": "training.pause"
+      }
+    }
+  ]
+}

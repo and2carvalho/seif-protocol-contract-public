@@ -1,0 +1,16 @@
+{
+  "schema": "seif.view-app.v1",
+  "id": "minimal.app",
+  "version": 1,
+  "title": "Minimal package",
+  "project": {
+    "ref": "workspace:ws_example"
+  },
+  "views": [
+    {
+      "path": "views/minimal.view.json",
+      "digest": "sha256:80f16d9fbf56182385fe1c0f055a702661f8e7acafc6827dbdb7c3710de84080"
+    }
+  ],
+  "source_types": []
+}

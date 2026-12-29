@@ -1,0 +1,53 @@
+{
+  "schema": "seif.spatial-profile.v1",
+  "anchor": {
+    "ref": "workspace:plain-b",
+    "coord": {
+      "path": [
+        [
+          "server",
+          "self"
+        ],
+        [
+          "nexus",
+          "host"
+        ],
+        [
+          "workspace",
+          "plain-b"
+        ]
+      ],
+      "key": "seif:/server=self/nexus=host/workspace=plain-b",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "anchored": false
+    }
+  },
+  "scope": {
+    "mode": "subtree",
+    "rule": "anchor-and-descendants"
+  },
+  "grants": [],
+  "inventory": {
+    "agents": [
+      {
+        "ref": {
+          "kind": "agent",
+          "id": "plain-b/declared"
+        },
+        "kind": "agent",
+        "declared": true,
+        "observed": false,
+        "running": "RUNNING"
+      }
+    ],
+    "teams": [],
+    "routines": [],
+    "skills": [],
+    "tools": []
+  },
+  "trust_basis": {
+    "kind": "workspace-store",
+    "residual_risk": "The workspace store is the local source of truth."
+  },
+  "unknowns": []
+}

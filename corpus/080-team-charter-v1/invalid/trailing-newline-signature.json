@@ -1,0 +1,43 @@
+{
+  "schema": "seif.team-charter.v1",
+  "charter_id": "charter-example",
+  "tenant_id": "tenant-example",
+  "grantor": "owner-example",
+  "grantee_executors": [
+    "agent-example"
+  ],
+  "max_teams": 2,
+  "max_members": 2,
+  "allowed_roles": [
+    "executor"
+  ],
+  "capability_ceiling": [
+    "tool:shell.read"
+  ],
+  "ttl_seconds": 86400,
+  "created_at": "2026-01-01T00:00:00Z",
+  "expires_at": "2026-01-02T00:00:00Z",
+  "classification_ceiling": "INTERNAL",
+  "may_create_roles": false,
+  "may_cross_tenant": false,
+  "max_depth": 0,
+  "depth": 0,
+  "state": {
+    "status": "active",
+    "teams_used": [
+      "team-example"
+    ],
+    "roles_created": [],
+    "budget_used": 0,
+    "delegated_teams": 0,
+    "delegated_budget": 0,
+    "last_receipt_digest": "sha256:664dcdb16e94192f2520668254daf84e097c98e0474f983a3d5663dd3eafe958"
+  },
+  "digest": "sha256:97d39e71a2ed27bffd8c46c365f0b80d9a8f5170d94875b8a5c31fa21fc2632e",
+  "signature": {
+    "algorithm": "Ed25519",
+    "key_id": "test-owner-anchor",
+    "encoding": "base64url-no-padding",
+    "value": "zuTfTvv0uX7ihT4Q92RHolT7foM69kY-3jaUZhZDuwYrtpcQ97ra4XM1zC_RDFLRRcnoMSI8dtFZz3qENeKDBQ\n"
+  }
+}

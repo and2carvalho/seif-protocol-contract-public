@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-ENVELOPE-v1.json",
+  "title": "SEIF-ENVELOPE-v1 (historical snapshot)",
+  "description": "HISTORICAL, NON-AUTHORITATIVE v1 snapshot retained only for old links. It is not an active specification. The sole active envelope contract is the vendored seif-schema v0.1.1 bundle at src/seif_protocol_contract/_vendor/seif_schema_bundle/envelope.schema.json, sourced from and2carvalho/seif-schema release v0.1.1 commit 0775af420358fc5801834a75259bc9cd60bc5166.",
+  "$comment": "Do not implement from or update this snapshot. Follow the canonical vendored bundle and seif-schema.lock.json.",
+  "deprecated": true,
+  "x-canonical-pointer": {
+    "schema": "../../src/seif_protocol_contract/_vendor/seif_schema_bundle/envelope.schema.json",
+    "lock": "../../src/seif_protocol_contract/_vendor/seif-schema.lock.json"
+  },
+  "type": "object",
+  "required": ["frontmatter", "body"],
+  "properties": {
+    "frontmatter": {
+      "type": "object",
+      "required": ["protocol", "classification", "instruction"],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "pattern": "^SEIF-[A-Z0-9-]+-v[0-9]+$",
+          "description": "Schema id — routes parser and CLI verb family"
+        },
+        "module_id": { "type": "string" },
+        "cycle_id": { "type": "string" },
+        "pending_id": {
+          "type": "string",
+          "description": "RESERVED ROUTING KEY (c737 #4). Stable routing identifier with a fixed canonical position; no producer writes it and no consumer reads its value yet (audited 2026-06-24). Retained — not removed — because it is part of the canonicalization key order; it returns to active use when a pending-routing flow lands. Optional."
+        },
+        "classification": {
+          "type": "string",
+          "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Human+AI contract — replaces legacy _instruction JSON key"
+        },
+        "decay_exempt": { "type": "boolean" },
+        "input_kind": {
+          "type": "string",
+          "enum": ["prose", "code_topology", "code_sketch"],
+          "description": "Band-4 retrieval semantics (c736 F4 + c737 #2 — now CONSUMED at rank time). Artifact-level kind the retrieval ranker weights IN ADDITION to the per-chunk structural Kind: code_topology/code_sketch↑ for API/architecture/infra, prose neutral (prose↑ for product/governance remains the Q2 follow-up). Written by absorb/compress; resolved by resonance.ResolveInputKind. Optional and non-volatile (excluded from the signing-meaning hash). Absent → ranker derives the family from file type, else neutral (no regression)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Band-4 retrieval semantics (c736 F4 + c737 #2). Mapper category hint (e.g. knowledge, context, cycle). It maps onto the same families as input_kind (a code-typed artifact is code_topology, a markdown/text artifact is prose), so the ranker's input_kind weighting also consults the artifact category — it is no longer informational-only. Optional."
+        },
+        "integrity_hash": {
+          "type": "string",
+          "description": "ADVISORY/DECORATIVE on typed envelopes (c737 #5): a short content hash recorded for cheap drift detection, NOT a binding signature. The authoritative per-artifact provenance is the detached SEIF-EVIDENCE-v1 birth-frame; this field's value is excluded from the canonical signing-meaning scope."
+        },
+        "key_fingerprint": {
+          "type": "string",
+          "description": "ADVISORY/DECORATIVE on typed envelopes (c737 #5): not written to typed envelopes in practice — real key fingerprints and signatures live on the detached SEIF-EVIDENCE-v1 birth-frame, which is the binding per-artifact provenance. Excluded from the canonical signing-meaning scope."
+        },
+        "signature": {
+          "type": "object",
+          "description": "ADVISORY/DECORATIVE on typed envelopes (c737 #5): not the binding signature for an artifact. Authoritative cryptographic provenance is the detached SEIF-EVIDENCE-v1 birth-frame; this field is excluded from the canonical signing-meaning scope."
+        },
+        "generated_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    },
+    "body": {
+      "type": "object",
+      "description": "Semantic payload only — no routing fields"
+    }
+  },
+  "additionalProperties": false
+}

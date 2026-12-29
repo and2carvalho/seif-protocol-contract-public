@@ -1,0 +1,33 @@
+{
+  "protocol": "SEIF-WORKSTATION-READ-AUTHORIZATION-v1",
+  "name": "063-workstation-read-authz",
+  "status": "candidate",
+  "spec": "seif-protocol/spec/core/workstation-read-authorization.md",
+  "schemas": "seif-schema/experiments/workstation-read-authz/registry.json",
+  "description": "Offline request vectors for candidate session-principal and owner-side resource read authorization. Public denies are uniform; expected internal reason codes exist only for the independent test.",
+  "license": "CC0-1.0",
+  "outside_conformance_baseline": true,
+  "cases": [
+    {"id": "own-seif-session-body", "path": "own-seif-session-body.json", "expected": "allowed"},
+    {"id": "own-workstation-perspective", "path": "own-workstation-perspective.json", "expected": "allowed"},
+    {"id": "cross-session-valid-grant", "path": "cross-session-valid-grant.json", "expected": "allowed"},
+    {"id": "cross-session-no-grant", "path": "cross-session-no-grant.json", "expected": "denied"},
+    {"id": "wrong-requester", "path": "wrong-requester.json", "expected": "denied"},
+    {"id": "caller-spoofs-requester", "path": "caller-spoofs-requester.json", "expected": "denied"},
+    {"id": "expired-grant", "path": "expired-grant.json", "expected": "denied"},
+    {"id": "revoked-grant", "path": "revoked-grant.json", "expected": "denied"},
+    {"id": "metadata-grant-cannot-read-body", "path": "metadata-grant-cannot-read-body.json", "expected": "denied"},
+    {"id": "host-workspace-boundary", "path": "host-workspace-boundary.json", "expected": "denied"},
+    {"id": "room-without-grant", "path": "room-without-grant.json", "expected": "denied"},
+    {"id": "journal-without-grant", "path": "journal-without-grant.json", "expected": "denied"},
+    {"id": "no-authenticated-principal", "path": "no-authenticated-principal.json", "expected": "denied"},
+    {"id": "authority-unavailable", "path": "authority-unavailable.json", "expected": "denied"},
+    {"id": "classification-over-ceiling", "path": "classification-over-ceiling.json", "expected": "denied"},
+    {"id": "room-retention-expired", "path": "room-retention-expired.json", "expected": "denied"},
+    {"id": "grantor-not-resource-owner", "path": "grantor-not-resource-owner.json", "expected": "denied"},
+    {"id": "request-action-resource-kind-mismatch", "path": "request-action-resource-kind-mismatch.json", "expected": "denied"},
+    {"id": "grant-action-resource-kind-mismatch", "path": "grant-action-resource-kind-mismatch.json", "expected": "denied"},
+    {"id": "wrong-target-principal", "path": "wrong-target-principal.json", "expected": "denied"},
+    {"id": "own-session-source-policy-denied", "path": "own-session-source-policy-denied.json", "expected": "denied"}
+  ]
+}

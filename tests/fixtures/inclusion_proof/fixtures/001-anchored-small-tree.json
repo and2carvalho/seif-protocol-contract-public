@@ -1,0 +1,32 @@
+{
+  "description": "tree_size=4, leaf_index=2. Non-trivial audit_path with 2 levels - exercises both sides (R then L) and reconstruction.",
+  "expected": {
+    "envelope_canonical_hash": "ac0f917ec15ab7557d8dfa87417f32ac6659542f0c3e8fb096d53d862b67e48d",
+    "leaf_hash": "fca89f57c9f8c8eb4047a7ff9d333acf9e0f3384b20b255bceab0f216dcca267",
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "sth_canonical_payload_hash": "83e4dac22749be7b219ad787474ad80da037ac775da654cb72e0412e4734f942",
+    "tree_head_hash": "bdd1c5ff55b19cb6b0e7c761bf9a6ccaa27fbbfc07b74f1fabb6e911a0bd2ab3"
+  },
+  "input_body": {
+    "audit_path": [
+      {
+        "sibling_hash": "f76836325aec5699d8d71f8e42e9d47c5c29b08059ba296384f7ca40ad3a40ae",
+        "side": "R"
+      },
+      {
+        "sibling_hash": "60a53eed0de87a90c8e59427c59c46253c33a76a09502a51801300927b7e6bdc",
+        "side": "L"
+      }
+    ],
+    "entry_id": "log_cccccccc-cccc-4ccc-8ccc-ccccccccccc3",
+    "leaf_index": 2,
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "status": "anchored",
+    "tree_head_pubkey_b64": "yFOtDwzSthmuqSzuxP1Wok1kmdWEznklfkXP2BObYKc=",
+    "tree_head_signature": "z8DnF4R8NFLHyBnDPp3iRwryxi0yNC9KL/Kf8pUFGpo68hn433UXPe/PsGys6UshGQItu4u7Yu8Jv/7L1WqcDA==",
+    "tree_head_signed_at": "2026-05-27T16:00:00Z",
+    "tree_size": 4
+  },
+  "name": "001-anchored-small-tree",
+  "scope": "envelope_canonical_bytes_plus_sth_payload_bytes"
+}

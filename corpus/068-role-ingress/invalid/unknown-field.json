@@ -1,0 +1,24 @@
+{
+  "schema": "seif.role-ingress.v1",
+  "cycle": "c17-fase10-integrated-editor",
+  "orchestrators": [
+    "dyan"
+  ],
+  "rules": "Ingress selects instructions only.",
+  "roles": [
+    {
+      "id": "executor",
+      "client": "codex",
+      "executor_id_prefix": "kerwal",
+      "context_profile": "executor",
+      "skills": [
+        "seif-executor"
+      ],
+      "onboarding": "plans/ecossistema/briefs/c17-onboard-executor.md",
+      "measure": [],
+      "presentation": "@guru {executor_id} (executor) pronto",
+      "wait_for": "aguarde o brief"
+    }
+  ],
+  "unknown": true
+}

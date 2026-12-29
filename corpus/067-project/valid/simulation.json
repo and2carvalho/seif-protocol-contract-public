@@ -1,0 +1,265 @@
+{
+  "schema": "SEIF-PROJECT-v1",
+  "profile": "simulation",
+  "project": {
+    "name": "SEIF Project",
+    "slug": "seif-project",
+    "purpose": "Single-image isolated project runtime."
+  },
+  "workspaces": [
+    {
+      "key": "main",
+      "title": "main",
+      "role": "project-workspace",
+      "identity": {
+        "generate_on_first_start": true
+      },
+      "store": {
+        "kind": "volume",
+        "volume": "project-store"
+      },
+      "access": "read-write",
+      "room": {
+        "enabled": true,
+        "scope": "workspace-only"
+      },
+      "context": {
+        "scope": "workspace-only",
+        "profile": "main"
+      }
+    }
+  ],
+  "runtime": {
+    "network": {
+      "mode": "private"
+    },
+    "credentials": [
+      {
+        "name": "SEIF_CONTRACT_PAT",
+        "purpose": "Read the private SEIF contract source during image build.",
+        "scope": "build",
+        "optional": true,
+        "inputs": [
+          "process-environment",
+          "local-dotenv"
+        ]
+      }
+    ],
+    "services": [
+      {
+        "name": "api",
+        "role": "api",
+        "image": {
+          "reference": "registry.example/seif-project-runtime",
+          "pin": {
+            "kind": "commit",
+            "value": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+          }
+        },
+        "placement": "container",
+        "components": [
+          "cli",
+          "daemon",
+          "langchain-seif-api"
+        ],
+        "ports": [
+          {
+            "container": 8000,
+            "exposure": "host",
+            "host": 18000,
+            "bind": "127.0.0.1"
+          }
+        ],
+        "volumes": [
+          {
+            "source": {
+              "kind": "volume",
+              "name": "project-store"
+            },
+            "target": "/data/seif",
+            "access": "read-write"
+          }
+        ],
+        "environment": [
+          {
+            "name": "SEIF_CONTRACT_PAT",
+            "kind": "reference"
+          }
+        ],
+        "build_uses": [
+          "SEIF_CONTRACT_PAT"
+        ],
+        "build": {
+          "context": ".",
+          "dockerfile": "containers/runtime/Dockerfile",
+          "inputs": [
+            {
+              "name": "seif-cli",
+              "path": "vendor/seif-cli",
+              "role": "runtime-cli-and-workstation",
+              "source_commit": "afd770023f2f0de9d224ee8ff6f17fd13ce3fa8c"
+            },
+            {
+              "name": "langchain-seif",
+              "path": "vendor/langchain-seif",
+              "role": "studio-and-agent-api",
+              "source_commit": "967a0be1d461ab7b90e77e5ff7c199b4905787c7"
+            },
+            {
+              "name": "project-config",
+              "path": "project.json",
+              "role": "workspace-registry-and-build-contract",
+              "source_commit": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+            }
+          ],
+          "outputs": [],
+          "source_commit": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+        },
+        "command": [
+          "seifrt",
+          "api"
+        ]
+      },
+      {
+        "name": "studio",
+        "role": "studio",
+        "image": {
+          "reference": "registry.example/seif-project-runtime",
+          "pin": {
+            "kind": "commit",
+            "value": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+          }
+        },
+        "placement": "container",
+        "components": [
+          "studio"
+        ],
+        "ports": [
+          {
+            "container": 5173,
+            "exposure": "internal"
+          }
+        ],
+        "volumes": [],
+        "environment": [],
+        "build_uses": [],
+        "command": [
+          "seifrt",
+          "studio"
+        ]
+      },
+      {
+        "name": "workstation",
+        "role": "workstation",
+        "image": {
+          "reference": "registry.example/seif-project-runtime",
+          "pin": {
+            "kind": "commit",
+            "value": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+          }
+        },
+        "placement": "container",
+        "components": [
+          "workstation"
+        ],
+        "ports": [
+          {
+            "container": 5173,
+            "exposure": "host",
+            "host": 15173,
+            "bind": "127.0.0.1"
+          }
+        ],
+        "volumes": [],
+        "environment": [],
+        "build_uses": [],
+        "command": [
+          "seifrt",
+          "workstation"
+        ]
+      }
+    ],
+    "workspace_mappings": [
+      {
+        "workspace": "main",
+        "source": {
+          "workspace": "inner-outter-context",
+          "path": "simulations/ioc-g2-dev"
+        },
+        "target": "/runtime/workspaces/main",
+        "access": "read-write",
+        "git_metadata": {
+          "strategy": "rewrite-worktree-pointer"
+        }
+      }
+    ],
+    "ingress": [
+      {
+        "service": "workstation",
+        "listener_port": 5173,
+        "exposure": "tailnet-only",
+        "route": {
+          "path": "/workstation"
+        },
+        "transports": [
+          "http",
+          "websocket",
+          "tls-termination"
+        ],
+        "authentication": "required",
+        "health": {
+          "path": "/health/ready",
+          "required": true
+        }
+      },
+      {
+        "service": "api",
+        "listener_port": 8000,
+        "exposure": "tailnet-only",
+        "route": {
+          "path": "/api"
+        },
+        "transports": [
+          "http"
+        ],
+        "authentication": "service-managed",
+        "health": {
+          "path": "/health",
+          "required": true
+        }
+      }
+    ],
+    "observations": {
+      "workspace_mappings": [
+        {
+          "workspace": "main",
+          "state": "available",
+          "provenance": "observed",
+          "source_path": "/workspace/inner-outter-context/worktrees/ioc",
+          "target": "/runtime/workspaces/main"
+        }
+      ],
+      "ingress": [
+        {
+          "service": "workstation",
+          "state": "available",
+          "provenance": "observed",
+          "listener": {
+            "bind": "0.0.0.0",
+            "port": 5173
+          },
+          "health": "healthy",
+          "access_scope": "tailnet-only",
+          "resolved_url": "https://ioc.node.example.invalid/workstation"
+        },
+        {
+          "service": "api",
+          "state": "unavailable",
+          "provenance": "observed",
+          "access_scope": "tailnet-only",
+          "detail": "no listener observed on declared port 8000"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "seif.team-charter-receipt.v1",
+  "sequence": 2,
+  "at": "2026-01-01T00:00:02Z",
+  "action": "retire_team",
+  "charter_id": "charter-example",
+  "charter_digest": "sha256:97d39e71a2ed27bffd8c46c365f0b80d9a8f5170d94875b8a5c31fa21fc2632e",
+  "tenant_id": "tenant-example",
+  "team_id": "team-example",
+  "proposed_by": "agent-example",
+  "actor": "agent-example",
+  "actor_identity_assurance": "claimed",
+  "authorization_basis": "owner-charter",
+  "result": "ok",
+  "digest": "sha256:8d3ba5cfe4be5e8abda3e7d68d7f4ef797b3dc5e3b8c861e30ddc51f1a623a40"
+}

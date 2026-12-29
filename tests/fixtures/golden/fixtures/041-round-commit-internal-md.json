@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: commit + text/markdown, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "# Title\n\nBody paragraph.\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/markdown",
+    "kind": "commit",
+    "metadata": {
+      "branch": "main"
+    },
+    "workspace_id": "ws_test_fixture_041"
+  },
+  "expected": {
+    "canonical_hash": "6c53563e3ec42ece1ca708017abb79b0dbcf8aebc24c74f330e5cd4819721b57",
+    "signature": "6478fea8d583c7feae71a5ab90d17852011f1873c7651bb1cf5c8593eec5b5bfc85c3f1b2a97cae3c98f92eee27a21d1f7196e16cc2ebf4ed9dfc5cfd7160601",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "041-round-commit-internal-md"
+}

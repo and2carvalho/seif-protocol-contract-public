@@ -1,0 +1,558 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seif.dev/schemas/workspace-file-capability-v1.schema.json",
+  "title": "SEIF workspace file capability decision candidate",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/grant"
+    },
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/decision"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/consume_request"
+    },
+    {
+      "$ref": "#/$defs/consume_response"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": "^(?![\\s\\S]*\\n)[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+    },
+    "date_time": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?![\\s\\S]*\\n)\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])[Tt](?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:[Zz]|[+-](?:[01]\\d|2[0-3]):[0-5]\\d)$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^(?![\\s\\S]*\\n)sha256:[0-9a-f]{64}$"
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "project",
+            "simulation"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "grant_id",
+        "capability",
+        "principal",
+        "workspace_id",
+        "target",
+        "operations",
+        "issued_at",
+        "expires_at",
+        "source"
+      ],
+      "properties": {
+        "schema": {
+          "const": "seif.workspace.file-capability.v1"
+        },
+        "grant_id": {
+          "$ref": "#/$defs/id"
+        },
+        "capability": {
+          "const": "workspace.file.write"
+        },
+        "principal": {
+          "$ref": "#/$defs/principal"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "create",
+              "update",
+              "delete"
+            ]
+          }
+        },
+        "issued_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref",
+            "pointer"
+          ],
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/id"
+            },
+            "pointer": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512,
+              "pattern": "^(?![\\s\\S]*\\n)(?:/(?:[^~\\u0000-\\u001f\\u007f\\u2028\\u2029/]|~[01])*)+$"
+            }
+          }
+        }
+      }
+    },
+    "principal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id",
+        "issuer"
+      ],
+      "properties": {
+        "kind": {
+          "const": "user"
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "issuer": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "request_id",
+        "workspace_id",
+        "target",
+        "operation",
+        "path"
+      ],
+      "properties": {
+        "schema": {
+          "const": "seif.workspace.file-decision-request.v1"
+        },
+        "request_id": {"$ref": "#/$defs/id"},
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "update",
+            "delete"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^(?![\\s\\S]*\\n)(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))(?!.*(?:^|/)\\.(?:/|$))(?!.*\\\\)(?!.*//)(?!.*\\/$)[^\\u0000-\\u001f\\u007f\\u2028\\u2029]+$"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "update",
+                  "delete"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "create"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "expected_revision"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "decision_id",
+        "request_id",
+        "capability",
+        "outcome",
+        "principal_id",
+        "workspace_id",
+        "target",
+        "operation",
+        "path_digest",
+        "evaluated_at",
+        "one_use",
+        "denial_code"
+      ],
+      "properties": {
+        "schema": {
+          "const": "seif.workspace.file-decision.v1"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {"$ref": "#/$defs/id"},
+        "capability": {
+          "const": "workspace.file.write"
+        },
+        "outcome": {
+          "enum": [
+            "ALLOW",
+            "DENY"
+          ]
+        },
+        "principal_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "update",
+            "delete"
+          ]
+        },
+        "path_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "evaluated_at": {
+          "$ref": "#/$defs/date_time"
+        },
+        "one_use": {
+          "const": true
+        },
+        "denial_code": {
+          "enum": [
+            null,
+            "NOT_AUTHORIZED"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "ALLOW"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "denial_code": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outcome": {
+                "const": "DENY"
+              }
+            },
+            "required": [
+              "outcome"
+            ]
+          },
+          "then": {
+            "properties": {
+              "denial_code": {
+                "const": "NOT_AUTHORIZED"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "update",
+                  "delete"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "create"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "expected_revision"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "consume_request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "decision_id"],
+      "properties": {
+        "schema": {"const": "seif.workspace.file-decision-consume.v1"},
+        "decision_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "consume_response": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "decision_id", "outcome", "consumed_at", "denial_code"],
+      "properties": {
+        "schema": {"const": "seif.workspace.file-decision-consume-result.v1"},
+        "decision_id": {"$ref": "#/$defs/id"},
+        "outcome": {"enum": ["ALLOW", "DENY"]},
+        "consumed_at": {"$ref": "#/$defs/date_time"},
+        "denial_code": {"enum": [null, "NOT_AUTHORIZED"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"outcome": {"const": "ALLOW"}}, "required": ["outcome"]},
+          "then": {"properties": {"denial_code": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"outcome": {"const": "DENY"}}, "required": ["outcome"]},
+          "then": {"properties": {"denial_code": {"const": "NOT_AUTHORIZED"}}}
+        }
+      ]
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "decision_id",
+        "request_id",
+        "principal_id",
+        "workspace_id",
+        "target",
+        "operation",
+        "path_digest",
+        "result_revision",
+        "completed_at"
+      ],
+      "properties": {
+        "schema": {
+          "const": "seif.workspace.file-write-receipt.v1"
+        },
+        "decision_id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {"$ref": "#/$defs/id"},
+        "principal_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target": {
+          "$ref": "#/$defs/target"
+        },
+        "operation": {
+          "enum": [
+            "create",
+            "update",
+            "delete"
+          ]
+        },
+        "path_digest": {
+          "$ref": "#/$defs/digest"
+        },
+        "expected_revision": {
+          "$ref": "#/$defs/digest"
+        },
+        "result_revision": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completed_at": {
+          "$ref": "#/$defs/date_time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "update",
+                  "delete"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "required": [
+              "expected_revision"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "create"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "expected_revision"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "const": "delete"
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result_revision": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "create",
+                  "update"
+                ]
+              }
+            },
+            "required": [
+              "operation"
+            ]
+          },
+          "then": {
+            "properties": {
+              "result_revision": {
+                "$ref": "#/$defs/digest"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

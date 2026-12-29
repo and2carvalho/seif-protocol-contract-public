@@ -1,0 +1,22 @@
+{
+  "description": "Slot 10: emoji string values in metadata, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "unicode-metadata-test-2\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "mood": "😀",
+      "status": "shipped ✓"
+    },
+    "workspace_id": "ws_test_fixture_038"
+  },
+  "expected": {
+    "canonical_hash": "6e3074155e7a70ad7caf3bedf38ade0ee5f456d04218eac31173ec9200b54d54",
+    "signature": "566123ab2f4f157de8902f8bfd1dec612d5313559c2261f38086716dd74cc13ca562650942792ab60c58059fbbf0d67f5f0035b37ee5713776bf394746ee330d",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "038-unicode-metadata-emoji-values-public"
+}

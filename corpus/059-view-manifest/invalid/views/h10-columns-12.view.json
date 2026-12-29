@@ -1,0 +1,190 @@
+{
+  "schema": "seif.view.v1",
+  "id": "lab.compact",
+  "version": 2,
+  "title": "Laboratório · compacto",
+  "compat": {
+    "renderer": "1.0.0",
+    "components": {
+      "status": "1.0.0",
+      "timeline": "1.0.0",
+      "operation-launcher": "1.0.0",
+      "resource-tree": "1.0.0"
+    }
+  },
+  "project": {
+    "ref": "external:legal-training-lab/legal-llm-training"
+  },
+  "provenance": {
+    "producer": "seif-protocol-contract",
+    "producer_version": "0.0.1",
+    "generated_at": "2026-12-05T12:00:00Z"
+  },
+  "perspectives": [
+    {
+      "id": "research",
+      "title": "Pesquisa",
+      "views": [
+        "overview",
+        "events"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "event-kind",
+      "type": "enum",
+      "options": [
+        "checkpoint",
+        "metrics"
+      ],
+      "default": "checkpoint"
+    }
+  ],
+  "sources": {
+    "lab": {
+      "type": "legal-training-lab.snapshot.v1",
+      "binding": "lab-snapshot"
+    },
+    "environment": {
+      "type": "seif.graph.v1",
+      "binding": "local-seif",
+      "params": {
+        "scope": "environment",
+        "depth": 2
+      }
+    }
+  },
+  "views": [
+    {
+      "id": "overview",
+      "title": "Visão geral",
+      "layout": {
+        "columns": 12,
+        "items": [
+          {
+            "panel": "state",
+            "col": 0,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          },
+          {
+            "panel": "ops",
+            "col": 12,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          },
+          {
+            "panel": "tree",
+            "col": 0,
+            "row": 3,
+            "width": 24,
+            "height": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "title": "Eventos",
+      "layout": {
+        "columns": 24,
+        "items": [
+          {
+            "panel": "timeline",
+            "col": 0,
+            "row": 0,
+            "width": 24,
+            "height": 6
+          }
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "state",
+      "title": "Estado",
+      "component": "status",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "training-state",
+      "options": {
+        "field": "state"
+      }
+    },
+    {
+      "id": "ops",
+      "title": "Operações",
+      "component": "operation-launcher",
+      "version": "1.0.0",
+      "operations": [
+        "pause-training"
+      ],
+      "options": {
+        "layout": "list"
+      }
+    },
+    {
+      "id": "tree",
+      "title": "Ambiente",
+      "component": "resource-tree",
+      "version": "1.0.0",
+      "source": "environment",
+      "output": "tree",
+      "options": {
+        "max_depth": 2
+      }
+    },
+    {
+      "id": "timeline",
+      "title": "Eventos",
+      "component": "timeline",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "timeline",
+      "transform": [
+        {
+          "type": "filter",
+          "field": "event",
+          "op": "eq",
+          "value": {
+            "var": "event-kind"
+          }
+        }
+      ],
+      "options": {
+        "time_field": "time",
+        "label_field": "event"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "state-opens-events",
+      "panel": "state",
+      "trigger": "activate",
+      "do": "navigate",
+      "view": "events"
+    },
+    {
+      "id": "ops-pause",
+      "panel": "ops",
+      "trigger": "activate",
+      "do": "invoke-operation",
+      "operation": "pause-training"
+    }
+  ],
+  "operations": [
+    {
+      "id": "pause-training",
+      "label": "Pausar treino",
+      "ref": {
+        "source": "lab",
+        "id": "training.pause"
+      }
+    }
+  ]
+}

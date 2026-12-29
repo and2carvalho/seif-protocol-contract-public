@@ -1,0 +1,19 @@
+{
+  "description": "Slot 1: empty content as commit, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "commit",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_003"
+  },
+  "expected": {
+    "canonical_hash": "860387f86d90547c624fc2648cb22b837a266d9ca6c7ba8d993d47a5e42b9a21",
+    "signature": "23f836e80154049da8842fb88fac30ccd47d799a1ea6fbd81dbc542dc1194bb99d17b9f342d21d859e0dfabbf0c8fa8f262c90f186afc84f699e7cf76c8bc30c",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "003-empty-public-commit"
+}

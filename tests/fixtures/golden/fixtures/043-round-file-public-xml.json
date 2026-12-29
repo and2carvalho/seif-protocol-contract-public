@@ -1,0 +1,19 @@
+{
+  "description": "Slot 11: file + application/xml, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "<?xml version=\"1.0\"?><root><child>v</child></root>",
+    "content_encoding": "utf-8",
+    "content_type": "application/xml",
+    "kind": "file",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_043"
+  },
+  "expected": {
+    "canonical_hash": "8d96cc2dc77a80c8463d2d7d81d470b331d318b5ff4f79a7dfb54a69e35d0d39",
+    "signature": "723f1c076df741e5cda83cfe03bcaa6331dcb60c061f453bc53bcea185d8486f6f2195487a20a42559538d43c6f51c0a4111412746b0afcb2b8fe325375bc808",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "043-round-file-public-xml"
+}

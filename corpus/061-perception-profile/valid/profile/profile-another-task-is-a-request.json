@@ -1,0 +1,39 @@
+{
+  "schema": "seif.perception-profile.v1",
+  "profiles": [
+    {
+      "id": "agent",
+      "consumer": {
+        "kind": "agent",
+        "client": null,
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [
+        {
+          "id": "keepalive",
+          "signal": "claim_renewal",
+          "interval_seconds": 60,
+          "validity_seconds": 300,
+          "scope": {
+            "task": "c99",
+            "workspace": "ws_ffffffffffffffff"
+          },
+          "stop": {
+            "when": [
+              "claim-released"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Slot 3: emoji (4-byte UTF-8) + check glyph, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "rocket: 🚀 and check: ✓\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {
+      "author": "andre"
+    },
+    "workspace_id": "ws_test_fixture_009"
+  },
+  "expected": {
+    "canonical_hash": "3ece49158c14bacecea9f7e10da754b727fda593880c713092935586e8ffb847",
+    "signature": "b882bd38036862edf777082183a1068fab564237351df006988d0083f9648335d2fb4df9ec09b8be245ae49b73b0795b9559bb50e72d8e8c7b5eb6bee0dc9703",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "009-utf8-emoji-internal"
+}

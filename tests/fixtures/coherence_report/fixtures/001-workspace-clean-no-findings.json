@@ -1,0 +1,40 @@
+{
+  "description": "Workspace scope, zero findings, ok=true.",
+  "expected": {
+    "canonical_hash": "d04b7c22a29691a5b0b7ba5146d3dbe3f8d06e709d6ef9a390265231d10ba4e1",
+    "protocol": "SEIF-COHERENCE-REPORT-v1"
+  },
+  "input_body": {
+    "as_of": "2026-05-26T14:00:00+00:00",
+    "audit_result": {
+      "counts": {
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "REVIEW": 0
+      },
+      "dangling_dependencies": [],
+      "duplicate_open_locks": [],
+      "memos_grounded": 5,
+      "memos_total": 5,
+      "missing_invariants": [],
+      "ok": true,
+      "violations": []
+    },
+    "ceiling": "INTERNAL",
+    "engine_version": "fixture-v1",
+    "protocol": "SEIF-COHERENCE-REPORT-v1",
+    "scope": "workspace",
+    "supporting_evidence": {
+      "graph_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "memo_hashes": {
+        "DESIGN-MEMO-a.md": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "DESIGN-MEMO-b.md": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      },
+      "pir_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "workspace_id": "ws-fixture-001"
+  },
+  "name": "001-workspace-clean-no-findings",
+  "scope": "signed_body_excluding_engine_signature_and_transparency_log"
+}

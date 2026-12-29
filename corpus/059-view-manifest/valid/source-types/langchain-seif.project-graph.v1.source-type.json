@@ -1,0 +1,160 @@
+{
+  "schema": "seif.view-source-type.v1",
+  "id": "langchain-seif.project-graph.v1",
+  "version": "1.0.0",
+  "title": "Grafo de recursos de um projeto langchain-seif",
+  "description": "JSON output of the command projeto grafo at langchain-seif 578c2d6. Node ids still come from the project database (D7 will move them to lcs: ids), unknowns are free text, and no operation is declared.",
+  "producer": {
+    "name": "langchain-seif",
+    "adapter": "langchain-seif"
+  },
+  "provenance": {
+    "producer": "langchain-seif",
+    "source_revision": "578c2d6"
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "team": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+      },
+      "max_nodes": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2000
+      }
+    }
+  },
+  "response": {
+    "format": "langchain-seif.project-graph.v1",
+    "schema": {
+      "type": "object",
+      "required": [
+        "formato",
+        "nodes",
+        "edges",
+        "unknowns",
+        "maxNodes",
+        "truncated"
+      ],
+      "properties": {
+        "formato": {
+          "const": "langchain-seif.project-graph.v1"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "tipo",
+              "rotulo"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "tipo": {
+                "enum": [
+                  "projeto",
+                  "equipe",
+                  "agente",
+                  "objetivo",
+                  "perfil",
+                  "fluxo",
+                  "toolkit",
+                  "fonte",
+                  "invariante",
+                  "capacidade",
+                  "contexto",
+                  "skill",
+                  "tool"
+                ]
+              },
+              "rotulo": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "de",
+              "para",
+              "relacao",
+              "origin"
+            ],
+            "properties": {
+              "de": {
+                "type": "string"
+              },
+              "para": {
+                "type": "string"
+              },
+              "relacao": {
+                "type": "string"
+              },
+              "origin": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxNodes": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "graph": {
+      "shape": "graph",
+      "fields": {
+        "nodes": "nodes",
+        "edges": "edges",
+        "id": "id",
+        "kind": "tipo",
+        "label": "rotulo",
+        "edge_from": "de",
+        "edge_to": "para",
+        "edge_relation": "relacao"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "nodes": {
+      "shape": "table",
+      "path": "nodes",
+      "fields": {
+        "id": "id",
+        "kind": "tipo",
+        "label": "rotulo"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    }
+  },
+  "freshness": {
+    "observed_at": {
+      "from": "resolver"
+    },
+    "max_age_seconds": 600
+  },
+  "operations": []
+}

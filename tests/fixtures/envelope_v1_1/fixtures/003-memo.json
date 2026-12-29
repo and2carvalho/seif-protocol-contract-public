@@ -1,0 +1,9 @@
+{
+  "name": "003-memo",
+  "description": "SEIF-MEMO-v1 markdown with inline array metadata",
+  "input_file": "003-memo.seif",
+  "expected": {
+    "scope": "envelope_frontmatter_plus_body_excluding_volatile",
+    "canonical_hash": "aa189f7e109d391dbaa17a209b1caf6be8c203346fa979fa1f6ef07cfa214285"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "seif.perception-profile.v1",
+  "profiles": [
+    {
+      "id": "agent-claude",
+      "consumer": {
+        "kind": "agent",
+        "client": "claude-code",
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [
+        {
+          "id": "keepalive",
+          "signal": "claim_renewal",
+          "interval_seconds": 60,
+          "validity_seconds": 300,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "claim-released"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "agent-codex",
+      "consumer": {
+        "kind": "agent",
+        "client": "codex",
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [
+        {
+          "id": "keepalive",
+          "signal": "claim_renewal",
+          "interval_seconds": 60,
+          "validity_seconds": 300,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "claim-released"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ],
+      "events": []
+    },
+    {
+      "id": "human",
+      "consumer": {
+        "kind": "human",
+        "client": null,
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [],
+      "events": []
+    }
+  ]
+}

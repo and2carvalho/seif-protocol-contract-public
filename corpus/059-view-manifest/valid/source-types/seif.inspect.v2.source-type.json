@@ -1,0 +1,137 @@
+{
+  "schema": "seif.view-source-type.v1",
+  "id": "seif.inspect.v2",
+  "version": "2.0.0",
+  "title": "Descritor de um recurso SEIF (seif inspect)",
+  "description": "One resource: declared, effective and persisted values, relations, evidence, unknowns and the operations the producer lists.",
+  "producer": {
+    "name": "seif-cli",
+    "adapter": "seif.inspect"
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "ref": {
+        "type": "string",
+        "pattern": "^(environment|nexus|pod|workspace|store|project|team|agent|asset|build|cycle|decision|evidence|flow|invariant|member|memo|memory|pending|process|receipt|release|routine|skill|tool|trace):[^\\\\~\\x00-\\x1f][^\\\\\\x00-\\x1f]{0,511}$"
+      }
+    },
+    "required": [
+      "ref"
+    ]
+  },
+  "variables": {
+    "ref": [
+      "project",
+      "consumer",
+      "objective",
+      "run"
+    ]
+  },
+  "response": {
+    "format": "seif.inspect.v2",
+    "registry": "seif.inspect.v2"
+  },
+  "outputs": {
+    "resource": {
+      "shape": "resource",
+      "fields": {
+        "id": "ref.id",
+        "kind": "ref.kind",
+        "label": "label",
+        "epistemic": "epistemic",
+        "status": "state.value"
+      },
+      "epistemic": {
+        "default": "UNKNOWN",
+        "field": "epistemic"
+      }
+    },
+    "declared": {
+      "shape": "table",
+      "path": "declared",
+      "fields": {
+        "id": "key",
+        "label": "label",
+        "value": "value"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "effective": {
+      "shape": "table",
+      "path": "effective",
+      "fields": {
+        "id": "key",
+        "label": "label",
+        "value": "value",
+        "epistemic": "epistemic"
+      },
+      "epistemic": {
+        "default": "OBSERVED",
+        "field": "epistemic"
+      }
+    },
+    "related": {
+      "shape": "table",
+      "path": "related",
+      "fields": {
+        "id": "ref.id",
+        "kind": "relation",
+        "epistemic": "epistemic"
+      },
+      "epistemic": {
+        "default": "UNKNOWN",
+        "field": "epistemic"
+      }
+    },
+    "evidence": {
+      "shape": "evidence",
+      "path": "evidence",
+      "fields": {
+        "id": "ref.id",
+        "kind": "kind",
+        "time": "at"
+      },
+      "epistemic": {
+        "default": "UNKNOWN"
+      }
+    },
+    "unknowns": {
+      "shape": "table",
+      "path": "unknowns",
+      "fields": {
+        "id": "field",
+        "label": "code"
+      },
+      "epistemic": {
+        "default": "UNKNOWN"
+      }
+    },
+    "operations": {
+      "shape": "operations",
+      "path": "operations",
+      "fields": {
+        "id": "id",
+        "label": "label",
+        "status": "availability"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    }
+  },
+  "freshness": {
+    "observed_at": {
+      "from": "response",
+      "field": "observed_at"
+    },
+    "max_age_seconds": 300
+  },
+  "operations": [],
+  "dynamic_operations": {
+    "path": "operations"
+  }
+}

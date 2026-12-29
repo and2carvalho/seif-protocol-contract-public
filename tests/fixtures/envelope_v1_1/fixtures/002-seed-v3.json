@@ -1,0 +1,9 @@
+{
+  "name": "002-seed-v3",
+  "description": "SEIF-SEED-v3 JSON envelope with volatile consumption state",
+  "input_file": "002-seed-v3.seif",
+  "expected": {
+    "scope": "envelope_frontmatter_plus_body_excluding_volatile",
+    "canonical_hash": "c37ddb0ae5434bc3485aa537d428997248d7516c02577bc35ec87071365c58b4"
+  }
+}

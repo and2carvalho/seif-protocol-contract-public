@@ -1,0 +1,33 @@
+{
+  "description": "Error response shape for malformed scope (HTTP 422).",
+  "expected": {
+    "canonical_hash": "cd5eca7d19ec082feb36d9d05eb49618dd38cb8227494db1ca28cfac9ca3fd5c",
+    "protocol": "SEIF-ERROR-v1"
+  },
+  "input_body": {
+    "as_of": "2026-05-26T14:00:00+00:00",
+    "audit_result": {
+      "counts": {
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 0,
+        "REVIEW": 0
+      },
+      "memos_grounded": 0,
+      "memos_total": 0,
+      "ok": false,
+      "violations": []
+    },
+    "engine_version": "fixture-v1",
+    "error": {
+      "code": "scope_invalid",
+      "message": "unknown scope ref 'bogus-no-prefix'",
+      "request_id": "req-fixture-004"
+    },
+    "protocol": "SEIF-ERROR-v1",
+    "scope": "error",
+    "workspace_id": "ws-fixture-004"
+  },
+  "name": "004-error-response-422-scope-invalid",
+  "scope": "signed_body_excluding_engine_signature_and_transparency_log"
+}

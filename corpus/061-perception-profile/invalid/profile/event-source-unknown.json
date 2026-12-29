@@ -1,0 +1,140 @@
+{
+  "schema": "seif.perception-profile.v1",
+  "profiles": [
+    {
+      "id": "agent-c15",
+      "consumer": {
+        "kind": "agent",
+        "client": "claude-code",
+        "role": null
+      },
+      "task": {
+        "cycle_id": "c15"
+      },
+      "signals": [
+        {
+          "id": "claim-keepalive",
+          "signal": "claim_renewal",
+          "interval_seconds": 120,
+          "validity_seconds": 600,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "claim-released",
+              "session-ended"
+            ],
+            "at": "2026-12-31T00:00:00Z"
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        {
+          "id": "daemon-beat",
+          "signal": "daemon_heartbeat",
+          "interval_seconds": 30,
+          "validity_seconds": 90,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        {
+          "id": "presence",
+          "signal": "session_presence",
+          "interval_seconds": 30,
+          "validity_seconds": 120,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "task-ended",
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ],
+      "events": [
+        {
+          "id": "graph-hints",
+          "source": "claims-of-everyone",
+          "interval_seconds": 30,
+          "validity_seconds": 120,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        {
+          "id": "my-signals",
+          "source": "signals",
+          "interval_seconds": 30,
+          "validity_seconds": 120,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "stop",
+            "after": 5
+          }
+        },
+        {
+          "id": "task-moves",
+          "source": "task",
+          "interval_seconds": 60,
+          "validity_seconds": 300,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [],
+            "at": "2026-12-31T00:00:00Z"
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ]
+    }
+  ]
+}

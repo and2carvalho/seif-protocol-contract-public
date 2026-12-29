@@ -1,0 +1,9 @@
+---
+protocol: SEIF-CYCLE-v1
+cycle_id: c-golden-004
+classification: INTERNAL
+instruction: Golden v1.1 volatile lifecycle state.
+status: OPEN
+updated_at: 2026-07-20T12:00:00Z
+---
+{"cycle_summary":"Status changes must not change identity.","manifest":{"files":[]}}

@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/session.schema.json",
+  "title": "SEIF-SESSION-v1",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-SESSION-v1"
+            },
+            "cycle_id": {
+              "type": "string"
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "CANDIDATE",
+                "CLOSED",
+                "SEALED"
+              ]
+            }
+          }
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "session_id",
+            "session_number",
+            "writer",
+            "started_at"
+          ],
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "description": "Identity anchor (excluded from hash volatility)."
+            },
+            "session_number": {
+              "type": "integer"
+            },
+            "cycle_ref": {
+              "type": "string"
+            },
+            "started_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "PRIVATE",
+                "SHARED"
+              ]
+            },
+            "writer": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "fs_access": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "vigilant": {
+              "type": "object",
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            },
+            "persistence": {
+              "type": "object",
+              "description": "Routing map: what goes to .seif/ vs memory/ and how overlap resolves.",
+              "properties": {
+                ".seif/": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "memory/": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "overlap_resolution": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "application/json",
+  "x-frontmatter": {
+    "protocol": "SEIF-SESSION-v1",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction"
+    ],
+    "status": {
+      "authoritative": true,
+      "enum": [
+        "ACTIVE",
+        "CANDIDATE",
+        "CLOSED",
+        "SEALED"
+      ]
+    },
+    "extra": {
+      "cycle_id": {
+        "type": "string"
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "x-body": {
+    "type": "object",
+    "required": [
+      "session_id",
+      "session_number",
+      "writer",
+      "started_at"
+    ],
+    "properties": {
+      "session_id": {
+        "type": "string",
+        "description": "Identity anchor (excluded from hash volatility)."
+      },
+      "session_number": {
+        "type": "integer"
+      },
+      "cycle_ref": {
+        "type": "string"
+      },
+      "started_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "PRIVATE",
+          "SHARED"
+        ]
+      },
+      "writer": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "fs_access": {
+            "type": "boolean"
+          }
+        }
+      },
+      "vigilant": {
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      },
+      "persistence": {
+        "type": "object",
+        "description": "Routing map: what goes to .seif/ vs memory/ and how overlap resolves.",
+        "properties": {
+          ".seif/": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "memory/": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "overlap_resolution": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "seif.composition.v1",
+  "id": "demo.release",
+  "scope": {
+    "kind": "project",
+    "id": "demo"
+  },
+  "version": "1.0.0",
+  "digest": "sha256:671595432445bda681911b684ee2f31ad0e86df94751174d20389393d2af9c85",
+  "target_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "workspace",
+    "id": "demo.ws",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    }
+  },
+  "project_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "project",
+    "id": "demo.project",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "composition_lock": {
+    "schema": "seif.runtime.source-composition-lock.v1",
+    "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+  },
+  "build_profile_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "build-capability-profile",
+    "id": "demo.build",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "members": [
+    {
+      "package_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "package",
+        "id": "demo.widget",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        },
+        "version": "1.0.0",
+        "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+      },
+      "composition_point_id": "main-view",
+      "target_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "view-source",
+        "id": "front-b",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        }
+      }
+    },
+    {
+      "package_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "package",
+        "id": "demo.widget",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        },
+        "version": "1.0.0",
+        "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+      },
+      "composition_point_id": "main-view",
+      "target_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "view-source",
+        "id": "front-a",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        }
+      }
+    }
+  ]
+}

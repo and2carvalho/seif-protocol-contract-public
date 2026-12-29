@@ -1,0 +1,112 @@
+{
+  "protocol_id": "SEIF-OBJECTMODEL-PARITY-v1-draft",
+  "spec_version": "objectmodel-parity-v1-draft",
+  "scope": "fingerprint_byte_equality_python_vs_go",
+  "reference_module_python": "seif.core.fingerprint + seif.core.envelope_impl",
+  "fingerprint_scopes": {
+    "SCOPE_V2_json_dict": "calculate_fingerprint(data, scope=SCOPE_V2) — strips {fingerprint, integrity_hash, signature} then json.dumps(sort_keys=True, separators=(',',':'),  ensure_ascii=False) then sha256-hex.",
+    "SCOPE_V3_envelope": "canonical_envelope_bytes(fm, body, for_hash=True) — fm minus VOLATILE_FRONTMATTER_KEYS via _emit_frontmatter_yaml + '\\n---\\n' + json.dumps(body minus ROUTING_BODY_KEYS, sort_keys=True, separators=(',',':'), ensure_ascii=False), then sha256-hex.",
+    "raw_sha256_blob": "sha256(raw_file_bytes) — catch-all for .md / unknown / non-dict JSON.",
+    "raw_sha256_blob_engine_wire_seif": "Same as raw_sha256_blob, but explicitly the engine-wire-JSON-in-.seif branch (protocol in _JSON_SEIF_PROTOCOLS = {SEIF-EVIDENCE-v1, ...}). Go must detect this BEFORE attempting SCOPE_V3 parse, otherwise the bare-`{` will fall through to legacy-JSON rejection."
+  },
+  "fixtures": [
+    {
+      "name": "01-envelope-minimal",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLU1PRFVMRS12MQpjbGFzc2lmaWNhdGlvbjogSU5URVJOQUwKaW5zdHJ1Y3Rpb246ICJtaW5pbWFsIG1vZHVsZSBmb3IgcGFyaXR5IHRlc3RpbmciCi0tLQp7ImhlbGxvIjoid29ybGQifQo=",
+      "expected_sha256": "b126b74d2ef6d04eecf5b2333ed931b17d7fe51abbeaacdb96b827ef45866203",
+      "_comment": "Minimal valid SEIF-ENVELOPE-v1: required frontmatter (protocol, classification, instruction) + trivial body. Exercises the baseline SCOPE_V3 canonicalization."
+    },
+    {
+      "name": "02-engine-wire-evidence-seif",
+      "fingerprint_scope": "raw_sha256_blob_engine_wire_seif",
+      "input_bytes_b64": "eyJwcm90b2NvbCI6IlNFSUYtRVZJREVOQ0UtdjEiLCJldmlkZW5jZV9pZCI6ImV2XzAxSE01TjZQU0FNUExFIiwiY2Fub25pY2FsX3NoYTI1NiI6ImRlYWRiZWVmZGVhZGJlZWZkZWFkYmVlZmRlYWRiZWVmZGVhZGJlZWZkZWFkYmVlZmRlYWRiZWVmZGVhZGJlZWYiLCJzaWduZWRfYXQiOiIyMDI2LTA1LTI3VDE4OjAwOjAwWiJ9",
+      "expected_sha256": "143ac244a4184d569e485ae26367be32885619226cdebde548349b308ea5e2b5",
+      "_comment": "Engine wire SEIF-EVIDENCE-v1 stored at a .seif path. Per object_model.py:_JSON_SEIF_PROTOCOLS, this is hashed as a RAW blob (sha256 of file bytes) — NOT as SCOPE_V3 — because it is engine-produced JSON, not a dev-tool envelope. Go must branch on the leading `{` + protocol-id check, not the `.seif` extension alone."
+    },
+    {
+      "name": "02b-canonical-go-nested-evidence-frame",
+      "fingerprint_scope": "raw_sha256_blob_engine_wire_seif",
+      "input_bytes_b64": "eyJwcm90b2NvbCI6IlNFSUYtRVZJREVOQ0UtdjEiLCJldmlkZW5jZSI6eyJraW5kIjoibWVtbyIsImNvbnRlbnRfdHlwZSI6InRleHQvbWFya2Rvd24iLCJjb250ZW50IjoiIyBHb2xkZW4gZnJhbWVcblxuTG9jYWwtc3RvcmUgYmlydGggZnJhbWUgZm9yIHRoZSBGMiBwYXJpdHkgZml4dHVyZS5cbiIsImNvbnRlbnRfZW5jb2RpbmciOiJ1dGYtOCIsImNsYXNzaWZpY2F0aW9uIjoiSU5URVJOQUwiLCJ3b3Jrc3BhY2VfaWQiOiJ3c19nb2xkZW5fZjIiLCJtZXRhZGF0YSI6eyJjeWNsZSI6ImM3MzYiLCJmcmVudGUiOiJGMiJ9fSwiZXZpZGVuY2VfaWQiOiJldl8wMUowR09MREVORjJQQVJJVFkwMDAwMDAiLCJjYW5vbmljYWxfaGFzaCI6IjAxMjM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVmMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYiLCJzaWduYXR1cmVfcHVibGljX2tleSI6IloyOXNaR1Z1Y0hWaWJHbGphMlY1TXpKaWVYUmxjM0JzWVdObGFHOXNaR1Z5Iiwic2lnbmF0dXJlIjoiYTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2YTFiMmMzZDRlNWY2Iiwic2lnbmVkX2F0IjoiMjAyNi0wNi0yNFQxMjowMDowMFoifQ==",
+      "expected_sha256": "0beefd6f028ae7a7515c7f823ef30b34b0374e3547a5adc8581db5ac17b6b11d",
+      "_comment": "GOLDEN FRAME (D6, c736 F2). The canonical Go nested-layout frame as emitted by seif-cli internal/protocol.BuildFrame: top-level `protocol`=SEIF-EVIDENCE-v1 (the F1 producer fix), nested `evidence:{...}`, `evidence_id`, `canonical_hash`, `signature_public_key`, `signature`, `signed_at` in struct-declaration order with compact json (no spaces, ensure_ascii=False). This is the SINGLE SOURCE OF TRUTH for the local↔engine frame contract: the duplicated allowlist (Go JSONSeifProtocols / engine+devtool _JSON_SEIF_PROTOCOLS = {SEIF-EVIDENCE-v1}) and the Go nested producer layout MUST classify this as an ACCEPTED raw blob — never rejected by reject_pure_json_seif. Consumed by: Go internal/objectmodel/fingerprint_test.go (TestHashArtifactParity), Python dev-tool tests/test_objectmodel_parity.py, and engine tests/test_objectmodel_parity_corpus.py. If any stack drifts (drops the protocol stamp, changes the allowlist, or re-introduces a splayed-only consumer), the push-422 artifact-validation class regresses and one of those three tests fails."
+    },
+    {
+      "name": "03-json-dict-session-record",
+      "fingerprint_scope": "SCOPE_V2_json_dict",
+      "input_bytes_b64": "ewogICJwcm90b2NvbCI6ICJTRUlGLVNFU1NJT04tdjEiLAogICJzZXNzaW9uX251bWJlciI6IDI5MywKICAic3RhcnRlZF9hdCI6ICIyMDI2LTA1LTI3VDE2OjA1OjQwWiIsCiAgIndyaXRlciI6IHsKICAgICJtb2RlbCI6ICJjbGF1ZGUiLAogICAgInJvbGUiOiAid3JpdGVyIiwKICAgICJmc19hY2Nlc3MiOiB0cnVlCiAgfSwKICAidHlwZSI6ICJTSU5HTEVfUE9MRSIKfQ==",
+      "expected_sha256": "9c48dd6116f37ef4bb0c48d1cc05dac6130069707b515299264733e4bf836dc9",
+      "_comment": "Typical .seif/sessions/session-N.json shape. Exercises SCOPE_V2 with a nested dict + bool + integer + ISO timestamp string. Sort-keys guarantees deterministic ordering regardless of source author."
+    },
+    {
+      "name": "04-raw-md-memo",
+      "fingerprint_scope": "raw_sha256_blob",
+      "input_bytes_b64": "IyBERVNJR04tTUVNTyBGaXh0dXJlCgpUaGlzIG1lbW8gYm9keSBpcyBoYXNoZWQgYXMgYSBSQVcgYmxvYiAoc2hhMjU2IG9mIGZpbGUgYnl0ZXMpLiBObyBjYW5vbmljYWxpemF0aW9uIGFwcGxpZXMg4oCUIGV2ZXJ5IGJ5dGUgY291bnRzLCBpbmNsdWRpbmcgdGhlIHRyYWlsaW5nIG5ld2xpbmUuCg==",
+      "expected_sha256": "93f565d67f333c520537cb501351264fcf9d13f99f0eafb24ce93341c08fae44",
+      "_comment": "Plain Markdown memo. Per object_model.py:_object_hash, everything that is not an envelope, dict JSON, or known engine wire JSON falls through to sha256(raw bytes). Locks the byte-exact contract for the .md catch-all branch."
+    },
+    {
+      "name": "05-utf8-ptbr-accents-json",
+      "fingerprint_scope": "SCOPE_V2_json_dict",
+      "input_bytes_b64": "ewogICJwcm90b2NvbCI6ICJTRUlGLU1PRFVMRS12MSIsCiAgInRpdGxlIjogIlBvbMOtdGljYSBkZSBjb25maWRlbmNpYWxpZGFkZSDigJQgcmF0aWZpY2HDp8OjbyAyMDI2IiwKICAiYm9keSI6ICJDbMOhdXN1bGEgw7NyZsOjOiBnYXJhbnRpYSBkZSBuw6NvLXJlcMO6ZGlvIGR1cmFudGUgbWlncmHDp8Ojby4iLAogICJhdXRob3IiOiAiQW5kcsOpIgp9",
+      "expected_sha256": "907be372f8b66b14aaf13acc535e3cf32ddff574f186342ca51f3a92fd95372e",
+      "_comment": "PT-BR with é/ã/ó/í/ç/non-ASCII em-dash. The Python ref emits ensure_ascii=False which yields raw UTF-8 — Go must do the same (NOT \\uXXXX-escape). This fixture catches the most common first-port escape-mode bug."
+    },
+    {
+      "name": "06-utf8-ptbr-accents-envelope",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLU1PRFVMRS12MQpjbGFzc2lmaWNhdGlvbjogSU5URVJOQUwKaW5zdHJ1Y3Rpb246ICJNw7NkdWxvIGRlIHRlc3RlIGNvbSBjYXJhY3RlcmVzIG7Do28tQVNDSUkiCi0tLQp7ImF1dGhvciI6IkFuZHLDqSBDdW5oYSBBbnRlcm8gZGUgQ2FydmFsaG8iLCJub3RlcyI6WyJuw6NvLXJlcMO6ZGlvIiwiY2ljbG8gZW5jZXJyYWRvIiwiYcOnw6NvIGVmZXR1YWRhIl0sInN1bW1hcnkiOiJSYXRpZmljYcOnw6NvIGRhIHBvbMOtdGljYSBkZSBkZXNjYXJ0ZSBkZSBkYWRvcyBwZXNzb2Fpcy4ifQo=",
+      "expected_sha256": "bd208feb69b72e99555da55e02d8b279119109d4346fb32e87990d0137030f13",
+      "_comment": "SCOPE_V3 with non-ASCII in BOTH the YAML frontmatter (instruction) and the JSON body. YAML emitter must NOT escape these; JSON body must serialize with ensure_ascii=False. Locks frontmatter-string + body-string UTF-8 handling in one fixture."
+    },
+    {
+      "name": "07-deeply-nested-json",
+      "fingerprint_scope": "SCOPE_V2_json_dict",
+      "input_bytes_b64": "ewogICJwcm90b2NvbCI6ICJTRUlGLU1BUFBFUi12MSIsCiAgImdyYXBoIjogewogICAgIm5vZGVzIjogewogICAgICAibWVtby00OSI6IHsKICAgICAgICAiZWRnZXMiOiB7CiAgICAgICAgICAiY29uc3RyYWluZWRfYnkiOiBbCiAgICAgICAgICAgICJJTlYtVEhJTi1DTElFTlQiCiAgICAgICAgICBdLAogICAgICAgICAgImRlcGVuZHNfb24iOiBbCiAgICAgICAgICAgICJtZW1vLTIyIiwKICAgICAgICAgICAgIm1lbW8tMjYiCiAgICAgICAgICBdLAogICAgICAgICAgIm1ldGFkYXRhIjogewogICAgICAgICAgICAiYXNfb2YiOiAiMjAyNi0wNS0yNyIsCiAgICAgICAgICAgICJyYXRpZmllZCI6IHRydWUsCiAgICAgICAgICAgICJzY29yZXMiOiBbCiAgICAgICAgICAgICAgMC45LAogICAgICAgICAgICAgIDAuOTUsCiAgICAgICAgICAgICAgMS4wCiAgICAgICAgICAgIF0KICAgICAgICAgIH0KICAgICAgICB9CiAgICAgIH0KICAgIH0KICB9Cn0=",
+      "expected_sha256": "9be2ca7d28d26997c003a9c373e1f673bf1bedf1778decc5d0616de70c0dfa81",
+      "_comment": "4-level nested dict with a mix of strings, bool, floats, and a list of floats including an integer-valued 1.0. sort_keys must apply RECURSIVELY at every depth, and number canonicalization must PRESERVE the integer-valued-float form (Python emits '1.0', not '1'). Go's bare json.Unmarshal collapses 1.0 → float64 → '1' on remarshal; the dispatch MUST use json.Decoder.UseNumber to round-trip."
+    },
+    {
+      "name": "08-empty-containers-json",
+      "fingerprint_scope": "SCOPE_V2_json_dict",
+      "input_bytes_b64": "ewogICJwcm90b2NvbCI6ICJTRUlGLUNZQ0xFLXYxIiwKICAib2JzZXJ2YXRpb25zIjogW10sCiAgImFtZW5kbWVudHMiOiBbXSwKICAibWV0YWRhdGEiOiB7fSwKICAidGl0bGUiOiAiIgp9",
+      "expected_sha256": "0f9505d3bd867569086480d02d0d99c1a35d18c8573c42477def6e27d165e03d",
+      "_comment": "Empty list/dict/string values. Locks the convention that json.dumps emits [], {}, and \"\" verbatim (no omission). Go's json.Marshal handles these identically — fixture is the canary."
+    },
+    {
+      "name": "10-envelope-html-chars-in-body-strings",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLUNZQ0xFLXYxCmNsYXNzaWZpY2F0aW9uOiBJTlRFUk5BTAppbnN0cnVjdGlvbjogIkN5Y2xlIHdpdGggSFRNTCBjaGFycyBpbiBib2R5IOKAlCBodG1sLWVzY2FwZSBjYW5hcnkiCi0tLQp7ImRlY2lzaW9uIjoiSWYgYW55IHN1Yi1kZWxpdmVyYWJsZSBleHRlbmRzID4xLTN3LCBmb3JjZSByZS1zY29wZSAobm90IGJ1bmRsaW5nKS4iLCJyYXRpb25hbGUiOiI8PSAyMDAgTG9DIGhlYWRyb29tIHJlcXVpcmVkIiwidGFncyI6WyJodG1sPHNhZmU+IiwieCZ5IiwiPGE+KzxiPiJdfQo=",
+      "expected_sha256": "2c09db9d12373a15d1061572ca74d53b66adc86035039e4690a9c9980ecbfeef",
+      "_comment": "Body string values + list values containing literal `<`, `>`, `&`. Python json.dumps(ensure_ascii=False) emits them VERBATIM. Go's default json.Marshal HTML-escapes them to `\\u003c` / `\\u003e` / `\\u0026` — a divergence that surfaced on 327 of 768 umbrella envelopes (Wave 11 Phase B smoke). The fix is `enc.SetEscapeHTML(false)`."
+    },
+    {
+      "name": "11-envelope-html-chars-in-keys",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLUNPSEVSRU5DRS1HUkFQSC12MQpjbGFzc2lmaWNhdGlvbjogSU5URVJOQUwKaW5zdHJ1Y3Rpb246ICJDb2hlcmVuY2UgZ3JhcGggd2l0aCBIVE1MIGNoYXJzIGluIGtleXMiCi0tLQp7Imhvc3RfcmVnaXN0cnkiOnsiPGxlYWZfaWQ+Ijp7InR5cGUiOiJwcm9qZWN0In0sIjx1bWJyZWxsYV9pZD4iOnsidHlwZSI6ImZlZGVyYXRpb24ifSwidGFnZ2VkJnNpZ25lZCI6dHJ1ZX19Cg==",
+      "expected_sha256": "c0ebb2aec6fcaa526062b9c63b5a9b9e866341a82d85e85f715150492082902b",
+      "_comment": "Inner object keys containing `<` and `>`. Caught by writeSortedJSON's json.Marshal(k) escape leak at envelope.go:350 — 2 of 768 umbrella envelopes had keys like `<leaf_id>` in nested host-registry maps."
+    },
+    {
+      "name": "12-envelope-integer-valued-floats-in-body",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLUNZQ0xFLXYxCmNsYXNzaWZpY2F0aW9uOiBJTlRFUk5BTAppbnN0cnVjdGlvbjogIkN5Y2xlIHdpdGggaW50ZWdlci12YWx1ZWQgZmxvYXRzIGluIGJvZHkg4oCUIGZsb2F0IHJvdW5kLXRyaXAgY2FuYXJ5IgotLS0KeyJkZXB0aCI6MywiZnJlcXVlbmN5X2h6Ijo0MzIuMCwicmF0aW8iOjEuMCwic2NvcmVzIjpbMC45LDAuOTUsMS4wXX0K",
+      "expected_sha256": "d427a52f0a630caeaed5ab03f1f3136fb9f99e108454ccf66049a29c7bf70d20",
+      "_comment": "Body fields with float values whose mathematical value equals an integer (`432.0`, `1.0`). Python's json.dumps preserves the `.0`. Go's bare json.Unmarshal collapses them to float64 then re-marshals as `432`, diverging the canonical bytes. The fix is ParseEnvelope decoding the body via json.Decoder.UseNumber so json.Number preserves the wire shape."
+    },
+    {
+      "name": "13-envelope-inline-json-in-frontmatter",
+      "fingerprint_scope": "SCOPE_V3_envelope",
+      "input_bytes_b64": "LS0tCnByb3RvY29sOiBTRUlGLUNZQ0xFLUFVRElULXYxCm1vZHVsZV9pZDogZml4dHVyZS1pbmxpbmUtanNvbi1mcm9udG1hdHRlcgpjbGFzc2lmaWNhdGlvbjogeyJwaWRfbGlmZWN5Y2xlX0ZJTkUiOiBbInNpdGUtYS5weToyNTYiLCAic2l0ZS1iLnB5OjQzMCJdLCAibG9ja19maWxlc19GSU5FIjogWyJzaXRlLWMucHk6Mzk5Il0sICJ0dGxfZXhwaXJ5X0FDQ0VQVEFCTEUiOiBbeyJzaXRlIjogInNpdGUtZC5weTozNjAiLCAidmVyZGljdCI6ICJBQ0NFUFRBQkxFIn1dfQppbnN0cnVjdGlvbjogIkF1ZGl0IGZpbmRpbmcgd2l0aCBzdHJ1Y3R1cmVkIGNsYXNzaWZpY2F0aW9uIHBheWxvYWQiCi0tLQp7InN1bW1hcnkiOiJQNCBkcmFpbmVyIGF1ZGl0IGZpbmRpbmdzIOKAlCBzdHJ1Y3R1cmVkIGNsYXNzaWZpY2F0aW9uIGZyb250bWF0dGVyLiJ9Cg==",
+      "expected_sha256": "a99502a0f761b8c812d7f13b4912c118cf80dc5f08ffae2ac16f361cdf6f7c28",
+      "_comment": "Frontmatter value `classification` is an inline JSON object on the source line. Python parses it as a dict via _parse_inline_json_value then emits via json.dumps(val, ensure_ascii=False) — dict-insertion-order + `, ` / `: ` separators. Go must capture the raw source bytes (inlineJSON type) and emit them verbatim, otherwise the SCOPE_V3 canonical bytes diverge: 2 of 768 umbrella envelopes carried this pattern (s39 + c70 cycle-audit records)."
+    },
+    {
+      "name": "09-json-with-volatile-keys-stripped",
+      "fingerprint_scope": "SCOPE_V2_json_dict",
+      "input_bytes_b64": "ewogICJwcm90b2NvbCI6ICJTRUlGLU1PRFVMRS12MSIsCiAgIm1vZHVsZV9pZCI6ICJtb2QtMDAxIiwKICAidGl0bGUiOiAiTW9kdWxlIHdpdGggZW1iZWRkZWQgdm9sYXRpbGUgZmllbGRzIiwKICAiZmluZ2VycHJpbnQiOiB7CiAgICAiYWxnb3JpdGhtIjogInNoYTI1NiIsCiAgICAidmFsdWUiOiAiZmZmZmZmLi4uIiwKICAgICJzY29wZSI6ICJ2MiIKICB9LAogICJpbnRlZ3JpdHlfaGFzaCI6ICJzaG91bGRiZWlnbm9yZWQiLAogICJzaWduYXR1cmUiOiB7CiAgICAiYWxnb3JpdGhtIjogIkVkMjU1MTkiLAogICAgInB1YmxpY19rZXkiOiAiQUFBQSIsCiAgICAic2lnbmVkX2hhc2giOiAiQkJCQiIKICB9LAogICJwYXlsb2FkIjogewogICAgIngiOiAxLAogICAgInkiOiAyCiAgfQp9",
+      "expected_sha256": "b3bb5395d39af627980ac09b73c3639402747c01c450e8c3bcdd89b22c899453",
+      "_comment": "Module with fingerprint+integrity_hash+signature embedded. The Go port MUST strip all three before hashing (SCOPE_V2 contract). If the Go side hashes any of these, it'll diverge — this fixture is the single most important SCOPE_V2 negative-case."
+    }
+  ]
+}

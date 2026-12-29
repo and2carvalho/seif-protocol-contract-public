@@ -1,0 +1,26 @@
+{
+  "resource": {
+    "kind": "room",
+    "id": "room-c17"
+  },
+  "action": "read.room.messages",
+  "classification": "INTERNAL",
+  "evaluated_at": "2026-12-05T16:00:00Z",
+  "resource_owner": {
+    "kind": "room",
+    "id": "room-c17"
+  },
+  "authority_available": true,
+  "grant_state": "absent",
+  "grant": null,
+  "expected": {
+    "outcome": "denied",
+    "internal_reason": "NO_GRANT"
+  },
+  "requester": {
+    "kind": "workstation-session",
+    "id": "browser-1",
+    "issuer": "listener-local"
+  },
+  "registry_target": null
+}

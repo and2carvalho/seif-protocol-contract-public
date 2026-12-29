@@ -1,0 +1,24 @@
+{
+  "description": "Slot 9: floats with stable shortest-round-trip representations, confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "numeric-edge-test-4",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "billion": 10000000000.0,
+      "frac": 0.5,
+      "neg_half": -0.5,
+      "pi_approx": -3.14
+    },
+    "workspace_id": "ws_test_fixture_036"
+  },
+  "expected": {
+    "canonical_hash": "5690226fc161268cf1d6002d51fd8737ce1ee718dd6a2ce9b39684d4d541fa75",
+    "signature": "9128765b3093a3d13423a0b506d8458cf6fb742a4807f7e2c4908c860c96dc98eabc33f57973ec168121e32243881d822ef2d954d3a518da20b0a2f6c90b2b0e",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "036-numeric-floats-confidential"
+}

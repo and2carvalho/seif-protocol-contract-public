@@ -1,0 +1,9 @@
+{
+  "name": "006-unicode-diacritics-pt",
+  "description": "Portuguese diacritics (ã, ç, õ, á)",
+  "input_file": "006-unicode-diacritics-pt.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "016ba8b2494289440e24685884074dd2802ec36a0f841790e2ed03fd083ef06f"
+  }
+}

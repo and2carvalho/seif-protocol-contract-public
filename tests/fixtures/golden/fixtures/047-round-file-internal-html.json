@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: file + text/html, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "<!doctype html><html><body><p>hi</p></body></html>",
+    "content_encoding": "utf-8",
+    "content_type": "text/html",
+    "kind": "file",
+    "metadata": {
+      "page": "index"
+    },
+    "workspace_id": "ws_test_fixture_047"
+  },
+  "expected": {
+    "canonical_hash": "25ac1db0a3b471ac3f4fbbfa88e20bba0a5cd61adfa59ef8ec44345a6cd69fff",
+    "signature": "d7faedd87ea7433059b7bee6342232cfcef5b2add80d78ac33b09f3529a46dc29444760ae66af75f5a703cd4cce4c12491a43d7974c769abd0e9f6863c044708",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "047-round-file-internal-html"
+}

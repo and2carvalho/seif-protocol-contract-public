@@ -1,0 +1,213 @@
+{
+  "id": "valid-store-pinned-asset",
+  "expected": "valid",
+  "kind": "bundle",
+  "evaluation_mode": "declare",
+  "store": {
+    "root": ".seif/assets",
+    "assets": [
+      {
+        "kind": "context-policy",
+        "id": "product/default-policy",
+        "version": "1.0.0",
+        "digest": "sha256:b3527d873bcbdcea3b784c6ec5aed630d14c297eeec5a1c114f69b3f42065b11",
+        "_amendments": [
+          {
+            "event": "imported",
+            "event_id": "evt-imp-product-policy-1",
+            "expected_revision": 0,
+            "actor": "owner:and2carvalho",
+            "at": "2026-12-07T00:00:00Z",
+            "version_digest": "sha256:b3527d873bcbdcea3b784c6ec5aed630d14c297eeec5a1c114f69b3f42065b11"
+          },
+          {
+            "event": "label_set",
+            "event_id": "evt-lbl-product-policy-1",
+            "expected_revision": 1,
+            "actor": "owner:and2carvalho",
+            "at": "2026-12-07T00:01:00Z",
+            "label": "production",
+            "environment": "workspace",
+            "old_version_digest": null,
+            "new_version_digest": "sha256:b3527d873bcbdcea3b784c6ec5aed630d14c297eeec5a1c114f69b3f42065b11",
+            "decision_ref": "dec-c17-config-assets",
+            "decision_revision": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "cycle_ref": "c17-fase10-integrated-editor"
+          }
+        ],
+        "value": {
+          "protocol": "SEIF-CONTEXT-POLICY-v1",
+          "profile": "executor",
+          "verbs": {
+            "coordinate": {
+              "expand": true,
+              "layer_limits": {
+                "decision": 10,
+                "pending": 10
+              },
+              "min_relevance": 0.1,
+              "budget": 20000,
+              "max_age_seconds": 3600,
+              "required_layers": [
+                "decision",
+                "invariant"
+              ]
+            },
+            "verify": {
+              "expand": true,
+              "layer_limits": {
+                "invariant": 10
+              },
+              "min_relevance": 0.2,
+              "budget": 10000,
+              "max_age_seconds": 1800,
+              "required_layers": [
+                "invariant"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "kind": "context-policy",
+        "id": "workspace/default-policy",
+        "version": "1.0.0",
+        "digest": "sha256:1a287d1f6c0b4d5d199d6f44640a2d351496d6f3510ed03d1434609dc0351064",
+        "_amendments": [
+          {
+            "event": "imported",
+            "event_id": "evt-imp-workspace-policy-1",
+            "expected_revision": 0,
+            "actor": "owner:and2carvalho",
+            "at": "2026-12-07T00:00:00Z",
+            "version_digest": "sha256:1a287d1f6c0b4d5d199d6f44640a2d351496d6f3510ed03d1434609dc0351064"
+          },
+          {
+            "event": "label_set",
+            "event_id": "evt-lbl-workspace-policy-1",
+            "expected_revision": 1,
+            "actor": "owner:and2carvalho",
+            "at": "2026-12-07T00:01:00Z",
+            "label": "production",
+            "environment": "workspace",
+            "old_version_digest": null,
+            "new_version_digest": "sha256:1a287d1f6c0b4d5d199d6f44640a2d351496d6f3510ed03d1434609dc0351064",
+            "decision_ref": "dec-c17-config-assets",
+            "decision_revision": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "cycle_ref": "c17-fase10-integrated-editor"
+          }
+        ],
+        "value": {
+          "protocol": "SEIF-CONTEXT-POLICY-v1",
+          "profile": "executor",
+          "verbs": {
+            "coordinate": {
+              "expand": false,
+              "layer_limits": {
+                "decision": 5,
+                "pending": 5
+              },
+              "min_relevance": 0.3,
+              "budget": 12000,
+              "max_age_seconds": 1800,
+              "required_layers": [
+                "decision",
+                "invariant"
+              ]
+            }
+          }
+        }
+      }
+    ]
+  },
+  "bundle": {
+    "schema": "seif.config-bundle.v1",
+    "project": {
+      "slug": "plain-b",
+      "workspace_id": "ws_aee60aa36856ae20"
+    },
+    "layers": [
+      {
+        "level": "product",
+        "authority": {
+          "context_policy": {
+            "kind": "context-policy",
+            "id": "product/default-policy",
+            "version": "1.0.0",
+            "digest": "sha256:b3527d873bcbdcea3b784c6ec5aed630d14c297eeec5a1c114f69b3f42065b11"
+          },
+          "max_agents_ceiling": 12,
+          "perception": {
+            "interval_seconds": 15,
+            "validity_seconds": 3600
+          }
+        },
+        "preference": {
+          "presets": [
+            {
+              "id": "brainstorm",
+              "version": "1.0.0",
+              "max_agents": 4,
+              "roles": {
+                "executor": {
+                  "client": "codex",
+                  "model": "gpt-6-luna",
+                  "reasoning_effort": "high"
+                }
+              },
+              "guru": {
+                "client": "agy",
+                "model": "gemini-4-hydrogen"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "level": "host",
+        "registry_ref": {
+          "protocol": "SEIF-REGISTRY-v1",
+          "generation": 3
+        },
+        "host_hard_limits": {
+          "max_agents": 7,
+          "allowed_clients": [
+            "codex",
+            "claude-code",
+            "agy"
+          ],
+          "allowed_models": [
+            "gpt-6-luna",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen"
+          ],
+          "reason": "8GB host memory ceiling"
+        },
+        "authority": {
+          "max_agents_ceiling": 7,
+          "guru_context_budget": "unbounded"
+        }
+      },
+      {
+        "level": "workspace",
+        "authority": {
+          "context_policy": {
+            "kind": "context-policy",
+            "id": "workspace/default-policy",
+            "version": "1.0.0",
+            "digest": "sha256:1a287d1f6c0b4d5d199d6f44640a2d351496d6f3510ed03d1434609dc0351064"
+          }
+        },
+        "preference": {
+          "active_preset": "brainstorm"
+        }
+      },
+      {
+        "level": "session"
+      },
+      {
+        "level": "child"
+      }
+    ]
+  }
+}

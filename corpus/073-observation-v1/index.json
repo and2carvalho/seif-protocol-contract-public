@@ -1,0 +1,29 @@
+{
+  "id": "073-observation-v1",
+  "status": "candidate",
+  "contract": "seif.observation.v1",
+  "valid": [
+    "valid/declared.json",
+    "valid/effective-fresh.json",
+    "valid/observed-stale.json",
+    "valid/unknown.json"
+  ],
+  "invalid": [
+    "invalid/unknown-with-value.json",
+    "invalid/unknown-with-expiry.json",
+    "invalid/declared-with-observed-at.json",
+    "invalid/declared-as-fresh.json",
+    "invalid/observed-without-observed-at.json",
+    "invalid/fresh-without-valid-until.json",
+    "invalid/fresh-expired-at-recording.json",
+    "invalid/stale-before-expiry.json",
+    "invalid/mismatched-value-digest.json",
+    "invalid/absolute-path-target.json"
+  ],
+  "coverage": {
+    "knowledge_states": ["declared", "effective", "observed", "unknown"],
+    "freshness_states": ["fresh", "stale", "unknown"],
+    "authority_is_separate": true,
+    "value_digest_is_integrity_only": true
+  }
+}

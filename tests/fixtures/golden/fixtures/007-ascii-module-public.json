@@ -1,0 +1,19 @@
+{
+  "description": "Slot 2: ASCII Python module text, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "def add(a, b):\n    return a + b\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/x-python",
+    "kind": "module",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_007"
+  },
+  "expected": {
+    "canonical_hash": "26cf0084b0c19f5a14bb2b91b54f4e790b4db83c82a81b4651a69ea4d6db1edb",
+    "signature": "2c5faa6e246961a48923c3e2771e39255e64abf935d005ef314d52f39e963d5dc31b11b1d71d7f0c8b9962cea721eb942487b000bf1537290765552ced40e00c",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "007-ascii-module-public"
+}

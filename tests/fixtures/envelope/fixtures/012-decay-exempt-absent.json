@@ -1,0 +1,9 @@
+{
+  "name": "012-decay-exempt-absent",
+  "description": "decay_exempt key omitted from frontmatter",
+  "input_file": "012-decay-exempt-absent.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "e8c79462f845c571dae6a700c75f59324161faac9183ad1d512d5e4d241caf84"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "seif.perception-event.v1",
+  "daemon_instance": "9f2c41aa0b7d3e11",
+  "kind": "change",
+  "source": "task",
+  "counter": 8,
+  "previous_counter": 7,
+  "observed_at": "2026-12-05T12:00:30Z",
+  "changes": [
+    {
+      "item": "task-moves",
+      "kind": "hint",
+      "from": null,
+      "to": null,
+      "reason": "TASK_CHANGED",
+      "count": null
+    }
+  ],
+  "snapshot": null,
+  "reason": null
+}

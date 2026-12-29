@@ -1,0 +1,19 @@
+{
+  "description": "Slot 1: empty content as file, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_004"
+  },
+  "expected": {
+    "canonical_hash": "4d433dc0a5726fd769f00194d62aa335bde7d018832a1da8e8d4753365e63e11",
+    "signature": "70dfd183ba3f69e114cdb9057f603d4db6331456f87319f4cb366c848adff3aed1123174e8e365ac3a4f25487a3477595b91fc9e6a84e180682b3dcc9c8d730a",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "004-empty-public-file"
+}

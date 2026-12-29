@@ -1,0 +1,12 @@
+{
+  "schema": "seif.team-charter-receipt.v1",
+  "sequence": 1,
+  "at": "2026-01-01T00:00:00Z",
+  "action": "create_team",
+  "tenant_id": "tenant-example",
+  "actor": "agent-example",
+  "actor_identity_assurance": "claimed",
+  "authorization_basis": "owner-charter",
+  "result": "ok",
+  "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+}

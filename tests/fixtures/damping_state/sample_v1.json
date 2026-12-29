@@ -1,0 +1,21 @@
+{
+  "protocol": "SEIF-DAMPING-STATE-v1",
+  "session_id": "01HXYZ0123456789ABCDEFGHJK",
+  "turn_index": 7,
+  "generated_at": "2026-05-28T12:00:00+00:00",
+  "embed_model": "nomic-embed-text",
+  "K_centroid": 10,
+  "s_t": 0.71,
+  "d_t": 0.18,
+  "c_t": 0.85,
+  "gamma": 0.18,
+  "trigger_decision": true,
+  "zeta_squared_threshold": 0.375,
+  "rag_retrieved_module_ids": [
+    "mod-alpha",
+    "mod-beta",
+    "mod-gamma"
+  ],
+  "rag_token_cost": 1872,
+  "embed_token_cost": 87
+}

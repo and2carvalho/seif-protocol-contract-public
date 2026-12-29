@@ -1,0 +1,14 @@
+{
+  "profile": "observation-evidence/v1",
+  "canonicalization": "existing Evidence canonical JSON SHA-256",
+  "vectors": [
+    {"id":"001-valid-minimal","outcome":"valid","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:opaque-1"}},"payload":{"ok":true}},
+    {"id":"002-valid-optional","outcome":"valid","metadata":{"generic_evidence_metadata":"preserved","observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"cas:sha256:abc","subject_ref":"urn:subject:1","actor_ref":"urn:actor:1","correlation_id":"c-1","labels":["a","b"]}},"payload":{"z":1,"a":2}},
+    {"id":"003-unknown-profile-field","outcome":"invalid:unknown_profile_metadata","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:x","extra":"reject"}},"payload":{}},
+    {"id":"004-unknown-payload-field","outcome":"valid","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:x"}},"payload":{"producer_extension":true}},
+    {"id":"005-version-mismatch","outcome":"invalid:unsupported_profile_version","metadata":{"observation":{"profile":"observation-evidence/v2","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:x"}},"payload":{}},
+    {"id":"006-missing-required","outcome":"invalid:missing_sourceRevision","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z"}},"payload":{}},
+    {"id":"007-canonical-order","outcome":"valid:canonical_hash_equal_when_object_keys_reordered","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:x"}},"payload":{"z":1,"a":2}},
+    {"id":"008-signature-tamper","outcome":"invalid:signature_verification_failed","metadata":{"observation":{"profile":"observation-evidence/v1","observation_type":"runtime.event","observed_at":"2026-08-23T00:00:00Z","sourceRevision":"revision:x"}},"payload":{"ok":true},"signature":"tampered"}
+  ]
+}

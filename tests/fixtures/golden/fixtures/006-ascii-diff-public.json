@@ -1,0 +1,19 @@
+{
+  "description": "Slot 2: realistic git diff payload, ASCII, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "diff --git a/foo.py b/foo.py\nindex abc..def 100644\n--- a/foo.py\n+++ b/foo.py\n@@ -1,3 +1,3 @@\n-print('hi')\n+print('hello')\n",
+    "content_encoding": "utf-8",
+    "content_type": "application/x-git-diff",
+    "kind": "diff",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_006"
+  },
+  "expected": {
+    "canonical_hash": "92823a4728fb625feee42772f62d8f66d650deff8495c3667df6f7b32e1bd756",
+    "signature": "0001a50b42893e5001aab17f25c089b1198d150642138d47a0bfd910b9e12c477271c80fe046f04fcf77d185219904407f0c6758c2cf08bc7b966e3723167d04",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "006-ascii-diff-public"
+}

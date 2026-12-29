@@ -1,0 +1,35 @@
+{
+  "id": "076-package-v1",
+  "status": "candidate",
+  "contracts": [
+    "seif.package.v1",
+    "seif.package-lifecycle.v1"
+  ],
+  "schemas": [
+    "seif-protocol/spec/core/schemas/seif.package.v1.schema.json",
+    "seif-protocol/spec/core/schemas/seif.package-lifecycle.v1.schema.json"
+  ],
+  "valid": [
+    "valid/package.json",
+    "valid/package-provides.json",
+    "valid/lifecycle-discovered.json",
+    "valid/lifecycle-imported.json",
+    "valid/lifecycle-validated.json",
+    "valid/lifecycle-activated.json"
+  ],
+  "invalid": [
+    "invalid/capability-is-granted.json",
+    "invalid/unknown-member.json",
+    "invalid/duplicate-dependency.json",
+    "invalid/content-digest-mismatch.json",
+    "invalid/activated-without-decision.json",
+    "invalid/skipped-lifecycle-state.json",
+    "invalid/provides-duplicate.json",
+    "invalid/provides-own-id.json",
+    "invalid/provides-unsorted.json"
+  ],
+  "outside_conformance_baseline": true,
+  "fixtures": [
+    "fixtures/demo-content.bin"
+  ]
+}

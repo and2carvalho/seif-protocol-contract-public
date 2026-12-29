@@ -1,0 +1,178 @@
+{
+  "id": "invalid-unsafe-integer",
+  "expected": "invalid",
+  "rule": "R1",
+  "kind": "rule-eval",
+  "evaluation_point": "on_spawn",
+  "eval_at": "2026-12-08T00:01:00Z",
+  "bundle": {
+    "schema": "seif.config-bundle.v1",
+    "project": {
+      "slug": "plain-b",
+      "workspace_id": "ws_aee60aa36856ae20"
+    },
+    "layers": [
+      {
+        "level": "product",
+        "authority": {
+          "context_policy": {
+            "kind": "context-policy",
+            "id": "product/default-policy",
+            "version": "1.0.0",
+            "digest": "sha256:b3527d873bcbdcea3b784c6ec5aed630d14c297eeec5a1c114f69b3f42065b11"
+          },
+          "max_agents_ceiling": 12,
+          "perception": {
+            "interval_seconds": 15,
+            "validity_seconds": 3600
+          }
+        },
+        "preference": {
+          "presets": [
+            {
+              "id": "solo",
+              "version": "1.0.0",
+              "max_agents": 1,
+              "roles": {
+                "executor": {
+                  "client": "codex",
+                  "model": "gpt-6-luna",
+                  "reasoning_effort": "high"
+                }
+              },
+              "guru": {
+                "client": "agy",
+                "model": "gemini-4-hydrogen"
+              }
+            },
+            {
+              "id": "brainstorm",
+              "version": "1.0.0",
+              "max_agents": 4,
+              "roles": {
+                "executor": {
+                  "client": "codex",
+                  "model": "gpt-6-luna",
+                  "reasoning_effort": "high"
+                },
+                "orchestrator": {
+                  "client": "claude-code",
+                  "model": "claude-sonnet-5-5",
+                  "reasoning_effort": "high"
+                }
+              },
+              "guru": {
+                "client": "agy",
+                "model": "gemini-4-hydrogen"
+              }
+            },
+            {
+              "id": "corrido",
+              "version": "1.0.0",
+              "max_agents": 7,
+              "roles": {
+                "executor": {
+                  "client": "codex",
+                  "model": "gpt-6-luna",
+                  "reasoning_effort": "medium"
+                },
+                "orchestrator": {
+                  "client": "claude-code",
+                  "model": "claude-sonnet-5-5",
+                  "reasoning_effort": "high"
+                }
+              },
+              "guru": {
+                "client": "agy",
+                "model": "gemini-4-hydrogen"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "level": "host",
+        "registry_ref": {
+          "protocol": "SEIF-REGISTRY-v1",
+          "generation": 3
+        },
+        "host_hard_limits": {
+          "max_agents": 7,
+          "allowed_clients": [
+            "codex",
+            "claude-code",
+            "agy"
+          ],
+          "allowed_models": [
+            "gpt-6-luna",
+            "claude-sonnet-5-5",
+            "gemini-4-hydrogen"
+          ],
+          "reason": "8GB host memory ceiling"
+        },
+        "authority": {
+          "max_agents_ceiling": 7,
+          "guru_context_budget": "unbounded"
+        }
+      },
+      {
+        "level": "workspace",
+        "authority": {
+          "context_policy": {
+            "kind": "context-policy",
+            "id": "workspace/default-policy",
+            "version": "1.0.0",
+            "digest": "sha256:1a287d1f6c0b4d5d199d6f44640a2d351496d6f3510ed03d1434609dc0351064"
+          }
+        },
+        "preference": {
+          "active_preset": "corrido"
+        }
+      },
+      {
+        "level": "session"
+      },
+      {
+        "level": "child"
+      }
+    ]
+  },
+  "rule_set": {
+    "schema": "seif.config-rule-set.v1",
+    "id": "plain-b/rules",
+    "version": "1.0.0",
+    "rules": [
+      {
+        "schema": "seif.config-rule.v1",
+        "id": "unsafe-int",
+        "version": "1.0.0",
+        "priority": 10,
+        "condition": {
+          "fact": "workspace.pin_drift_count",
+          "op": "gt",
+          "value": 9007199254740992
+        },
+        "cooldown_seconds": 60,
+        "effect": {
+          "kind": "cap_max_agents",
+          "max_agents": 2
+        },
+        "on_unknown": "skip"
+      }
+    ]
+  },
+  "facts_snapshot": {
+    "schema": "seif.config-facts-snapshot.v1",
+    "snapshot_id": "snap-c17-001",
+    "captured_at": "2026-12-08T00:00:00Z",
+    "facts": {
+      "host.free_memory_pct": {
+        "state": "known",
+        "epistemic_origin": "observed",
+        "source": "daemon:host-telemetry",
+        "observed_at": "2026-12-08T00:00:59Z",
+        "value": 20
+      }
+    }
+  }
+}

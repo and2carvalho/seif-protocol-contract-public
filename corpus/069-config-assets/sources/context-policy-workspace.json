@@ -1,0 +1,20 @@
+{
+  "protocol": "SEIF-CONTEXT-POLICY-v1",
+  "profile": "executor",
+  "verbs": {
+    "coordinate": {
+      "expand": false,
+      "layer_limits": {
+        "decision": 5,
+        "pending": 5
+      },
+      "min_relevance": 0.3,
+      "budget": 12000,
+      "max_age_seconds": 1800,
+      "required_layers": [
+        "decision",
+        "invariant"
+      ]
+    }
+  }
+}

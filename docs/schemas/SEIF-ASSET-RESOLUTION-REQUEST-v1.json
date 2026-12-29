@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json",
+  "title": "seif.asset-resolution-request.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "asset_ref", "scope"],
+  "properties": {
+    "schema": {"const": "seif.asset-resolution-request.v1"},
+    "asset_ref": {"$ref": "#/$defs/assetRef"},
+    "scope": {"$ref": "#/$defs/scope"}
+  },
+  "$defs": {
+    "assetRef": {"type": "string", "pattern": "^seif-asset://[A-Za-z0-9_-]{1,128}/[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"},
+    "coordinate": {"type": "string", "minLength": 1, "maxLength": 256},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workspace_id", "project_id", "simulation_id", "team_id", "agent_id", "session_id"],
+      "properties": {
+        "workspace_id": {"$ref": "#/$defs/coordinate"},
+        "project_id": {"$ref": "#/$defs/coordinate"},
+        "simulation_id": {"$ref": "#/$defs/coordinate"},
+        "team_id": {"$ref": "#/$defs/coordinate"},
+        "agent_id": {"$ref": "#/$defs/coordinate"},
+        "session_id": {"$ref": "#/$defs/coordinate"}
+      }
+    }
+  }
+}

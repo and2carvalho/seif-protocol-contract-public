@@ -1,0 +1,80 @@
+{
+  "schema": "seif.view-source-type.v1",
+  "id": "seif.perspective.v1",
+  "version": "1.0.0",
+  "title": "Perspectiva situada de quem pergunta (seif perspective)",
+  "description": "Where the party that asks stands: subject, situation, limits and four separate signals with their age. The player reads it from its own local listener and the subject is the browser session, not an agent. Read only. An expired signal is stale, never stopped.",
+  "producer": {
+    "name": "seif-cli",
+    "adapter": "http-json"
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "response": {
+    "format": "seif.perspective.v1",
+    "registry": "seif.perspective.v1"
+  },
+  "outputs": {
+    "subject": {
+      "shape": "record",
+      "title": "Quem pergunta",
+      "path": "subject",
+      "fields": {
+        "id": "session_id",
+        "label": "client",
+        "kind": "kind",
+        "epistemic": "epistemic"
+      },
+      "epistemic": {
+        "default": "OBSERVED",
+        "field": "epistemic"
+      }
+    },
+    "situation": {
+      "shape": "record",
+      "title": "Onde está",
+      "path": "situation",
+      "fields": {
+        "id": "workspace",
+        "kind": "nexus",
+        "epistemic": "epistemic"
+      },
+      "epistemic": {
+        "default": "OBSERVED",
+        "field": "epistemic"
+      }
+    },
+    "signals": {
+      "shape": "record",
+      "title": "Sinais de presença e progresso",
+      "path": "signals",
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "limits": {
+      "shape": "record",
+      "title": "Limites",
+      "path": "limits",
+      "fields": {
+        "status": "access",
+        "epistemic": "epistemic"
+      },
+      "epistemic": {
+        "default": "DERIVED",
+        "field": "epistemic"
+      }
+    }
+  },
+  "freshness": {
+    "observed_at": {
+      "from": "response",
+      "field": "observed_at"
+    },
+    "max_age_seconds": 30
+  },
+  "operations": []
+}

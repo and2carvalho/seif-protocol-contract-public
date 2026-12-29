@@ -1,0 +1,126 @@
+{
+  "schema": "seif.perspective.v1",
+  "subject": {
+    "epistemic": "UNKNOWN",
+    "kind": "human",
+    "assurance": "none",
+    "executor_id": null,
+    "session_id": null,
+    "client": null,
+    "role": null
+  },
+  "situation": {
+    "epistemic": "UNKNOWN",
+    "nexus": null,
+    "workspace": null,
+    "pod": null,
+    "task": {
+      "cycle_id": null,
+      "track": null,
+      "branch": null,
+      "objective": null
+    },
+    "room": {
+      "member_id": null,
+      "role": null,
+      "others": null
+    },
+    "member": {
+      "name": null,
+      "role": null
+    }
+  },
+  "spaces": {
+    "membership": {
+      "coord": null
+    },
+    "layout": {
+      "ref": null
+    },
+    "attributes": {
+      "ref": null
+    }
+  },
+  "limits": {
+    "epistemic": "DERIVED",
+    "access": "per-verb",
+    "checkout_lease": "unknown",
+    "own_claims": null,
+    "capabilities": [],
+    "denied": []
+  },
+  "signals": {
+    "daemon_heartbeat": {
+      "state": "fresh",
+      "source": "daemon-probe",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "validity_from": "reader",
+      "valid_until": "2026-12-05T12:00:30Z"
+    },
+    "session_presence": {
+      "state": "unknown",
+      "source": null,
+      "observed_at": null,
+      "validity_from": null,
+      "valid_until": null
+    },
+    "claim_renewal": {
+      "state": "unknown",
+      "source": null,
+      "observed_at": null,
+      "validity_from": null,
+      "valid_until": null
+    },
+    "activity_evidence": {
+      "state": "unknown",
+      "source": null,
+      "observed_at": null,
+      "validity_from": null,
+      "valid_until": null
+    }
+  },
+  "context": {
+    "epistemic": "UNKNOWN",
+    "state": "unknown",
+    "trace": null,
+    "delivered": [],
+    "delivered_at": null
+  },
+  "origin": {
+    "producer": "seif-cli",
+    "producer_version": "0.0.0-dev",
+    "channel": "cli"
+  },
+  "revision": "sha256:f9fbce3743491e2cfa0725052e5f6d84ad5532dc2c705ef877b56aadadf7e7dd",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "unknowns": [
+    {
+      "field": "context",
+      "code": "NO_CONTEXT_TRACE"
+    },
+    {
+      "field": "signals.activity_evidence",
+      "code": "WORKSPACE_NOT_RESOLVED"
+    },
+    {
+      "field": "signals.claim_renewal",
+      "code": "WORKSPACE_NOT_RESOLVED"
+    },
+    {
+      "field": "signals.session_presence",
+      "code": "WORKSPACE_NOT_RESOLVED"
+    },
+    {
+      "field": "situation.workspace",
+      "code": "WORKSPACE_NOT_RESOLVED"
+    },
+    {
+      "field": "subject.executor_id",
+      "code": "IDENTITY_NOT_DECLARED"
+    },
+    {
+      "field": "subject.session_id",
+      "code": "IDENTITY_NOT_DECLARED"
+    }
+  ]
+}

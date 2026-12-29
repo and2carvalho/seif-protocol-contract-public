@@ -1,0 +1,426 @@
+{
+  "protocol": "SEIF-SPATIAL-PROFILE-v1",
+  "name": "062-spatial-profile",
+  "status": "candidate",
+  "spec": "seif-protocol/spec/core/spatial-profile.md",
+  "schemas": "seif-schema/experiments/spatial-profile/registry.json",
+  "description": "Valid and invalid vectors for the three candidate spatial profile formats.",
+  "outside_conformance_baseline": true,
+  "license": "CC0-1.0",
+  "cases": [
+    {
+      "id": "host-profile",
+      "format": "spatial",
+      "valid": true,
+      "path": "valid/spatial/host-profile.json",
+      "rules": [],
+      "digest": "sha256:875952ad1b7f790e5d8f8515fb28821a776e98bee04f31b3adfb83bcc3ed292c",
+      "note": "Host profile with same-user risk."
+    },
+    {
+      "id": "plain-b-workspace",
+      "format": "spatial",
+      "valid": true,
+      "path": "valid/spatial/plain-b-workspace.json",
+      "rules": [],
+      "digest": "sha256:57f54bf7c0a482ddcfa31b31127c46dbaedd4ad3c1b2eb60920d067976694e74",
+      "note": "Workspace profile with UNKNOWN running inventory."
+    },
+    {
+      "id": "lite-profile",
+      "format": "spatial",
+      "valid": true,
+      "path": "valid/spatial/lite-profile.json",
+      "rules": [],
+      "digest": "sha256:70410434454f2d2b3e774ef2fc597ec12539aa4c601b7751924fe2f38b51234c",
+      "note": "Lite profile with explicit subtree root."
+    },
+    {
+      "id": "explicit-grant",
+      "format": "spatial",
+      "valid": true,
+      "path": "valid/spatial/explicit-grant.json",
+      "rules": [],
+      "digest": "sha256:0c87b3521e72db7b14335a0467721cd0150cf4264da5409f0b8859f164519dce",
+      "note": "Explicit grant from the other workspace side."
+    },
+    {
+      "id": "grant-foreign-scope",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/grant-foreign-scope.json",
+      "rules": [
+        "S17"
+      ],
+      "digest": "sha256:a1629c13c5ca1550a7ec339ab326e4a1ae4c55348b8e2f380d925f99c3a3417c",
+      "note": "Grant scope is outside the subtree of granted_by."
+    },
+    {
+      "id": "grant-source-other-manifest",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/grant-source-other-manifest.json",
+      "rules": [
+        "S17"
+      ],
+      "digest": "sha256:70e61848a53258bceda5787f2a5385157152a90121d3d793b76b125d79c90923",
+      "note": "Grant source names a different manifest than granted_by."
+    },
+    {
+      "id": "observed-inventory",
+      "format": "spatial",
+      "valid": true,
+      "path": "valid/spatial/observed-inventory.json",
+      "rules": [],
+      "digest": "sha256:649ad7b9c09c55f720139b0c9598d6b12e813c02b557e82cf3cb7cb45bb22635",
+      "note": "Observed execution states."
+    },
+    {
+      "id": "plain-b-governed",
+      "format": "context",
+      "valid": true,
+      "path": "valid/context/plain-b-governed.json",
+      "rules": [],
+      "digest": "sha256:ae91ed48e16abaa1ab31b45106ae11e7fe0c97fd8c0f4504f7bd634702f6ed65",
+      "note": "Governed cycle and decision."
+    },
+    {
+      "id": "envelope-with-exclusions",
+      "format": "context",
+      "valid": true,
+      "path": "valid/context/envelope-with-exclusions.json",
+      "rules": [],
+      "digest": "sha256:2b4d4da69d72178bae0fab53cb7061b9e22f0226b529b9742da3dc0492d34de9",
+      "note": "Envelope with exclusions."
+    },
+    {
+      "id": "envelope-all-categories",
+      "format": "context",
+      "valid": true,
+      "path": "valid/context/envelope-all-categories.json",
+      "rules": [],
+      "digest": "sha256:ed63b801c090ed5bfef701e1996153f211130614e71b6ed6fb3d868be02726de",
+      "note": "Envelope with K2 explanation for every item."
+    },
+    {
+      "id": "skills-in-envelope",
+      "format": "context",
+      "valid": true,
+      "path": "valid/context/skills-in-envelope.json",
+      "rules": [],
+      "digest": "sha256:fb85b9ddfd5b688e9c0f021331180b7189918e3c599a091644e20976948862ad",
+      "note": "Only active production skills govern; candidate and revoked skills are review data."
+    },
+    {
+      "id": "two-children-sunflower",
+      "format": "lineage",
+      "valid": true,
+      "path": "valid/lineage/two-children-sunflower.json",
+      "rules": [],
+      "digest": "sha256:d0f5f270b2315a0bfe46a2e18c0bf6fc65d10fd5f5b986cc3a7128a73e08fd4a",
+      "note": "True sunflower."
+    },
+    {
+      "id": "two-children-not-sunflower",
+      "format": "lineage",
+      "valid": true,
+      "path": "valid/lineage/two-children-not-sunflower.json",
+      "rules": [],
+      "digest": "sha256:9e84ad6c98803cea6d93c6f10466589458cca49f2533092e81774367a7fead6a",
+      "note": "False sunflower due to overlapping petals."
+    },
+    {
+      "id": "refused-broader-child",
+      "format": "lineage",
+      "valid": true,
+      "path": "valid/lineage/refused-broader-child.json",
+      "rules": [],
+      "digest": "sha256:53836a5ec701d26447a4d9705f3c00f4a0e19bd2a4ecac65cc4ea348c3b3fc57",
+      "note": "Broader child explicitly refused."
+    },
+    {
+      "id": "scope-omits-anchor",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/scope-omits-anchor.json",
+      "rules": [
+        "S2"
+      ],
+      "digest": "sha256:6c05c4c6d70cc19f33f46faf44e6e59e83defe5f6edc4902a045d7a3f4760266",
+      "note": "Scope does not contain anchor."
+    },
+    {
+      "id": "secret-in-profile",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/secret-in-profile.json",
+      "rules": [
+        "S16"
+      ],
+      "digest": "sha256:1848cbe24453c07cc8c1c29c46c62bb3b9e62a38405c2bf2e03fa59a77e2d8a2",
+      "note": "Secret text forbidden."
+    },
+    {
+      "id": "host-wrong-trust-basis",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/host-wrong-trust-basis.json",
+      "rules": [
+        "S8"
+      ],
+      "digest": "sha256:20fdc26fdb284ef3cda7c35d255eebd3fbce8e8a574d5660d68d397a2d2da344",
+      "note": "Host trust basis must be os-user-access."
+    },
+    {
+      "id": "self-grant",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/self-grant.json",
+      "rules": [
+        "S4"
+      ],
+      "digest": "sha256:25b38240872332d9f88df3ba329abc193053c9e3a40c01291490ddee23b8c2a1",
+      "note": "Self grant."
+    },
+    {
+      "id": "running-inferred",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/running-inferred.json",
+      "rules": [
+        "S7"
+      ],
+      "digest": "sha256:9b06fcdc83cf0226508fcfd1bdaca37f4189f69c7dcc67e352cc47452f7793f3",
+      "note": "Running inferred without observation."
+    },
+    {
+      "id": "grant-without-source",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/grant-without-source.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:2f69e965a9118e7dcc06f9d8b5aabf5df018a6f9b4212114c161653fd419fd14",
+      "note": "Missing grant source."
+    },
+    {
+      "id": "grant-by-coordinate-distance",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/grant-by-coordinate-distance.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:0806cc1f17fc1f73da34a1c7c1d364a92b2b73a004689951517b7420494fe6d7",
+      "note": "Distance is not a subtree grant."
+    },
+    {
+      "id": "scope-by-distance",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/scope-by-distance.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:d3da27e5a04bb3482412f5aacca2f2e3a244a7ceac0b9a4007c824de434f0db0",
+      "note": "Distance cannot define scope."
+    },
+    {
+      "id": "coordinate-authority-layout",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/coordinate-authority-layout.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:3c5a9682b9017094a7b13f4e68cb44aad5e73a87b97d9ca0c22d8bb40257239a",
+      "note": "Logical coordinate cannot carry layout."
+    },
+    {
+      "id": "confidential-above-ceiling",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/confidential-above-ceiling.json",
+      "rules": [
+        "S5"
+      ],
+      "digest": "sha256:234fa93bf159abc0410a557cf7bd6fb0730c8f2f81545cfde30a212a5353ea0c",
+      "note": "Confidential item entered internal envelope."
+    },
+    {
+      "id": "nonmonotone-k2-chain",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/nonmonotone-k2-chain.json",
+      "rules": [
+        "S9"
+      ],
+      "digest": "sha256:613b8c8a3493713e6631b12845d40e2e609a15a7278aea2a2be0aad1afde9c7a",
+      "note": "K2 chain is not monotone."
+    },
+    {
+      "id": "nonproduction-skill-governing",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/nonproduction-skill-governing.json",
+      "rules": [
+        "S18"
+      ],
+      "digest": "sha256:656e2da3d3ebc3e159718ca5da2f891827fd6c4fda0f79035dec2260625c2947",
+      "note": "A candidate skill cannot be delivered in governing.skills."
+    },
+    {
+      "id": "invalid-delivery-digest",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/invalid-delivery-digest.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:c15fd34b16ce22a171efb471b22c6d314d605ae699f75b0804a2339ef45d469c",
+      "note": "Malformed delivery digest."
+    },
+    {
+      "id": "absolute-path",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/absolute-path.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:923e496e638d49230f581e69e103ab33a7cb493ab16d94c89f895a2da47f791b",
+      "note": "Absolute path in envelope."
+    },
+    {
+      "id": "excluded-item-also-delivered",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/excluded-item-also-delivered.json",
+      "rules": [
+        "S5"
+      ],
+      "digest": "sha256:a9aa869e1a7a328fe303639dc392880c4982f74c5df3111cf8ed65f90f04bff2",
+      "note": "Excluded item delivered."
+    },
+    {
+      "id": "distance-acts-as-authority",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/distance-acts-as-authority.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:e4b110dbe69b2ead35a318faf4eb9143a477f8cf7bbedd5a109b16419fe6344f",
+      "note": "Invalid ordering source."
+    },
+    {
+      "id": "child-wider-than-parent",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/child-wider-than-parent.json",
+      "rules": [
+        "S12"
+      ],
+      "digest": "sha256:e9d7c4c7c5df0bc2fa1c1e2e24187e6c4cfe06fc80ea9c46053bf64b3062f1ed",
+      "note": "Broader child marked contained."
+    },
+    {
+      "id": "sunflower-result-lies",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/sunflower-result-lies.json",
+      "rules": [
+        "S14"
+      ],
+      "digest": "sha256:01598cba95c5f9ce6698c3f0664c88cab70b075bb701a1b55024d24a37d8725c",
+      "note": "Overlapping petals marked sunflower."
+    },
+    {
+      "id": "sunflower-not-inferred",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/sunflower-not-inferred.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:fcd69fc37f5a68fef17055e3449073308671891cfe24631b9bf19b8266f7188e",
+      "note": "Measure is not INFERRED."
+    },
+    {
+      "id": "host-child-outside-scope",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/host-child-outside-scope.json",
+      "rules": [
+        "S12"
+      ],
+      "digest": "sha256:f1e7c33b8f88fad952f452e0b3b4fa7938989b090cb10ac4a33452ce1518791f",
+      "note": "Host child broader than workspace parent."
+    },
+    {
+      "id": "secret-in-task",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/secret-in-task.json",
+      "rules": [
+        "S16"
+      ],
+      "digest": "sha256:12e2447c590c80f71acd938205200db9b60476ac975701ed5d7f3fbbcd90d128",
+      "note": "Secret in task text."
+    },
+    {
+      "id": "absolute-path-ref",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/absolute-path-ref.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:0ee4a9c869f3b77ac9d140aa2ec8ca7cbb91567b0868bb11e4b07ca32c66236e",
+      "note": "Absolute resource id."
+    },
+    {
+      "id": "grant-authority-field",
+      "format": "spatial",
+      "valid": false,
+      "path": "invalid/spatial/grant-authority-field.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:fc96d86dd86c161505072ab6fa6394c1b4dca891c8116629393b2e7da1c8c6c5",
+      "note": "Closed grant has no authority field."
+    },
+    {
+      "id": "missing-delivery-digest",
+      "format": "context",
+      "valid": false,
+      "path": "invalid/context/missing-delivery-digest.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:ce9da610617d1ac1febc853401fa4d53aa83d843e04258709ae54dd336d902fa",
+      "note": "Delivery digest required."
+    },
+    {
+      "id": "two-children-with-measures",
+      "format": "lineage",
+      "valid": true,
+      "path": "valid/lineage/two-children-with-measures.json",
+      "rules": [],
+      "digest": "sha256:e68fd1737f0dc81ae769e247bae812755e9e4583cfeffc4bfa92026fa8f93c6e",
+      "note": "Optional inferred measures over the two declared attribute dimensions."
+    },
+    {
+      "id": "measures-without-method",
+      "format": "lineage",
+      "valid": false,
+      "path": "invalid/lineage/measures-without-method.json",
+      "rules": [
+        "SCHEMA"
+      ],
+      "digest": "sha256:faf3b612452930c16b0f83fe927c28b6aba633d10b1b5376b912e5bce3960209",
+      "note": "Measures require a method."
+    }
+  ]
+}

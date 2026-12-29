@@ -1,0 +1,482 @@
+{
+  "protocol_conformance_manifest_version": "v0.1",
+  "first_protocol_baseline": "PBC-P2-2026-08-24",
+  "description": "Ordered hash-bound corpus for SEIF Protocol v0.1 first baseline. Layer 1: 50 SEIF-EVIDENCE-v1 golden vectors (Python-engine produced, byte-stable at seif-protocol-contract@225e9bd). Layer 2: 2 P2 cross-impl vectors (Go-produced, Python-Engine verified). All canonical_hash values use SEIF-EVIDENCE-v1 formula per protocol-spec-v0 \u00a78.1. Layer 3: 1 SEIF-SCHEMA 0.3.0 pending-links vector (Python-consumed, shared with Go and TypeScript). Candidate delivery-receipt vectors are outside the first baseline.",
+  "first_baseline_surfaces": [
+    "SEIF-EVIDENCE-v1",
+    "observation-evidence/v1",
+    "SEIF-ENVELOPE-v1.1"
+  ],
+  "entry_count": 67,
+  "entries": [
+    {
+      "id": "001-empty-public",
+      "path": "tests/fixtures/golden/fixtures/001-empty-public.json",
+      "sha256": "2ce1354b0a7b4a176731e250a0d3cb509c8a5d5aaf51bdcf9753bfeb8e98f6a0",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "002-empty-public-evidence-frame",
+      "path": "tests/fixtures/golden/fixtures/002-empty-public-evidence-frame.json",
+      "sha256": "8894adf6b2e8be3ae22cdf578be9c73242268bbc376ddb403f641958beb9a5ad",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "003-empty-public-commit",
+      "path": "tests/fixtures/golden/fixtures/003-empty-public-commit.json",
+      "sha256": "87cdfebe03ff061cc59f432997ffec5710167fe4817d62f7680f6167106ff97c",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "004-empty-public-file",
+      "path": "tests/fixtures/golden/fixtures/004-empty-public-file.json",
+      "sha256": "26f4c37e81efddcbac52db24dbb608ad306d87e1704e81cc00a98dee4b4c3d95",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "005-ascii-hello-public",
+      "path": "tests/fixtures/golden/fixtures/005-ascii-hello-public.json",
+      "sha256": "6607b6ab98cd65065ab3fe958661a6838984c8876ce7bb45a598794d2e19a09b",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "006-ascii-diff-public",
+      "path": "tests/fixtures/golden/fixtures/006-ascii-diff-public.json",
+      "sha256": "47ac1c0f877263456345fb9445f5600b82cedf330bac345694e637559f5dd06c",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "007-ascii-module-public",
+      "path": "tests/fixtures/golden/fixtures/007-ascii-module-public.json",
+      "sha256": "60b1908bcdab014f0da8b4657d2f3b3905e911b9febaba08f047036331643bf3",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "008-ascii-single-char-public",
+      "path": "tests/fixtures/golden/fixtures/008-ascii-single-char-public.json",
+      "sha256": "a0ef2f85e69783182092a598cd39b62ac5b7148a62e1157f428ae927b1e069b1",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "009-utf8-emoji-internal",
+      "path": "tests/fixtures/golden/fixtures/009-utf8-emoji-internal.json",
+      "sha256": "fedc5d3d86c66f420d955666b8a78bef08f9a0f3b367730dbab5907274024fbe",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "010-utf8-cjk-internal",
+      "path": "tests/fixtures/golden/fixtures/010-utf8-cjk-internal.json",
+      "sha256": "41290e7e1f531d6aac6ef9f92bbdfd47130d8f710e282460019c35d21f04a527",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "011-utf8-mixed-script-internal",
+      "path": "tests/fixtures/golden/fixtures/011-utf8-mixed-script-internal.json",
+      "sha256": "bd6b3957087f7dfee719c8982de6d25f20916df6b97e611777c8863c08d9020e",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "012-utf8-accents-internal",
+      "path": "tests/fixtures/golden/fixtures/012-utf8-accents-internal.json",
+      "sha256": "c3de8a69a41450c4f27a6a9b5198b9ef182707568daf185b730a181c7e2f2e8f",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "013-control-bytes-confidential",
+      "path": "tests/fixtures/golden/fixtures/013-control-bytes-confidential.json",
+      "sha256": "3656fc3c4d531382bec49a12748c03c0af2812d9b919314e2caf5f8e45f3f4ab",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "014-control-bytes-with-null-confidential",
+      "path": "tests/fixtures/golden/fixtures/014-control-bytes-with-null-confidential.json",
+      "sha256": "82f356c67e28f2adfee745f0e93330be746056cf0e612f8103b5ddf935349260",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "015-control-bytes-ansi-escape-confidential",
+      "path": "tests/fixtures/golden/fixtures/015-control-bytes-ansi-escape-confidential.json",
+      "sha256": "29e97146a2278cccf1acbaa23e5673a858a137f547e5a45876556b1716a34aa3",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "016-control-bytes-binary-blob-confidential",
+      "path": "tests/fixtures/golden/fixtures/016-control-bytes-binary-blob-confidential.json",
+      "sha256": "f65a7df21331cbd0159972f15905b2f85fc557d2bdfac371fcdaf9cae57836e3",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "017-large-blob-public",
+      "path": "tests/fixtures/golden/fixtures/017-large-blob-public.json",
+      "sha256": "81e95b3f7155da740bbee0db1b85d56647c44a2de3684e572328e6fa2001566e",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "018-large-blob-512kib-public",
+      "path": "tests/fixtures/golden/fixtures/018-large-blob-512kib-public.json",
+      "sha256": "d7631a705d1ca93db014c0e0359970086fb783b1adea4a39ba1ee072a4da32b7",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "019-large-blob-base64-public",
+      "path": "tests/fixtures/golden/fixtures/019-large-blob-base64-public.json",
+      "sha256": "56ab044977f1db1ee75a9d351050c0fd690c00b3e183b1f484cc2c0e409329c0",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "020-large-blob-1mib-public",
+      "path": "tests/fixtures/golden/fixtures/020-large-blob-1mib-public.json",
+      "sha256": "67c4c2f4c578c767ecd19818bf95d5733db6bd7266ae1a125efd1b5cb99ada0f",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "021-json-flat-internal",
+      "path": "tests/fixtures/golden/fixtures/021-json-flat-internal.json",
+      "sha256": "f375a04ead27b681ffd7c775353c2f8f95337486cecb42d4dfb5777180b7a761",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "022-json-array-internal",
+      "path": "tests/fixtures/golden/fixtures/022-json-array-internal.json",
+      "sha256": "221c1a92d0cacf745129be35e024eab128f9eb0003e9c9b0004a0917dbb35e2a",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "023-json-empty-object-internal",
+      "path": "tests/fixtures/golden/fixtures/023-json-empty-object-internal.json",
+      "sha256": "36dff64723b7fd179f9c193a31c872e28ef5bc03026747ff8674d229eeecc5e4",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "024-json-null-internal",
+      "path": "tests/fixtures/golden/fixtures/024-json-null-internal.json",
+      "sha256": "7e7b4a8f8c7a4c4b975537a5c71040258b0bf1ea703357dfa4389fd816b111a0",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "025-empty-metadata-public-diff",
+      "path": "tests/fixtures/golden/fixtures/025-empty-metadata-public-diff.json",
+      "sha256": "f72a5791527e0a28d01f0a1c2259bc569632ef885a246c5a27c7defaaead51e4",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "026-empty-metadata-public-file",
+      "path": "tests/fixtures/golden/fixtures/026-empty-metadata-public-file.json",
+      "sha256": "404ccd6cc6548b9730ed62bcd5a62138ab12c7acf02c64d174b2fa328319384b",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "027-empty-metadata-public-commit",
+      "path": "tests/fixtures/golden/fixtures/027-empty-metadata-public-commit.json",
+      "sha256": "2f40d72beef5961873723f522777e8c644a14e4d31e75b070daaac10984b811a",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "028-empty-metadata-public-evidence-frame",
+      "path": "tests/fixtures/golden/fixtures/028-empty-metadata-public-evidence-frame.json",
+      "sha256": "e9e838228d41eb01352317b43007013a2933677bba3a66566f517e509d40fe88",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "029-nested-metadata-3-levels-internal",
+      "path": "tests/fixtures/golden/fixtures/029-nested-metadata-3-levels-internal.json",
+      "sha256": "f7a2b1b7ec9ee64ddaa800dc56b9c73f810e82af9d37b5920b3873e0f7f2030d",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "030-nested-metadata-5-levels-internal",
+      "path": "tests/fixtures/golden/fixtures/030-nested-metadata-5-levels-internal.json",
+      "sha256": "c6a3466dfe317dff1e5b3cc4bbbfac3aeb2a75f74e0941ef1229195c07e5116d",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "031-nested-metadata-with-arrays-internal",
+      "path": "tests/fixtures/golden/fixtures/031-nested-metadata-with-arrays-internal.json",
+      "sha256": "d48977a8885816ebad9b9b2dfc1052e91b12444e3c2ea8ea0a178510b99284fa",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "032-nested-metadata-mixed-keys-internal",
+      "path": "tests/fixtures/golden/fixtures/032-nested-metadata-mixed-keys-internal.json",
+      "sha256": "4bfda548eccb59ff2d8b8f58cbcf028551d5cdd7f7c4d6a51844cc487e69aa49",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "033-numeric-zero-and-negative-zero-confidential",
+      "path": "tests/fixtures/golden/fixtures/033-numeric-zero-and-negative-zero-confidential.json",
+      "sha256": "34f51028105b8cd765953d400ced79e3d4a6654a2cbca2df73fab4d404fc60cb",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "034-numeric-large-integer-confidential",
+      "path": "tests/fixtures/golden/fixtures/034-numeric-large-integer-confidential.json",
+      "sha256": "941030ba9efe0d11e8b68458a5f4b392deb16db4f2d516ff8193848aa8058566",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "035-numeric-negative-integers-confidential",
+      "path": "tests/fixtures/golden/fixtures/035-numeric-negative-integers-confidential.json",
+      "sha256": "46de9f081bd42e22f00e7804825402531f7920b4ac75df85e509d53f8c4e2f6f",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "036-numeric-floats-confidential",
+      "path": "tests/fixtures/golden/fixtures/036-numeric-floats-confidential.json",
+      "sha256": "632a4590f2d8d17408387ac7e84a7f4dc50d0904d2792ba3633a16f833bd0809",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "037-unicode-metadata-cjk-keys-public",
+      "path": "tests/fixtures/golden/fixtures/037-unicode-metadata-cjk-keys-public.json",
+      "sha256": "4b716c1e4db211bc09bf55eff1f718bbdf60d0d408aa4d96c9574bea79a8f1d8",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "038-unicode-metadata-emoji-values-public",
+      "path": "tests/fixtures/golden/fixtures/038-unicode-metadata-emoji-values-public.json",
+      "sha256": "38a47af489cd403540e6c3ea5e07b99e84d48abe3c1df81267c3f025bff258a9",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "039-unicode-metadata-mixed-scripts-public",
+      "path": "tests/fixtures/golden/fixtures/039-unicode-metadata-mixed-scripts-public.json",
+      "sha256": "d02c06fcc391ac5f0484b456ae5f054d338c8da104385f1e69cd7fd346defc76",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "040-unicode-metadata-nfc-stable-public",
+      "path": "tests/fixtures/golden/fixtures/040-unicode-metadata-nfc-stable-public.json",
+      "sha256": "b151bb2c93f198bf7b61aa84379e5d94e339ea31c6e07954323249756a7caf51",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "041-round-commit-internal-md",
+      "path": "tests/fixtures/golden/fixtures/041-round-commit-internal-md.json",
+      "sha256": "00a50f3c4543818c07b5f8de2f62b5e1ecda6f05fc61df8cb294dc852c3ef216",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "042-round-module-confidential-yaml",
+      "path": "tests/fixtures/golden/fixtures/042-round-module-confidential-yaml.json",
+      "sha256": "d2e5b3d02300bf29052ec5015e9acd01c1a61a5489f36d612095e308168bbe57",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "043-round-file-public-xml",
+      "path": "tests/fixtures/golden/fixtures/043-round-file-public-xml.json",
+      "sha256": "85a341264a040f7fc4123f7beb607dfc9d84c0c13e48c4be4fd6705934e54f2d",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "044-round-diff-confidential-go",
+      "path": "tests/fixtures/golden/fixtures/044-round-diff-confidential-go.json",
+      "sha256": "2b972440733c955abc1849231324fe3c43247c52123fe551b9eed7770718980b",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "045-round-evidence-frame-public-csv",
+      "path": "tests/fixtures/golden/fixtures/045-round-evidence-frame-public-csv.json",
+      "sha256": "04e9152fc9212e945f0dfaa1aa5599931c3127026498bdc077efae6fe190e166",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "046-round-commit-public-empty-meta",
+      "path": "tests/fixtures/golden/fixtures/046-round-commit-public-empty-meta.json",
+      "sha256": "584fe853cbb628552b5fea0d5038e2acab42e79575e1d6e8ea42c6abcfa5619f",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "047-round-file-internal-html",
+      "path": "tests/fixtures/golden/fixtures/047-round-file-internal-html.json",
+      "sha256": "05efd70c504fc17117e13d1820cfe1bc875bf355388f86b88623c960938adb2a",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "048-round-module-public-toml",
+      "path": "tests/fixtures/golden/fixtures/048-round-module-public-toml.json",
+      "sha256": "d66f338a5e2adf4a26ee75ce1602c318949a8ad88983432489a4075e95257d37",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "049-round-evidence-frame-confidential-large-meta",
+      "path": "tests/fixtures/golden/fixtures/049-round-evidence-frame-confidential-large-meta.json",
+      "sha256": "4c7ac453e2396b78a77ca8e65d7884ecc557bd71401703e118d2c1b1146a1dca",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "050-round-diff-internal-jsonl",
+      "path": "tests/fixtures/golden/fixtures/050-round-diff-internal-jsonl.json",
+      "sha256": "5d96943ddaabfcc382d0646c156a89ea47f780ec62a24f3c71426e5ec1c2df72",
+      "layer": "SEIF-EVIDENCE-v1/golden",
+      "in_first_baseline": true
+    },
+    {
+      "id": "051-observation-evidence-v1-profile",
+      "path": "corpus/051-observation-evidence-v1-profile.json",
+      "sha256": "f6751032dbfea88f6316ef3ebad8effd03368664cc6e64b8413aa4c868418667",
+      "layer": "SEIF-EVIDENCE-v1/cross-impl",
+      "in_first_baseline": true
+    },
+    {
+      "id": "052-version-skew-signature-volatile",
+      "path": "corpus/052-version-skew-signature-volatile.json",
+      "sha256": "649099ba6d87519392b662c285a367759868eb05dd220313c623bf591300a9d3",
+      "layer": "SEIF-EVIDENCE-v1/cross-impl",
+      "in_first_baseline": true
+    },
+    {
+      "id": "054-pending-links",
+      "path": "corpus/054-pending-links.json",
+      "sha256": "f5f16453a75b4ab41f937e977b9cff33f438fc3af7558beb2dbe98591ab12552",
+      "layer": "SEIF-PENDING-v1/links",
+      "in_first_baseline": false
+    },
+    {
+      "id": "056-delivery-receipt-v1",
+      "path": "corpus/056-delivery-receipt-v1.json",
+      "sha256": "eec18c0ef50bdc5437b18f5503801633a7b11faa94faa17667bb0c54ac62579e",
+      "layer": "SEIF-DELIVERY-RECEIPT-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "065-host-registry",
+      "path": "corpus/065-host-registry/index.json",
+      "sha256": "2d04beef7657217615a831080679732ca0c96ab072323a367c5d6039396037e3",
+      "layer": "SEIF-REGISTRY-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "066-role-capabilities",
+      "path": "corpus/066-role-capabilities/index.json",
+      "sha256": "5349a87f1939d5bc9bf95d04c3ffcfc69b45ac76028ec501bc8751d09bab8893",
+      "layer": "SEIF-ROLE-CAPABILITIES-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "067-project",
+      "path": "corpus/067-project/index.json",
+      "sha256": "48fa6662c3bf1874712bc96674739e7c82813fbc3004aad6953924d0b2bf5b0c",
+      "layer": "SEIF-PROJECT-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "068-role-ingress",
+      "path": "corpus/068-role-ingress/index.json",
+      "sha256": "51627daec6cb754f873297684beca05705002d39418499cb715cdb7f0d493cd8",
+      "layer": "seif.role-ingress.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "069-config-assets",
+      "path": "corpus/069-config-assets/index.json",
+      "sha256": "44b69930b447dd8e543de31dd77bd414bd21f9e81e75f5aefafe251a3e12a7af",
+      "layer": "SEIF-CONFIG-ASSETS-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "070-config-rules",
+      "path": "corpus/070-config-rules/index.json",
+      "sha256": "137310817d93b5b071d342c2d897f1e9603540690a440ed19e06bed8ac97a908",
+      "layer": "SEIF-CONFIG-RULES-v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "072-object-ref-v1",
+      "path": "corpus/072-object-ref-v1/index.json",
+      "sha256": "897a3a4d673ec36c93a849a8e5f46418617db72bc8716d55b7bb68c04ed8a56c",
+      "layer": "seif.object-ref.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "073-observation-v1",
+      "path": "corpus/073-observation-v1/index.json",
+      "sha256": "1d16bab39df4fc23acf183bc7a663551ec0fcc0c083676c3547eb03267c9b569",
+      "layer": "seif.observation.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "074-typed-relation-v1",
+      "path": "corpus/074-typed-relation-v1/index.json",
+      "sha256": "2ec18120b35fbb1e930267cb04e0c5ff31064ab6b0a83801ab0ecefe131122aa",
+      "layer": "seif.typed-relation.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "075-operation-v1",
+      "path": "corpus/075-operation-v1/index.json",
+      "sha256": "884886909219882b1b2654613858408f7718826a457f6662377e12ced6517ab4",
+      "layer": "seif.operation.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "076-package-v1",
+      "path": "corpus/076-package-v1/index.json",
+      "sha256": "dd45cfa47ffeef290018a69c778467f9a95061ec719247d50c348a05fa35caf4",
+      "layer": "seif.package.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "077-composition-v1",
+      "path": "corpus/077-composition-v1/index.json",
+      "sha256": "8ad1214d284060f67d85e4196425fd6463bd780c97b58880ff2e667f7cdac653",
+      "layer": "seif.composition.v1/candidate",
+      "in_first_baseline": false
+    },
+    {
+      "id": "078-member-control-v1",
+      "path": "corpus/078-member-control-v1/index.json",
+      "sha256": "6a39726be315b998d037ad4c80278f9b6ca418c532239a2b490c27f81f496593",
+      "layer": "seif.member-control.v1/candidate",
+      "in_first_baseline": false
+    }
+  ]
+}

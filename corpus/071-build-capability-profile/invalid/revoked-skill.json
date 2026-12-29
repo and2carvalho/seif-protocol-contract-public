@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "schema": "seif.build-capability-profile.v1",
+    "build": {
+      "application_id": "example.echo",
+      "build_id": "echo-1",
+      "version": "1.0.0"
+    },
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "tools": [],
+    "skills": [
+      {
+        "id": "skill:example.echo",
+        "version_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      }
+    ],
+    "context_sources": [],
+    "digest": "sha256:26db6f8dd91204693ea4e6208baa7f90ecad884df115f57ace30e5ef83b64d85"
+  },
+  "resolution": {
+    "skills": [
+      {
+        "id": "skill:example.echo",
+        "version_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "status": "revoked",
+        "production_head": true
+      }
+    ],
+    "context_sources": []
+  }
+}

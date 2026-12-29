@@ -1,0 +1,42 @@
+{
+  "description": "Slot 8: nested metadata mixing arrays + objects, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "nested-test-3\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "props": {
+        "list": [
+          {
+            "id": 1
+          },
+          {
+            "id": 2
+          }
+        ],
+        "nested": {
+          "more": [
+            true,
+            false,
+            null
+          ]
+        }
+      },
+      "tags": [
+        "alpha",
+        "beta",
+        "gamma"
+      ]
+    },
+    "workspace_id": "ws_test_fixture_031"
+  },
+  "expected": {
+    "canonical_hash": "a71454af4c9d242af4986d384cc1d8677442d0346446463158fc56810849de9c",
+    "signature": "76b6a37687d49b9502c2c92f9c1759214f0a7d7cce8572baa3cffea2701a96801c22e3e785a91b1fa9d98df89faa2a39f64e92b84f4c50573929522ce491ff01",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "031-nested-metadata-with-arrays-internal"
+}

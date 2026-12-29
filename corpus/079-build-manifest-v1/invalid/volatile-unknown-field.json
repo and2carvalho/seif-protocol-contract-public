@@ -1,0 +1,98 @@
+{
+  "schema": "seif.build-manifest.v1",
+  "project_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "project",
+    "id": "demo.project",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "composition_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "composition",
+    "id": "demo.release",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b"
+  },
+  "composition_lock": {
+    "schema": "seif.runtime.source-composition-lock.v1",
+    "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+  },
+  "dependency_closure": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "package",
+      "id": "demo.foundation",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "package",
+      "id": "demo.widget",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+    }
+  ],
+  "runtime_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "runtime",
+    "id": "seifrt",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "sdk_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "sdk",
+    "id": "langchain-seif",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "0.1.0",
+    "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "effective_config_digest": "sha256:43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777",
+  "capabilities_requested": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "capability",
+      "id": "fs.read",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      }
+    },
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "capability",
+      "id": "net.http",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      }
+    }
+  ],
+  "built_at": "2026-12-21T00:00:00Z",
+  "digest": "sha256:8fe3d1a15044d7f1a2a8b2dde6108af70270e7c9c9a7d47c40b5635d28d39a05"
+}

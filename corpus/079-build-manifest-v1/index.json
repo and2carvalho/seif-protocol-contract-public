@@ -1,0 +1,33 @@
+{
+  "id": "079-build-manifest-v1",
+  "status": "normative",
+  "decision_id": "decision-2026-12-25-build-manifest-v1-promotion",
+  "contracts": [
+    "seif.build-manifest.v1"
+  ],
+  "schemas": [
+    "seif-protocol/spec/core/schemas/seif.build-manifest.v1.schema.json"
+  ],
+  "valid": [
+    "valid/build-manifest.json",
+    "valid/build-manifest-reproducible-key-order.json",
+    "valid/build-manifest-null-sdk.json"
+  ],
+  "invalid": [
+    "invalid/digest-mismatch.json",
+    "invalid/volatile-unknown-field.json",
+    "invalid/unpinned-runtime.json",
+    "invalid/empty-closure.json",
+    "invalid/unsorted-closure.json",
+    "invalid/duplicate-closure-member.json",
+    "invalid/unsorted-capabilities.json",
+    "invalid/project-ref-wrong-kind.json",
+    "invalid/unpinned-sdk.json"
+  ],
+  "fixtures": [
+    "seif-protocol-contract/corpus/071-build-capability-profile/fixtures/composition-lock.json",
+    "seif-protocol-contract/corpus/076-package-v1/valid/package.json",
+    "seif-protocol-contract/corpus/077-composition-v1/valid/composition.json"
+  ],
+  "outside_conformance_baseline": true
+}

@@ -1,0 +1,107 @@
+{
+  "as_of": "2026-12-01T12:00:00Z",
+  "verb": "review",
+  "query": "roteamento de executores",
+  "fallback": [
+    "codex",
+    "antigravity_gemini",
+    "claude"
+  ],
+  "roles": {
+    "curador": "curadoria e trabalho leve",
+    "implementador": "primeira implementação e correções pedidas pelo verificador",
+    "implementador_escalado": "implementação delicada ou falhas repetidas do implementador",
+    "orquestrador": "brief, gate, governança e escolha do verificador. Implementa somente ajustes triviais",
+    "validador": "validação e revisão da implementação",
+    "verificador_forte": "verificação adversarial, arquitetura e síntese"
+  },
+  "models": {
+    "codex": {
+      "curador": [
+        "gpt-6.1-terra"
+      ],
+      "implementador": [
+        "gpt-6-luna"
+      ],
+      "implementador_escalado": [
+        "gpt-6.2-sol"
+      ],
+      "validador": [
+        "gpt-6.2-sol",
+        "gpt-6.1-terra"
+      ],
+      "verificador_forte": [
+        "gpt-6.2-astra"
+      ]
+    },
+    "antigravity_gemini": {
+      "curador": [
+        "gemini-4-hydrogen"
+      ],
+      "implementador": [
+        "gemini-4-carbon"
+      ],
+      "implementador_escalado": [
+        "gemini-4-carbon"
+      ],
+      "validador": [
+        "gemini-4-carbon",
+        "gemini-4-hydrogen"
+      ],
+      "verificador_forte": [
+        "gemini-4-neon"
+      ]
+    },
+    "claude": {
+      "curador": [
+        "haiku"
+      ],
+      "implementador": [
+        "sonnet"
+      ],
+      "implementador_escalado": [
+        "sonnet",
+        "opus"
+      ],
+      "validador": [
+        "sonnet",
+        "opus"
+      ],
+      "verificador_forte": [
+        "opus"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "ref": "memo-guru-roteamento",
+      "locator": "memos/memo-guru-roteamento.seif",
+      "layer": "memo",
+      "content": "Roteamento de executores. Implementador padrão Codex gpt-6-luna. Escale a gpt-6.2-sol quando a demanda for delicada ou houver falhas repetidas. Volte ao implementador padrão após a escalada. Provedores na ordem Codex, Antigravity Gemini e Claude. Para implementação padrão, Gemini Carbon é o fallback informado na ausência de equivalente."
+    },
+    {
+      "ref": "INV-GURU-VERIFICACAO-INDEPENDENTE",
+      "locator": "invariants/INV-GURU-VERIFICACAO-INDEPENDENTE",
+      "layer": "invariant",
+      "content": "Roteamento de executores. A verificação é independente da implementação, de preferência de outra família e proporcional ao risco. Em limite de uso, troque de provedor e mantenha o nível da verificação. Verificação forte por Codex gpt-6.2-astra, Gemini 4 Neon ou Claude Opus."
+    }
+  ],
+  "profiles": {
+    "guru-implementador": {
+      "selected": [
+        "memo-guru-roteamento"
+      ],
+      "excluded": {
+        "INV-GURU-VERIFICACAO-INDEPENDENTE": "#/verbs/review/layer_limits/invariant"
+      }
+    },
+    "guru-verificador": {
+      "selected": [
+        "INV-GURU-VERIFICACAO-INDEPENDENTE"
+      ],
+      "excluded": {
+        "memo-guru-roteamento": "#/verbs/review/layer_limits/memo"
+      }
+    }
+  }
+}

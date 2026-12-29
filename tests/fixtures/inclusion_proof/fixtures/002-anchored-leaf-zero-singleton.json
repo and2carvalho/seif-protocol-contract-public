@@ -1,0 +1,23 @@
+{
+  "description": "tree_size=1, leaf_index=0. Empty audit_path - tree root IS the leaf hash. Exercises the singleton-tree edge case.",
+  "expected": {
+    "envelope_canonical_hash": "d988b40bb1e36aad286d4043323931fe2c92d1ca352eca1ed0b630e39564048d",
+    "leaf_hash": "305df59f9590c3c9ac63d2b2743c388e3792449078cebf7fb3dbe6471643b2b7",
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "sth_canonical_payload_hash": "1fa02a4fbf023ddee6826934ec802dc7494239b6bf6cb971f5175e1871ff8367",
+    "tree_head_hash": "305df59f9590c3c9ac63d2b2743c388e3792449078cebf7fb3dbe6471643b2b7"
+  },
+  "input_body": {
+    "audit_path": [],
+    "entry_id": "log_aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1",
+    "leaf_index": 0,
+    "protocol": "SEIF-INCLUSION-PROOF-v1",
+    "status": "anchored",
+    "tree_head_pubkey_b64": "yFOtDwzSthmuqSzuxP1Wok1kmdWEznklfkXP2BObYKc=",
+    "tree_head_signature": "eIlSoppJAuEWAmrZepuN00md6khI4/+KNLKOvSmszn/yccyPOMBIV6PsK8Xx5iqOCisIzk9+DnCOXzeuYlzCAA==",
+    "tree_head_signed_at": "2026-05-27T16:00:00Z",
+    "tree_size": 1
+  },
+  "name": "002-anchored-leaf-zero-singleton",
+  "scope": "envelope_canonical_bytes_plus_sth_payload_bytes"
+}

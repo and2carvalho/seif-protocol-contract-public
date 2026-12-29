@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json",
+  "title": "seif.asset-resolution.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "request", "asset_ref", "revision", "capture_digest", "authorization", "source_authentication", "asset", "sources", "live", "status", "denial_reason"],
+  "properties": {
+    "schema": {"const": "seif.asset-resolution.v1"},
+    "request": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json"},
+    "asset_ref": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json#/$defs/assetRef"},
+    "revision": {"anyOf": [{"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, {"type": "null"}]},
+    "capture_digest": {"anyOf": [{"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, {"type": "null"}]},
+    "authorization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "decision_id", "capability", "asset_ref", "revision", "capture_digest", "scope", "principal_id", "session_reference", "grant_id", "grant_revision", "grant_state", "revoked", "exact_scope"],
+      "properties": {
+        "decision": {"enum": ["ALLOW", "DENY"]}, "decision_id": {"type": "string", "minLength": 1},
+        "capability": {"const": "asset.resolve"}, "asset_ref": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json#/$defs/assetRef"},
+        "revision": {"anyOf": [{"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, {"type": "null"}]}, "capture_digest": {"anyOf": [{"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, {"type": "null"}]},
+        "scope": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json#/$defs/scope"},
+        "principal_id": {"type": "string", "minLength": 1}, "session_reference": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"},
+        "grant_id": {"type": "string", "minLength": 1}, "grant_revision": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"},
+        "grant_state": {"enum": ["ACTIVE", "REVOKED"]}, "revoked": {"type": "boolean"}, "exact_scope": {"type": "boolean"}
+      }
+    },
+    "source_authentication": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "identity_source", "principal_id", "session_id", "session_reference", "decision_id", "identity_event_ref", "authorization_event_ref"],
+      "properties": {
+        "status": {"enum": ["VERIFIED", "NOT_PROVEN"]}, "identity_source": {"type": ["string", "null"]},
+        "principal_id": {"type": ["string", "null"]}, "session_id": {"type": ["string", "null"]},
+        "session_reference": {"anyOf": [{"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, {"type": "null"}]},
+        "decision_id": {"type": ["string", "null"]}, "identity_event_ref": {"type": ["string", "null"]},
+        "authorization_event_ref": {"type": ["string", "null"]}
+      }
+    },
+    "asset": {"oneOf": [{"type": "null"}, {"type": "object", "additionalProperties": false, "required": ["asset_ref", "revision", "capture_digest", "media_type", "content_sha256", "content"], "properties": {"asset_ref": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json#/$defs/assetRef"}, "revision": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "capture_digest": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "media_type": {"enum": ["text/plain", "text/markdown", "application/json"]}, "content_sha256": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "content": {"type": "string", "minLength": 1, "maxLength": 65536}}}]},
+    "sources": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["asset_ref", "revision", "capture_digest", "content_sha256", "locator"], "properties": {"asset_ref": {"$ref": "https://seifprotocol.com/schema/asset-resolution/request-v1.schema.json#/$defs/assetRef"}, "revision": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "capture_digest": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "content_sha256": {"$ref": "https://seifprotocol.com/schema/asset-resolution/v1.schema.json#/$defs/digest"}, "locator": {"type": "string", "minLength": 1, "maxLength": 2048}}}},
+    "live": {"type": "boolean"}, "status": {"enum": ["RESOLVED", "DENIED"]}, "denial_reason": {"type": ["string", "null"]}
+  },
+  "oneOf": [
+    {"properties": {"authorization": {"properties": {"decision": {"const": "ALLOW"}, "grant_state": {"const": "ACTIVE"}, "revoked": {"const": false}, "exact_scope": {"const": true}}}, "asset": {"type": "object"}, "sources": {"minItems": 1}, "status": {"const": "RESOLVED"}, "denial_reason": {"type": "null"}}},
+    {"properties": {"authorization": {"properties": {"decision": {"const": "DENY"}}}, "asset": {"type": "null"}, "sources": {"maxItems": 0}, "status": {"const": "DENIED"}, "denial_reason": {"type": "string", "minLength": 1}}}
+  ],
+  "allOf": [
+    {"if": {"properties": {"live": {"const": true}}, "required": ["live"]}, "then": {"properties": {"source_authentication": {"properties": {"status": {"const": "VERIFIED"}}}}}},
+    {"if": {"properties": {"live": {"const": false}}, "required": ["live"]}, "then": {"properties": {"source_authentication": {"properties": {"status": {"const": "NOT_PROVEN"}}}}}}
+  ],
+  "$defs": {"digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"}}
+}

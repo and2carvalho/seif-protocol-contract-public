@@ -1,0 +1,207 @@
+{
+  "schema": "seif.perspective.v1",
+  "subject": {
+    "epistemic": "OBSERVED",
+    "kind": "agent",
+    "assurance": "declared",
+    "executor_id": "claude-a1b2",
+    "session_id": "3f2c9a1e-0b7d-4c55-9a10-6d2e8f41c7aa",
+    "client": "claude-code",
+    "role": "governance"
+  },
+  "situation": {
+    "epistemic": "OBSERVED",
+    "nexus": "host",
+    "workspace": "ws_0123456789abcdef",
+    "pod": "local-compose-v1:0123456789abcdef",
+    "task": {
+      "cycle_id": "c15",
+      "track": "fase8",
+      "branch": "c15/perspective",
+      "objective": "Ship the read-only perspective"
+    },
+    "room": {
+      "member_id": "claude-a1b2",
+      "role": "agent",
+      "others": 1
+    },
+    "member": {
+      "name": "seif-cli",
+      "role": "implementer"
+    }
+  },
+  "spaces": {
+    "membership": {
+      "coord": {
+        "path": [
+          [
+            "server",
+            "self"
+          ],
+          [
+            "nexus",
+            "host"
+          ],
+          [
+            "pod",
+            "local-compose-v1:0123456789abcdef"
+          ],
+          [
+            "workspace",
+            "ws_0123456789abcdef"
+          ]
+        ],
+        "key": "seif:/server=self/nexus=host/pod=local-compose-v1:0123456789abcdef/workspace=ws_0123456789abcdef",
+        "digest": "sha256:f468a7e8676254801fd69a6907981840ab9ed0c9c051ba66995af18d80af7d27",
+        "anchored": false
+      }
+    },
+    "layout": {
+      "ref": "view:seif-workstation.perspective"
+    },
+    "attributes": {
+      "ref": "field:task-affinity"
+    }
+  },
+  "limits": {
+    "epistemic": "DERIVED",
+    "access": "per-verb",
+    "checkout_lease": "self",
+    "own_claims": 1,
+    "capabilities": [
+      {
+        "id": "graph-notify",
+        "state": "paused",
+        "source": "daemon-config"
+      },
+      {
+        "id": "perception",
+        "state": "enabled",
+        "source": "daemon-config"
+      },
+      {
+        "id": "relay-sentinel",
+        "state": "enabled",
+        "source": "daemon-config"
+      }
+    ],
+    "denied": [
+      {
+        "code": "PATHS_CLAIMED_BY_OTHERS",
+        "source": "claim",
+        "count": 2
+      }
+    ]
+  },
+  "signals": {
+    "daemon_heartbeat": {
+      "state": "fresh",
+      "source": "daemon-probe",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "validity_from": "reader",
+      "valid_until": "2026-12-05T12:00:30Z"
+    },
+    "session_presence": {
+      "state": "fresh",
+      "source": "workspace-lease",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "validity_from": "reader",
+      "valid_until": "2026-12-05T12:01:00Z"
+    },
+    "claim_renewal": {
+      "state": "fresh",
+      "source": "claim-record",
+      "observed_at": "2026-12-05T11:55:00Z",
+      "validity_from": "source",
+      "valid_until": "2026-12-05T12:05:00Z",
+      "items": {
+        "total": 1,
+        "fresh": 1,
+        "stale": 0
+      }
+    },
+    "activity_evidence": {
+      "state": "fresh",
+      "source": "room-output",
+      "observed_at": "2026-12-05T11:59:10Z",
+      "validity_from": "reader",
+      "valid_until": "2026-12-05T12:04:10Z"
+    }
+  },
+  "context": {
+    "epistemic": "UNKNOWN",
+    "state": "unknown",
+    "trace": null,
+    "delivered": [],
+    "delivered_at": null
+  },
+  "origin": {
+    "producer": "seif-cli",
+    "producer_version": "0.0.0-dev",
+    "channel": "cli"
+  },
+  "revision": "sha256:d4aa5ffd2e854c905e891e1bf40a8c6ec894a2c815ba65e909936e7d843a532a",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "unknowns": [
+    {
+      "field": "context",
+      "code": "NO_CONTEXT_TRACE",
+      "detail": "No trace of a delivery to this subject."
+    }
+  ],
+  "perception": {
+    "schema": "seif.perception-resolution.v1",
+    "profile": {
+      "id": "agent-c15"
+    },
+    "reason": null,
+    "scope": {
+      "workspace": "ws_0123456789abcdef",
+      "task": "c15"
+    },
+    "daemon": "reachable",
+    "observed_at": "2026-12-05T12:00:00Z",
+    "items": [
+      {
+        "id": "claim-keepalive",
+        "type": "signal",
+        "name": "claim_renewal",
+        "requested": {
+          "interval_seconds": 120,
+          "validity_seconds": 600,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "claim-released"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        },
+        "allowed": {
+          "allowed": false,
+          "reason": "CAPABILITY_ABSENT",
+          "granted": null
+        },
+        "enabled": {
+          "enabled": true,
+          "reason": null
+        },
+        "effective": {
+          "state": "fresh",
+          "source": "claim-record",
+          "observed_at": "2026-12-05T11:55:00Z",
+          "validity_from": "source",
+          "valid_until": "2026-12-05T12:05:00Z",
+          "reason": null
+        }
+      }
+    ]
+  }
+}

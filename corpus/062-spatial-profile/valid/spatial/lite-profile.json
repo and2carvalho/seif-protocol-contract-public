@@ -1,0 +1,47 @@
+{
+  "schema": "seif.spatial-profile.v1",
+  "anchor": {
+    "ref": "lite:task-17",
+    "coord": {
+      "path": [
+        [
+          "server",
+          "self"
+        ],
+        [
+          "nexus",
+          "host"
+        ],
+        [
+          "workspace",
+          "task-17"
+        ]
+      ],
+      "key": "seif:/server=self/nexus=host/workspace=task-17",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "anchored": false
+    }
+  },
+  "scope": {
+    "mode": "subtree",
+    "refs": [
+      {
+        "kind": "workspace",
+        "id": "plain-b"
+      }
+    ]
+  },
+  "grants": [],
+  "inventory": {
+    "agents": [],
+    "teams": [],
+    "routines": [],
+    "skills": [],
+    "tools": []
+  },
+  "trust_basis": {
+    "kind": "lite-declaration",
+    "residual_risk": "The lite declaration is local and may be incomplete."
+  },
+  "unknowns": []
+}

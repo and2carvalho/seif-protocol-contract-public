@@ -1,0 +1,24 @@
+{
+  "id": "absolute-path-scope",
+  "kind": "profile",
+  "expected": "invalid",
+  "rule": "R4",
+  "document": {
+    "schema": "SEIF-ROLE-CAPABILITIES-v1",
+    "roles": [
+      {
+        "id": "governance",
+        "capabilities": [
+          {
+            "action": "tool:fs.write",
+            "scope": {
+              "paths": [
+                "/etc/passwd"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

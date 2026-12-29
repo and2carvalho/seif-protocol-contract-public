@@ -1,0 +1,70 @@
+{
+  "id": "070-config-rules",
+  "status": "candidate",
+  "contract": [
+    "SEIF-CONFIG-RULES-v1",
+    "seif.config-rule.v1",
+    "seif.config-rule-set.v1",
+    "seif.config-facts-snapshot.v1"
+  ],
+  "valid": [
+    "valid/memory-pressure-downgrade-preset.json",
+    "valid/unknown-fact-on-unknown-skip.json",
+    "valid/cap-max-agents-min-composition.json",
+    "valid/select-preset-widens-with-consent.json",
+    "valid/k3-and-deny-spawn-composition.json"
+  ],
+  "invalid": [
+    {
+      "path": "invalid/rule-grants-capability.json",
+      "rule": "R4"
+    },
+    {
+      "path": "invalid/select-preset-widens-without-consent.json",
+      "rule": "R7"
+    },
+    {
+      "path": "invalid/select-preset-on-unknown-apply.json",
+      "rule": "R3"
+    },
+    {
+      "path": "invalid/rule-missing-on-unknown.json",
+      "rule": "R3"
+    },
+    {
+      "path": "invalid/ast-exceeds-depth-limit.json",
+      "rule": "R2"
+    },
+    {
+      "path": "invalid/ast-exceeds-node-limit.json",
+      "rule": "R2"
+    },
+    {
+      "path": "invalid/unknown-fact-in-vocabulary.json",
+      "rule": "R5"
+    },
+    {
+      "path": "invalid/float-in-ast.json",
+      "rule": "R1"
+    },
+    {
+      "path": "invalid/nan-number.raw.json",
+      "rule": "R1"
+    },
+    {
+      "path": "invalid/unsafe-integer.json",
+      "rule": "R1"
+    },
+    {
+      "path": "invalid/conflicting-select-preset-same-priority.json",
+      "rule": "R6"
+    },
+    {
+      "path": "invalid/room-agent-count-in-select-preset.json",
+      "rule": "R5"
+    }
+  ],
+  "performance": [
+    "performance/large-rule-eval-200kb.json"
+  ]
+}

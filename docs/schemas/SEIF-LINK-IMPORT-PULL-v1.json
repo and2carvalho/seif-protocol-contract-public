@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-LINK-IMPORT-PULL-v1.json",
+  "title": "SEIF-LINK-IMPORT-PULL-v1",
+  "description": "SEIF-LINK federation phase B (E5 / D3, D5). Wire shapes for POST /v1/workspaces/{id}/links/{peer}/import-pull — the scoped manifest the engine EMITS (not materializes) and the conflict report it returns on a diverged re-pull. Materialization reuses the existing client pull (SyncBlobGet over the shared CAS); this endpoint never writes a tree. Anchor: DESIGN-MEMO-2026-06-01-seif-link-federation §4 (A15 fail-closed) + §6 (A26 / INV-CANONICAL-WRITER).",
+  "$defs": {
+    "ImportPullRequest": {
+      "type": "object",
+      "description": "Importer {id} resolves one binding against peer {peer}.",
+      "required": ["from"],
+      "properties": {
+        "from": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Export name declared by {peer} (peers[].imports[].from). Resolved against {peer}'s orchestration.json exports[] by name; an undeclared name → 404 (A15, never a partial/guessed manifest)."
+        },
+        "mount_as": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local read-only mount prefix where the scoped blobs land, e.g. memory/imported/<peer>. Required for sovereign_path exports. Quarantined namespace — never interleaved with the importer's authored tree."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ScopedManifestEntry": {
+      "type": "object",
+      "description": "One resolved, ceiling-filtered, path-remapped entry. Survives iff (declared in the export's paths) AND (classification <= effective_ceiling). Indeterminate classification is treated as ABOVE the ceiling and excluded (fail-closed) — it never appears here.",
+      "required": ["path", "source_path", "sha256", "classification", "provenance"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Local landing path — the export-declared prefix stripped and mount_as prepended."
+        },
+        "source_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Original path under {peer}'s HEAD, preserved for audit/provenance (read-only — never used as a write target on {id})."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Content hash of the blob in the shared engine CAS; the client fetches it via the existing GET /v1/sync/blob/{sha256}."
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Blob size in bytes (optional; informational)."
+        },
+        "classification": {
+          "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"],
+          "description": "The entry's own classification (<= effective_ceiling). Federation never downgrades — the ceiling refuses, it does not relabel."
+        },
+        "provenance": {
+          "const": "imported",
+          "description": "Marks this as a read-only projection of {peer}'s canonical writer — never folded into {id}'s nucleus, never re-signed, never counted toward {id}'s G0-G5 authorship (INV-CANONICAL-WRITER / INV-THIN-CLIENT)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ScopedManifest": {
+      "type": "object",
+      "description": "200 response on a clean resolution. The client feeds entries[] through its existing pull blob-download chain, writing each read-only under mount_as.",
+      "required": [
+        "conflict",
+        "source_workspace_id",
+        "export_name",
+        "mount_as",
+        "effective_ceiling",
+        "nucleus_root",
+        "manifest_sha256",
+        "manifest"
+      ],
+      "properties": {
+        "conflict": {
+          "const": false,
+          "description": "Discriminant — false on a clean scoped manifest."
+        },
+        "source_workspace_id": { "type": "string", "minLength": 1, "description": "{peer} — the exporting workspace." },
+        "export_name": { "type": "string", "minLength": 1, "description": "The resolved export name (echoes request.from)." },
+        "mount_as": { "type": "string", "minLength": 1, "description": "Echoes the request mount_as the paths were remapped to." },
+        "effective_ceiling": {
+          "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"],
+          "description": "min(export.classification_ceiling, grant.classification_ceiling) — the ceiling actually applied, fail-closed."
+        },
+        "nucleus_root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "{peer}'s HEAD nucleus root the manifest was resolved against (SCOPE_V2)."
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "sha256 of the canonicalized scoped manifest (the remapped/filtered entries[]), for the client to record as the imported-state anchor."
+        },
+        "manifest": {
+          "type": "object",
+          "required": ["entries"],
+          "properties": {
+            "entries": { "type": "array", "items": { "$ref": "#/$defs/ScopedManifestEntry" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "ImportPullConflict": {
+      "type": "object",
+      "description": "200 response on a diverged re-pull (A26 / D5). Returned when {peer}'s upstream HEAD changed AND the local copy under mount_as was modified since the last import. The engine REFUSES the update and reports — it never auto-merges, never last-writer-wins. The importer resolves manually.",
+      "required": [
+        "conflict",
+        "source_workspace_id",
+        "export_name",
+        "mount_as",
+        "upstream_root",
+        "local_imported_root",
+        "diverged_paths",
+        "resolution"
+      ],
+      "properties": {
+        "conflict": {
+          "const": true,
+          "description": "Discriminant — true on a conflict report."
+        },
+        "source_workspace_id": { "type": "string", "minLength": 1 },
+        "export_name": { "type": "string", "minLength": 1 },
+        "mount_as": { "type": "string", "minLength": 1 },
+        "upstream_root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "{peer}'s new HEAD nucleus root (the upstream side of the conflict)."
+        },
+        "local_imported_root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The nucleus root of the last imported state the importer recorded (the local side)."
+        },
+        "diverged_paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Local landing paths (under mount_as) that diverge between upstream and local imported state."
+        },
+        "resolution": {
+          "const": "owner_manual",
+          "description": "The only safe resolution — surfaced for the owner; never auto-arbitrated (A26)."
+        }
+      },
+      "additionalProperties": false
+    },
+    "ImportPullResponse": {
+      "description": "import-pull returns exactly one of: a clean scoped manifest, or a conflict report. Discriminated by the `conflict` boolean.",
+      "oneOf": [
+        { "$ref": "#/$defs/ScopedManifest" },
+        { "$ref": "#/$defs/ImportPullConflict" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "seif.observation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "host", "id": "host:fixture", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "target": {"schema": "seif.object-ref.v1", "kind": "session", "id": "session:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "method": "registry-lookup",
+  "recorded_at": "2026-12-20T10:20:00Z",
+  "knowledge": "unknown",
+  "freshness": {"state": "unknown", "valid_until": "2026-12-20T10:30:00Z"}
+}

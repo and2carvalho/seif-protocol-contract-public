@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-TEAM-CHARTER-v1.json",
+  "title": "SEIF team and charter contract v1",
+  "description": "Transport-neutral owner-signed charter, team declaration, and hash-chained operation receipt shapes. Cross-document checks and signature verification are mandatory consumer behavior.",
+  "oneOf": [
+    { "$ref": "#/$defs/charter" },
+    { "$ref": "#/$defs/team" },
+    { "$ref": "#/$defs/receipt" }
+  ],
+  "$defs": {
+    "id": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^[^\\u0000-\\u001f]+(?![\\s\\S])" },
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}(?![\\s\\S])" },
+    "utc_datetime": { "type": "string", "format": "date-time", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z(?![\\s\\S])" },
+    "classification": { "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "SECRET"] },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "key_id", "encoding", "value"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "key_id": { "$ref": "#/$defs/id" },
+        "encoding": { "const": "base64url-no-padding" },
+        "value": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{85}[AQgw](?![\\s\\S])",
+          "description": "Ed25519 over UTF-8 `SEIF-TEAM-CHARTER-v1\\n` followed by the 32 raw digest bytes. Resolve key_id through a pre-trusted owner-signing anchor; never trust a key carried with the artifact."
+        }
+      }
+    },
+    "charter_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "teams_used", "roles_created", "budget_used", "delegated_teams", "delegated_budget", "last_receipt_digest"],
+      "properties": {
+        "status": { "enum": ["active", "revoked", "expired"] },
+        "teams_used": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "roles_created": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "budget_used": { "type": "integer", "minimum": 0 },
+        "delegated_teams": { "type": "integer", "minimum": 0 },
+        "delegated_budget": { "type": "integer", "minimum": 0 },
+        "last_receipt_digest": { "oneOf": [{ "$ref": "#/$defs/digest" }, { "type": "null" }] },
+        "revocation_receipt_digest": { "$ref": "#/$defs/digest" }
+      },
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "revoked" } }, "required": ["status"] }, "then": { "required": ["revocation_receipt_digest"] } },
+        { "if": { "properties": { "status": { "const": "active" } }, "required": ["status"] }, "then": { "not": { "required": ["revocation_receipt_digest"] } } }
+      ]
+    },
+    "charter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "charter_id", "tenant_id", "grantor", "max_teams", "max_members", "allowed_roles", "capability_ceiling", "ttl_seconds", "created_at", "expires_at", "classification_ceiling", "may_create_roles", "may_cross_tenant", "max_depth", "depth", "digest", "signature", "state"],
+      "properties": {
+        "schema": { "const": "seif.team-charter.v1" },
+        "charter_id": { "$ref": "#/$defs/id" },
+        "tenant_id": { "$ref": "#/$defs/id" },
+        "decision_id": { "$ref": "#/$defs/id" },
+        "grantor": { "$ref": "#/$defs/id", "description": "Owner identity for a root charter; parent charter identity for a delegated charter." },
+        "grantee_executors": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "grantee_roles": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "max_teams": { "type": "integer", "minimum": 1 },
+        "max_members": { "type": "integer", "minimum": 1 },
+        "allowed_roles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "capability_ceiling": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "ttl_seconds": { "type": "integer", "minimum": 1 },
+        "created_at": { "$ref": "#/$defs/utc_datetime" },
+        "expires_at": { "$ref": "#/$defs/utc_datetime" },
+        "budget": { "type": "integer", "minimum": 0 },
+        "classification_ceiling": { "$ref": "#/$defs/classification" },
+        "may_create_roles": { "type": "boolean" },
+        "may_cross_tenant": { "const": false },
+        "max_depth": { "type": "integer", "minimum": 0 },
+        "parent_charter_id": { "$ref": "#/$defs/id" },
+        "parent_charter_digest": { "$ref": "#/$defs/digest" },
+        "depth": { "type": "integer", "minimum": 0 },
+        "digest": { "$ref": "#/$defs/digest", "description": "sha256: of RFC 8785 JCS UTF-8 bytes for immutable charter properties only: exclude digest, signature, and state." },
+        "signature": { "$ref": "#/$defs/signature" },
+        "state": { "$ref": "#/$defs/charter_state", "description": "Mutable projection derived from the verified receipt chain and clock. Excluded from digest and signature preimages." }
+      },
+      "allOf": [
+        { "if": { "required": ["parent_charter_id"] }, "then": { "required": ["parent_charter_digest"] } },
+        { "if": { "properties": { "depth": { "const": 0 } }, "required": ["depth"] }, "then": { "not": { "required": ["parent_charter_id"] } } },
+        { "if": { "properties": { "depth": { "minimum": 1 } }, "required": ["depth"] }, "then": { "required": ["parent_charter_id", "parent_charter_digest"] } }
+      ]
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "team_id", "tenant_id", "charter_id", "roles", "members", "capabilities", "classification", "objective_digest", "proposed_by", "decided_by", "actor_identity_assurance", "authorization_basis", "parent_charter_digest", "lineage", "created_at", "digest"],
+      "properties": {
+        "schema": { "const": "seif.team-declaration.v1" },
+        "team_id": { "$ref": "#/$defs/id" },
+        "tenant_id": { "$ref": "#/$defs/id" },
+        "charter_id": { "$ref": "#/$defs/id" },
+        "roles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "members": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "capabilities": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "classification": { "$ref": "#/$defs/classification" },
+        "objective_digest": { "$ref": "#/$defs/digest", "description": "sha256: of RFC 8785 JCS UTF-8 bytes for the exact objective document." },
+        "proposed_by": { "$ref": "#/$defs/id" },
+        "decided_by": { "$ref": "#/$defs/id" },
+        "actor_identity_assurance": { "enum": ["verified", "claimed"] },
+        "authorization_basis": { "enum": ["owner-charter", "delegated-charter"] },
+        "parent_charter_digest": { "$ref": "#/$defs/digest" },
+        "lineage": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "created_at": { "$ref": "#/$defs/utc_datetime" },
+        "digest": { "$ref": "#/$defs/digest", "description": "sha256: of RFC 8785 JCS UTF-8 bytes for this object excluding digest." }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "sequence", "at", "action", "charter_id", "charter_digest", "tenant_id", "actor", "actor_identity_assurance", "authorization_basis", "result", "digest"],
+      "properties": {
+        "schema": { "const": "seif.team-charter-receipt.v1" },
+        "sequence": { "type": "integer", "minimum": 1 },
+        "at": { "$ref": "#/$defs/utc_datetime" },
+        "action": { "enum": ["grant", "revoke", "propose_team", "create_team", "adopt_team", "retire_team", "propose_role", "apply_role", "delegate"] },
+        "charter_id": { "$ref": "#/$defs/id" },
+        "charter_digest": { "$ref": "#/$defs/digest" },
+        "tenant_id": { "$ref": "#/$defs/id" },
+        "team_id": { "$ref": "#/$defs/id" },
+        "team_digest": { "$ref": "#/$defs/digest" },
+        "role_id": { "$ref": "#/$defs/id" },
+        "proposed_by": { "$ref": "#/$defs/id" },
+        "actor": { "$ref": "#/$defs/id" },
+        "actor_identity_assurance": { "enum": ["verified", "claimed"] },
+        "authorization_basis": { "enum": ["owner-charter", "delegated-charter"] },
+        "parent_charter_digest": { "$ref": "#/$defs/digest" },
+        "lineage": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "previous_receipt_digest": { "$ref": "#/$defs/digest" },
+        "effective_limits": { "type": "object", "additionalProperties": { "type": ["integer", "string", "boolean"] } },
+        "result": { "enum": ["ok", "denied"] },
+        "code": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "maxLength": 2048 },
+        "formation_sha256": { "$ref": "#/$defs/digest" },
+        "roles_sha256": { "$ref": "#/$defs/digest" },
+        "existing_teams_affected": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "existing_roles_affected": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true },
+        "budget": { "type": "integer", "minimum": 0 },
+        "classification": { "$ref": "#/$defs/classification" },
+        "digest": { "$ref": "#/$defs/digest", "description": "sha256: of RFC 8785 JCS UTF-8 bytes for this object excluding digest." }
+      },
+      "allOf": [
+        { "if": { "properties": { "sequence": { "const": 1 } }, "required": ["sequence"] }, "then": { "not": { "required": ["previous_receipt_digest"] } } },
+        { "if": { "properties": { "sequence": { "minimum": 2 } }, "required": ["sequence"] }, "then": { "required": ["previous_receipt_digest"] } },
+        { "if": { "properties": { "result": { "const": "denied" } }, "required": ["result"] }, "then": { "required": ["code"] } },
+        { "if": { "properties": { "action": { "enum": ["create_team", "adopt_team"] } }, "required": ["action"] }, "then": { "required": ["team_id", "team_digest"] } }
+      ]
+    }
+  }
+}

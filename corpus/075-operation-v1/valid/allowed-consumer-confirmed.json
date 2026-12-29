@@ -1,0 +1,16 @@
+{
+  "schema": "seif.operation.v1",
+  "operation_id": "op:fixture-1",
+  "authority_contract": "seif.workspace.file-capability.v1",
+  "request": {
+    "request_id": "request:fixture-1",
+    "caller": {"schema": "seif.object-ref.v1", "kind": "agent", "id": "agent:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+    "target": {"schema": "seif.object-ref.v1", "kind": "file", "id": "file:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+    "capability": "workspace.file.write",
+    "expected_effect": {"kind": "file-update", "reversibility": "reversible"},
+    "requested_at": "2026-12-20T10:00:00Z"
+  },
+  "decision": {"request_id": "request:fixture-1", "outcome": "allowed", "decision_id": "decision:fixture-1", "decided_at": "2026-12-20T10:00:01Z", "reason": null},
+  "effect": {"decision_id": "decision:fixture-1", "state": "applied", "effect_id": "effect:fixture-1", "observed_at": "2026-12-20T10:00:02Z", "result_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"},
+  "receipt": {"effect_id": "effect:fixture-1", "state": "CONSUMER_CONFIRMED", "receipt_id": "receipt:fixture-1", "consumer": {"schema": "seif.object-ref.v1", "kind": "consumer", "id": "consumer:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}}, "confirmed_at": "2026-12-20T10:00:03Z"}
+}

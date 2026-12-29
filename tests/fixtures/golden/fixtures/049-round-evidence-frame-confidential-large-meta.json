@@ -1,0 +1,40 @@
+{
+  "description": "Slot 11: evidence_frame + many metadata keys, confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "round-50",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "k00": 0,
+      "k01": 1,
+      "k02": 2,
+      "k03": 3,
+      "k04": 4,
+      "k05": 5,
+      "k06": 6,
+      "k07": 7,
+      "k08": 8,
+      "k09": 9,
+      "k10": 10,
+      "k11": 11,
+      "k12": 12,
+      "k13": 13,
+      "k14": 14,
+      "k15": 15,
+      "k16": 16,
+      "k17": 17,
+      "k18": 18,
+      "k19": 19
+    },
+    "workspace_id": "ws_test_fixture_049"
+  },
+  "expected": {
+    "canonical_hash": "ed4198c4574ce91acba84086a761391b2e9c6f7f1d012a5f7545c9f3d3689b29",
+    "signature": "f714cda80f4d8a6a50bc33ffbbb70c4296ccf3ac8ed92022c0aa70ec10e1bdb265ee59c38f8e11b168c7ab23351a18e96c2af840c448375a3166d75d90c80308",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "049-round-evidence-frame-confidential-large-meta"
+}

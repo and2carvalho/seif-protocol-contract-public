@@ -1,0 +1,13 @@
+{
+  "id": "065-host-registry",
+  "status": "candidate",
+  "contract": "SEIF-REGISTRY-v1",
+  "vectors": "vectors.json",
+  "operation_fields": [
+    "registry_bytes_utf8",
+    "operation",
+    "expected_generation",
+    "expected"
+  ],
+  "output_serialization": "R7"
+}

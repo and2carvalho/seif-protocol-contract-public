@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: PUBLIC
+instruction: "Golden corpus fixture: minimal envelope."
+---
+{}

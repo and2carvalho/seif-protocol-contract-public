@@ -1,0 +1,9 @@
+{
+  "name": "001-markdown",
+  "description": "Raw UTF-8 markdown body selected by content_type",
+  "input_file": "001-markdown.seif",
+  "expected": {
+    "scope": "envelope_frontmatter_plus_body_excluding_volatile",
+    "canonical_hash": "333fe95f4f8f93015eae41047ae8de75de2085a943789d3e783dc625d696c75e"
+  }
+}

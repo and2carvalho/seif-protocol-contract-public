@@ -1,0 +1,19 @@
+{
+  "description": "Slot 7: empty metadata {} with UTF-8 content, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "fixture-027-bytes-é\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_026"
+  },
+  "expected": {
+    "canonical_hash": "764ca0ebec60351436029e01a18c58a60a692fa285bb4e6e9e57ea278f8941e2",
+    "signature": "58b2fba94e912a3a0e22c182b3e7679a892ea4979f29a69e6744d5f321efe853220fe1062976583886295cb1f3e00729fc5e89deff09edf23a8dd94f299d250f",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "026-empty-metadata-public-file"
+}

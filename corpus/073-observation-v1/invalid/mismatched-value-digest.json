@@ -1,0 +1,12 @@
+{
+  "schema": "seif.observation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "host", "id": "host:fixture", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "target": {"schema": "seif.object-ref.v1", "kind": "service", "id": "service:api", "scope": {"kind": "project", "id": "project:fixture"}},
+  "method": "host-policy-resolution",
+  "recorded_at": "2026-12-20T10:05:00Z",
+  "observed_at": "2026-12-20T10:04:00Z",
+  "knowledge": "effective",
+  "freshness": {"state": "fresh", "valid_until": "2026-12-20T10:06:00Z"},
+  "value": {"enabled": true},
+  "value_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}

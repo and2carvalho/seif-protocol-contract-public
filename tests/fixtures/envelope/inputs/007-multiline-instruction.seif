@@ -1,0 +1,9 @@
+---
+protocol: SEIF-DECISION-v1
+classification: INTERNAL
+instruction: |
+ Line one of the contract.
+ Line two with details.
+ Line three: final.
+---
+{"status":"RATIFIED"}

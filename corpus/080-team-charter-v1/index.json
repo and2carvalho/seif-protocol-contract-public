@@ -1,0 +1,187 @@
+{
+  "id": "080-team-charter-v1",
+  "status": "candidate",
+  "contracts": [
+    "seif.team-charter.v1",
+    "seif.team-declaration.v1",
+    "seif.team-charter-receipt.v1"
+  ],
+  "schemas": [
+    "seif-protocol-contract/docs/schemas/SEIF-TEAM-CHARTER-v1.json"
+  ],
+  "valid": [
+    "valid/owner-charter.json",
+    "valid/team-declaration.json",
+    "valid/create-team-receipt.json",
+    "valid/second-receipt.json"
+  ],
+  "invalid": [
+    "invalid/embedded-key-is-not-trust-anchor.json",
+    "invalid/receipt-missing-charter.json",
+    "invalid/second-receipt-missing-predecessor.json",
+    "invalid/unknown-classification.json",
+    "invalid/trailing-newline-id.json",
+    "invalid/trailing-newline-digest.json",
+    "invalid/trailing-newline-signature.json",
+    "invalid/noncanonical-signature-tail.json"
+  ],
+  "fixtures": [],
+  "outside_conformance_baseline": true,
+  "cross_document_invalid": [
+    "invalid/tenant-mismatch.json",
+    "invalid/role-outside-charter.json",
+    "invalid/classification-over-ceiling.json",
+    "invalid/objective-digest-not-pinned.json",
+    "invalid/expired-charter.json",
+    "invalid/revoked-state-without-receipt.json",
+    "invalid/unknown-owner-key.json",
+    "invalid/bad-owner-signature.json",
+    "invalid/member-limit.json",
+    "invalid/capability-over-ceiling.json",
+    "invalid/max-teams.json",
+    "invalid/ttl-mismatch.json",
+    "invalid/depth-over-limit.json",
+    "invalid/now-equals-expiry.json",
+    "invalid/team-before-charter.json",
+    "invalid/stale-checkpoint.json",
+    "invalid/receipt-wrong-predecessor.json",
+    "invalid/revocation-receipt-state-tamper.json",
+    "invalid/missing-trusted-head.json",
+    "invalid/revoked-charter.json",
+    "invalid/invalid-calendar-date.json",
+    "invalid/foreign-anchor-tenant.json",
+    "invalid/foreign-anchor-owner.json"
+  ],
+  "cross_document_valid": "valid/team-charter-binding.json",
+  "expected_errors": {
+    "invalid/tenant-mismatch.json": [
+      "tenant"
+    ],
+    "invalid/role-outside-charter.json": [
+      "role"
+    ],
+    "invalid/classification-over-ceiling.json": [
+      "classification"
+    ],
+    "invalid/objective-digest-not-pinned.json": [
+      "objective_pin"
+    ],
+    "invalid/expired-charter.json": [
+      "expired",
+      "state_projection"
+    ],
+    "invalid/revoked-state-without-receipt.json": [
+      "state_projection"
+    ],
+    "invalid/unknown-owner-key.json": [
+      "untrusted_key"
+    ],
+    "invalid/bad-owner-signature.json": [
+      "signature"
+    ],
+    "invalid/member-limit.json": [
+      "executor",
+      "member_limit"
+    ],
+    "invalid/capability-over-ceiling.json": [
+      "capability"
+    ],
+    "invalid/max-teams.json": [
+      "team_limit",
+      "team_counter"
+    ],
+    "invalid/ttl-mismatch.json": [
+      "ttl"
+    ],
+    "invalid/depth-over-limit.json": [
+      "depth"
+    ],
+    "invalid/now-equals-expiry.json": [
+      "expired",
+      "state_projection"
+    ],
+    "invalid/team-before-charter.json": [
+      "team_before_charter",
+      "team_receipt_time"
+    ],
+    "invalid/stale-checkpoint.json": [
+      "stale_checkpoint"
+    ],
+    "invalid/receipt-wrong-predecessor.json": [
+      "receipt_predecessor",
+      "receipt_time"
+    ],
+    "invalid/revocation-receipt-state-tamper.json": [
+      "revoked",
+      "state_projection",
+      "receipt_time"
+    ],
+    "invalid/missing-trusted-head.json": [
+      "receipt_head"
+    ],
+    "invalid/revoked-charter.json": [
+      "revoked"
+    ],
+    "invalid/invalid-calendar-date.json": [
+      "charter_digest",
+      "invalid_time"
+    ],
+    "invalid/foreign-anchor-tenant.json": [
+      "untrusted_key"
+    ],
+    "invalid/foreign-anchor-owner.json": [
+      "untrusted_key"
+    ]
+  },
+  "cross_document_schema_invalid": [],
+  "test_only_trust_anchors": {
+    "test-owner-anchor": {
+      "public_key": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "tenant_id": "tenant-example",
+      "owner_id": "owner-example"
+    }
+  },
+  "delegation_valid": [
+    "valid/delegated-charter.json",
+    "valid/nested-delegated-charter.json"
+  ],
+  "delegation_invalid": {
+    "invalid/delegation-parent-missing.json": [
+      "missing_parent"
+    ],
+    "invalid/delegation-wrong-parent.json": [
+      "parent_binding",
+      "tenant"
+    ],
+    "invalid/delegation-widened-limits.json": [
+      "budget",
+      "capabilities",
+      "classification",
+      "executors",
+      "grantee_roles",
+      "max_members",
+      "max_teams",
+      "roles",
+      "team_capability",
+      "team_executor",
+      "team_parent_digest",
+      "team_role"
+    ],
+    "invalid/delegation-empty-executor-allowlist.json": [
+      "executors"
+    ],
+    "invalid/delegation-fractional-expiry.json": [
+      "expiry"
+    ],
+    "invalid/delegation-parent-revoked.json": [
+      "root_revoked"
+    ],
+    "invalid/delegation-child-expired.json": [
+      "child_expired",
+      "child_state_projection"
+    ],
+    "invalid/delegation-trusted-head-mismatch.json": [
+      "root_receipt_head"
+    ]
+  }
+}

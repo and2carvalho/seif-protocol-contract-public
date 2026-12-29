@@ -1,0 +1,25 @@
+{
+  "id": "075-operation-v1",
+  "status": "candidate",
+  "contract": "seif.operation.v1",
+  "valid": [
+    "valid/allowed-consumer-confirmed.json",
+    "valid/denied-no-effect.json",
+    "valid/pending.json",
+    "valid/allowed-applied-pending-receipt.json"
+  ],
+  "invalid": [
+    "invalid/denied-with-effect.json",
+    "invalid/pending-with-decision-id.json",
+    "invalid/correlation-mismatch.json",
+    "invalid/receipt-mismatch-effect-id.json",
+    "invalid/receipt-confirmed-without-applied.json",
+    "invalid/receipt-confirmed-incomplete.json",
+    "invalid/invalid-authority-contract.json"
+  ],
+  "coverage": {
+    "lifecycle": ["request", "decision", "effect", "receipt"],
+    "denied_effect": "not-started",
+    "consumer_receipt_state": "CONSUMER_CONFIRMED"
+  }
+}

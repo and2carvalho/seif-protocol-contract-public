@@ -1,0 +1,59 @@
+{
+  "resource": {
+    "kind": "session",
+    "id": "workspace-1/session-2"
+  },
+  "action": "read.context-entry.metadata",
+  "classification": "INTERNAL",
+  "evaluated_at": "2026-12-05T16:00:00Z",
+  "resource_owner": {
+    "kind": "workspace",
+    "id": "workspace-1"
+  },
+  "authority_available": true,
+  "grant_state": "active",
+  "grant": {
+    "schema": "seif.read-grant.v1",
+    "grant_id": "grant-6",
+    "grantor": {
+      "kind": "workspace",
+      "id": "workspace-1"
+    },
+    "resource": {
+      "kind": "session",
+      "id": "workspace-1/session-2"
+    },
+    "action": "read.context-entry.metadata",
+    "classification_ceiling": "INTERNAL",
+    "issued_at": "2026-12-05T15:00:00Z",
+    "expires_at": "2026-12-05T17:00:00Z",
+    "max_age_seconds": 0,
+    "source": {
+      "ref": {
+        "kind": "workspace",
+        "id": "workspace-1"
+      },
+      "pointer": "read_grants/5"
+    },
+    "requester": {
+      "kind": "workstation-session",
+      "id": "browser-1",
+      "issuer": "listener-local"
+    },
+    "target_principal": {
+      "kind": "seif-session",
+      "id": "session-2",
+      "issuer": "session-registry"
+    }
+  },
+  "expected": {
+    "outcome": "denied",
+    "internal_reason": "UNAUTHENTICATED"
+  },
+  "requester": null,
+  "registry_target": {
+    "kind": "seif-session",
+    "id": "session-2",
+    "issuer": "session-registry"
+  }
+}

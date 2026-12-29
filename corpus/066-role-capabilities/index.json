@@ -1,0 +1,20 @@
+{
+  "id": "066-role-capabilities",
+  "status": "candidate",
+  "contract": [
+    "SEIF-ROLE-CAPABILITIES-v1",
+    "SEIF-CAPABILITY-REQUEST-v1"
+  ],
+  "vectors": [
+    "invalid/absolute-path-scope.json",
+    "invalid/approved-without-evidence.json",
+    "invalid/inheritance-widens.json",
+    "invalid/self-approval.json",
+    "invalid/unknown-action-denied.json",
+    "performance/large-profile-200kb.json",
+    "valid/valid-capabilities-optional-deny-all.json",
+    "valid/valid-intersection.json",
+    "valid/valid-profile.json",
+    "valid/valid-request-approved.json"
+  ]
+}

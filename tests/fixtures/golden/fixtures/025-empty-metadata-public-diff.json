@@ -1,0 +1,19 @@
+{
+  "description": "Slot 7: empty metadata {} with ASCII content, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "metadata-empty-test\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_025"
+  },
+  "expected": {
+    "canonical_hash": "975d854dfa57b32968b804f4d78976ee4b3be09d55c53c2f8425b115dac1244c",
+    "signature": "017f08e732e8258852736d6df735ea9be711cf52722f99c28129947a54a4330cea6ca319848172f97d9d421caabbc2696f4c466e732b3f6844be24350165ee00",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "025-empty-metadata-public-diff"
+}

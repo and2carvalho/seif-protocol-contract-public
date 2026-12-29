@@ -1,0 +1,28 @@
+{
+  "description": "Slot 8: 3-level nested metadata, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "nested-test-1\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {
+      "level1": {
+        "level2": {
+          "level3": {
+            "key": "value",
+            "n": 42
+          }
+        }
+      }
+    },
+    "workspace_id": "ws_test_fixture_029"
+  },
+  "expected": {
+    "canonical_hash": "4f6736fa6ed3106e343049d4329062569cd6353ba615dba1d0e4a6223d9cfd5b",
+    "signature": "f32f1d5f45303c9de160376e5e73d755fd36fdbabadf4b14bab2b2e69d034eb1c29067986472a2ca0d727b38d5a33f6cbd1b32056e6a196d455f6745f6cc270d",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "029-nested-metadata-3-levels-internal"
+}

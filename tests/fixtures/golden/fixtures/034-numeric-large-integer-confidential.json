@@ -1,0 +1,22 @@
+{
+  "description": "Slot 9: large integers (1e10, max_safe_int), confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "numeric-edge-test-2",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "max_safe_int": 9007199254740991,
+      "n": 10000000000
+    },
+    "workspace_id": "ws_test_fixture_034"
+  },
+  "expected": {
+    "canonical_hash": "2a55489c68ed7cabebd49a1ee146d3d8d7da2e96d10a45407693b7052fe8c488",
+    "signature": "f8692283d4b330a8b12218e9b6a3047a5faa3c83a31e8eed2e0b093fc0b5177d534a8ffb425ab02c8ce46a82f6d0ec946a33f3d8b749062349d4e0972ac44c04",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "034-numeric-large-integer-confidential"
+}

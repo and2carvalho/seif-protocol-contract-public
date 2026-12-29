@@ -1,0 +1,21 @@
+{
+  "description": "Slot 6: empty JSON object as content, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "{}",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "empty": true
+    },
+    "workspace_id": "ws_test_fixture_023"
+  },
+  "expected": {
+    "canonical_hash": "32791a754c42ae5a4197ef698b98ba258c1884704fb181e4a72ec938c2253ac1",
+    "signature": "ea46b52a231267c56ea77c812d1c6827b3a86d9dd490d523824518b2498a0fd41ada21a933db083e876012c8e165c06a2ac6f2821674fbaedccda5ea4ae3ed02",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "023-json-empty-object-internal"
+}

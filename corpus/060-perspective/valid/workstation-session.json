@@ -1,0 +1,145 @@
+{
+  "schema": "seif.perspective.v1",
+  "subject": {
+    "epistemic": "OBSERVED",
+    "kind": "workstation-session",
+    "assurance": "listener-issued",
+    "executor_id": null,
+    "session_id": "wsid_9f8e7d6c5b4a3210",
+    "client": null,
+    "role": null
+  },
+  "situation": {
+    "epistemic": "OBSERVED",
+    "nexus": "host",
+    "workspace": null,
+    "pod": null,
+    "task": {
+      "cycle_id": null,
+      "track": null,
+      "branch": null,
+      "objective": null
+    },
+    "room": {
+      "member_id": null,
+      "role": null,
+      "others": null
+    },
+    "member": {
+      "name": null,
+      "role": null
+    }
+  },
+  "spaces": {
+    "membership": {
+      "coord": {
+        "path": [
+          [
+            "server",
+            "self"
+          ],
+          [
+            "nexus",
+            "host"
+          ]
+        ],
+        "key": "seif:/server=self/nexus=host",
+        "digest": "sha256:8744ccf2759e9237bc11afe1f8d44ebbcfbbc8e5aeef7f490877cdf55f40f82b",
+        "anchored": false
+      }
+    },
+    "layout": {
+      "ref": "view:seif-workstation.perspective"
+    },
+    "attributes": {
+      "ref": null
+    }
+  },
+  "limits": {
+    "epistemic": "DERIVED",
+    "access": "read-only",
+    "checkout_lease": "unknown",
+    "own_claims": null,
+    "capabilities": [
+      {
+        "id": "graph-notify",
+        "state": "enabled",
+        "source": "daemon-config"
+      }
+    ],
+    "denied": [
+      {
+        "code": "SURFACE_READ_ONLY",
+        "source": "surface"
+      }
+    ]
+  },
+  "signals": {
+    "daemon_heartbeat": {
+      "state": "fresh",
+      "source": "daemon-process",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "validity_from": "reader",
+      "valid_until": "2026-12-05T12:00:30Z"
+    },
+    "session_presence": {
+      "state": "fresh",
+      "source": "listener-session",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "validity_from": "source",
+      "valid_until": "2026-12-05T20:00:00Z"
+    },
+    "claim_renewal": {
+      "state": "unknown",
+      "source": null,
+      "observed_at": null,
+      "validity_from": null,
+      "valid_until": null
+    },
+    "activity_evidence": {
+      "state": "unknown",
+      "source": null,
+      "observed_at": null,
+      "validity_from": null,
+      "valid_until": null
+    }
+  },
+  "context": {
+    "epistemic": "UNKNOWN",
+    "state": "unknown",
+    "trace": null,
+    "delivered": [],
+    "delivered_at": null
+  },
+  "origin": {
+    "producer": "seif-cli",
+    "producer_version": "0.0.0-dev",
+    "channel": "workstation"
+  },
+  "revision": "sha256:e59b1b4ddc7e216ff17e42003b1eba0e538c87393822c23bd36a04ad31fa5243",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "unknowns": [
+    {
+      "field": "context",
+      "code": "NO_CONTEXT_TRACE"
+    },
+    {
+      "field": "signals.activity_evidence",
+      "code": "NO_ACTIVITY_RECORDED"
+    },
+    {
+      "field": "signals.claim_renewal",
+      "code": "NO_CLAIM_HELD"
+    },
+    {
+      "field": "situation.workspace",
+      "code": "NOT_BOUND_TO_WORKSPACE",
+      "detail": "A browser session belongs to no workspace."
+    },
+    {
+      "field": "subject.executor_id",
+      "code": "IDENTITY_NOT_DECLARED",
+      "detail": "A browser session is not an executor."
+    }
+  ]
+}

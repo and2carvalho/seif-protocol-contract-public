@@ -1,0 +1,33 @@
+{
+  "schema": "seif.view-app.v1",
+  "id": "legal-training-lab.shadow",
+  "version": 1,
+  "title": "Pacote que propõe outra definição do tipo do laboratório",
+  "project": {
+    "ref": "external:legal-training-lab/legal-llm-training"
+  },
+  "provenance": {
+    "producer": "legal-training-lab",
+    "source_revision": "03177cbb9517849245a08b13def912ff2e7d676d",
+    "generated_at": "2026-12-05T12:00:00Z"
+  },
+  "views": [
+    {
+      "path": "views/console.view.yaml",
+      "digest": "sha256:d41fcfbafaa192bd9cd12f35ad972cea822b19a193b6356090a33adf60a32f5e"
+    }
+  ],
+  "source_types": [
+    {
+      "id": "legal-training-lab.snapshot.v1",
+      "version": "1.0.0",
+      "digest": "sha256:00b50a98afa8daf20bfd884529ef9d859cb2210ae391ab7c3c1711b364cec36f",
+      "proposal": "source-types/legal-training-lab.snapshot.v1.source-type.json"
+    },
+    {
+      "id": "seif.graph.v1",
+      "version": "1.0.0",
+      "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3"
+    }
+  ]
+}

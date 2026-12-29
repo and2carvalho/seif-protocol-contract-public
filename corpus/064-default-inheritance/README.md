@@ -1,0 +1,3 @@
+# Default inheritance v1 candidate vectors
+
+This versioned corpus is experimental and outside the v0.1 conformance baseline. `index.json` lists the cases. Each vector carries its document, an explicit `source_registry` mapping exact `(kind, id, version)` references to fixture files, and an expected result/rule. Resolution uses that exact identity; layer position does not choose a fixture. Product and host equality is permitted; workspace, session and child must each narrow their immediate parent. No-op vectors cover each descendant tier. Digests pin JCS values; the whitespace vector proves insignificant formatting does not alter a pin. The corpus grants no authority and is not a promotion.

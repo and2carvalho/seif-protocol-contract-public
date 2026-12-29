@@ -1,0 +1,30 @@
+{
+  "schema": "seif.package-lifecycle.v1",
+  "package_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "package",
+    "id": "demo.widget",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:145207ec65fb95d9016ca487eae42f49894ff502f7c87b06327c4ad1d23b3d19"
+  },
+  "package_digest": "sha256:145207ec65fb95d9016ca487eae42f49894ff502f7c87b06327c4ad1d23b3d19",
+  "state": "activated",
+  "previous_state": "validated",
+  "observed_at": "2026-12-20T14:00:00Z",
+  "activation_decision": null,
+  "composition_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "composition",
+    "id": "demo.composition",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1",
+    "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  }
+}

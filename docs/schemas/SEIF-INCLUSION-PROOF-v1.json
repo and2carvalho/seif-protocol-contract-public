@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-INCLUSION-PROOF-v1.json",
+  "title": "SEIF-INCLUSION-PROOF-v1",
+  "description": "Firm cross-language contract for the transparency-log inclusion-proof envelope returned by seif-log GET /v1/log/proof/{entry_id} (opt-in via Accept: application/vnd.seif.inclusion-proof.v1+json). Reconciles the F1 deferral 'inclusion-proof field-name reconciliation': supersedes the prior unreified LogInclusionProof shape that engine + cli (PRs #124/#125/#66) consume today. H2/H3 wave wires engine + cli to opt in via the Accept header.",
+  "type": "object",
+  "required": [
+    "protocol",
+    "entry_id",
+    "leaf_index",
+    "tree_size",
+    "tree_head_signed_at",
+    "tree_head_signature",
+    "tree_head_pubkey_b64",
+    "audit_path",
+    "status"
+  ],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "SEIF-INCLUSION-PROOF-v1"
+    },
+    "entry_id": {
+      "type": "string",
+      "pattern": "^(log_)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "log_<uuid> spec-prefixed form (Q-D9C-2); accepts raw uuid for back-compat parsers"
+    },
+    "leaf_index": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "0-based RFC-6962 leaf position in the flat-global tree (spec §5.3)"
+    },
+    "tree_size": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of leaves in the STH this proof anchors against. Cross-field invariant (server-enforced, not expressible in JSON Schema draft 2020-12 without custom keywords): when status=anchored, tree_size >= leaf_index + 1 (the leaf must be in the tree). When status=pending, tree_size is the latest STH size the server signed (which does NOT yet include this leaf); 0 is permitted for the empty-log edge case."
+    },
+    "tree_head_signed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC3339 UTC timestamp the STH was signed (mirrors the canonical sth payload's timestamp field)"
+    },
+    "tree_head_signature": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "description": "Base64 of the 64-byte Ed25519 signature over the canonical STH payload bytes (see canonicalize() in seif_protocol_contract.inclusion_proof_v1). Verifier reconstructs tree_head_hash from leaf_hash + audit_path + leaf_index, builds the canonical STH payload, and verifies with tree_head_pubkey_b64."
+    },
+    "tree_head_pubkey_b64": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "description": "Base64 of the 32-byte raw Ed25519 public key (RFC-8032) that signed the STH. Same key published at GET /v1/log/key."
+    },
+    "audit_path": {
+      "type": "array",
+      "description": "RFC-6962 §2.1.1 sibling-hash list from leaf to root, with explicit L/R side annotation. side=L means the sibling is the LEFT child at that level (computed_hash becomes RIGHT); side=R means sibling is RIGHT (computed_hash becomes LEFT). Empty when the tree is a singleton (leaf_index==0 && tree_size==1). The side field is redundant with leaf_index walked bit-by-bit (matches the F1-deferred reconciliation) but is emitted so the envelope is self-describing for clients that don't want to walk indices.",
+      "items": {
+        "type": "object",
+        "required": ["sibling_hash", "side"],
+        "properties": {
+          "sibling_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$",
+            "description": "Hex SHA-256 of the sibling subtree hash"
+          },
+          "side": {
+            "type": "string",
+            "enum": ["L", "R"],
+            "description": "Which side of the parent the sibling is on at this level"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["anchored", "pending"],
+      "description": "anchored = leaf is included in the STH this envelope carries. pending = entry exists in the log but is not yet in the latest STH (e.g. batched anchoring). When pending, audit_path SHOULD be empty and poll_url MUST be present."
+    },
+    "poll_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Present iff status=pending. Self-URL the client polls (G2 #125 poll-hint semantics) until status=anchored is observed. MUST be absent when status=anchored."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "anchored"}},
+        "required": ["status"]
+      },
+      "then": {
+        "not": {"required": ["poll_url"]}
+      }
+    },
+    {
+      "if": {
+        "properties": {"status": {"const": "pending"}},
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["poll_url"]
+      }
+    }
+  ],
+  "additionalProperties": false
+}

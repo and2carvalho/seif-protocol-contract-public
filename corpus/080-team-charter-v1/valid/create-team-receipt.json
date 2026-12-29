@@ -1,0 +1,17 @@
+{
+  "schema": "seif.team-charter-receipt.v1",
+  "sequence": 1,
+  "at": "2026-01-01T00:00:00Z",
+  "action": "create_team",
+  "charter_id": "charter-example",
+  "charter_digest": "sha256:97d39e71a2ed27bffd8c46c365f0b80d9a8f5170d94875b8a5c31fa21fc2632e",
+  "tenant_id": "tenant-example",
+  "team_id": "team-example",
+  "team_digest": "sha256:b2ec1515cb78b05a829284f08da6e284409ff47a6fa4eed34e435f4a83973f6f",
+  "proposed_by": "agent-example",
+  "actor": "agent-example",
+  "actor_identity_assurance": "claimed",
+  "authorization_basis": "owner-charter",
+  "result": "ok",
+  "digest": "sha256:664dcdb16e94192f2520668254daf84e097c98e0474f983a3d5663dd3eafe958"
+}

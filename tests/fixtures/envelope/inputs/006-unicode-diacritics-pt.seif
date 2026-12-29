@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: INTERNAL
+instruction: "Instrução com acentuação: ação, coração, informação."
+---
+{"autor":"André Carvalho","cidade":"São Paulo","descricao":"Configuração válida para canonização."}

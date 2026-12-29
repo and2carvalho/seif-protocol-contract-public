@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: diff + application/jsonl, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "{\"a\":1}\n{\"a\":2}\n{\"a\":3}\n",
+    "content_encoding": "utf-8",
+    "content_type": "application/jsonl",
+    "kind": "diff",
+    "metadata": {
+      "lines": 3
+    },
+    "workspace_id": "ws_test_fixture_050"
+  },
+  "expected": {
+    "canonical_hash": "2c5dc50d4d6754913ea7bf911ede45331347fdd922ae7d554d0b002c0fec0c95",
+    "signature": "c3b197506e23d7cd3c734d50f372c04345888b468016457bef00857846b4c3c1c2328148894772d78eda2b3c430b89b9b254ccc047496aa6eea63d024ff27a04",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "050-round-diff-internal-jsonl"
+}

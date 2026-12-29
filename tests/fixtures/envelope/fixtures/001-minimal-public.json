@@ -1,0 +1,9 @@
+{
+  "name": "001-minimal-public",
+  "description": "Minimal required frontmatter, empty body, PUBLIC classification",
+  "input_file": "001-minimal-public.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "c1ba8b8bb002962207727430593f02d35c413f7c2b3ee3cbb015ca7f56f1695d"
+  }
+}

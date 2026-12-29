@@ -1,0 +1,7 @@
+{
+  "id": "invalid-duplicate-key",
+  "expected": "invalid",
+  "rule": "R1",
+  "rule": "R1",
+  "kind": "bundle"
+}

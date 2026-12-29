@@ -1,0 +1,22 @@
+{
+  "description": "Slot 9: 0 and -0.0 (both serialize as '0'), confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "numeric-edge-test-1",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "neg_zero": -0.0,
+      "zero_int": 0
+    },
+    "workspace_id": "ws_test_fixture_033"
+  },
+  "expected": {
+    "canonical_hash": "b32fd25b9635f4cb2b4a052b18c410eca908b1cc5ac0a3c9f8515fff7cdaa7f3",
+    "signature": "c40d79ec10cc7be7cea778a52188cb5ad549771af0e48bec834fc7dd05c8301dd46b0003538b127abd47c279f30f72fc70961c5866b816e7fec075392eb6920d",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "033-numeric-zero-and-negative-zero-confidential"
+}

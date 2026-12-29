@@ -1,0 +1,20 @@
+{
+  "schema": "seif.view-app.v1",
+  "id": "example.echo.view",
+  "version": 1,
+  "title": "Example Echo View",
+  "project": {
+    "ref": "project:example-echo"
+  },
+  "provenance": {
+    "producer": "seif-workstation",
+    "generated_at": "2026-12-14T00:00:00Z"
+  },
+  "views": [
+    {
+      "path": "views/echo.view.yaml",
+      "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    }
+  ],
+  "source_types": []
+}

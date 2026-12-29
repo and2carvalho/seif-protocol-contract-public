@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: evidence_frame + text/csv, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "a,b,c\n1,2,3\n4,5,6\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/csv",
+    "kind": "evidence_frame",
+    "metadata": {
+      "rows": 2
+    },
+    "workspace_id": "ws_test_fixture_045"
+  },
+  "expected": {
+    "canonical_hash": "4b732d8626f495fcbc5d76376397c1f6aeeb314275bdfadd494e44dfa71fc9a1",
+    "signature": "74f8e596297a208dd97300c438edcd287860aff0d08123ed4dcf638f789191066fc936b704c559835e406906bc016fcc8093fd180f420496677dbd8ec758b003",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "045-round-evidence-frame-public-csv"
+}

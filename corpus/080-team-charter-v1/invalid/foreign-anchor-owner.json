@@ -1,0 +1,115 @@
+{
+  "charter": {
+    "schema": "seif.team-charter.v1",
+    "charter_id": "charter-example",
+    "tenant_id": "tenant-example",
+    "grantor": "other-owner",
+    "grantee_executors": [
+      "agent-example"
+    ],
+    "max_teams": 2,
+    "max_members": 2,
+    "allowed_roles": [
+      "executor"
+    ],
+    "capability_ceiling": [
+      "tool:shell.read"
+    ],
+    "ttl_seconds": 86400,
+    "created_at": "2026-01-01T00:00:00Z",
+    "expires_at": "2026-01-02T00:00:00Z",
+    "classification_ceiling": "INTERNAL",
+    "may_create_roles": false,
+    "may_cross_tenant": false,
+    "max_depth": 0,
+    "depth": 0,
+    "state": {
+      "status": "active",
+      "teams_used": [
+        "team-example"
+      ],
+      "roles_created": [],
+      "budget_used": 0,
+      "delegated_teams": 0,
+      "delegated_budget": 0,
+      "last_receipt_digest": "sha256:2c1cb59505c69b3f53d920295242a008d7d691a0c303c5e2e31ba75e32453c88"
+    },
+    "digest": "sha256:da5b8fbf624cdbe55326f293ff8d98ec68a14db63a6c85612d27762194d550f4",
+    "signature": {
+      "algorithm": "Ed25519",
+      "key_id": "test-owner-anchor",
+      "encoding": "base64url-no-padding",
+      "value": "GeUgpcMAt1c88iAvbkgS4V8m-dZJmXYQhtcp6VRDIteKiE3rWMYM9sB01Z2UBojgGG3qvfRUMXOBzDAAHzI_CQ"
+    }
+  },
+  "team": {
+    "schema": "seif.team-declaration.v1",
+    "team_id": "team-example",
+    "tenant_id": "tenant-example",
+    "charter_id": "charter-example",
+    "roles": [
+      "executor"
+    ],
+    "members": [
+      "agent-example"
+    ],
+    "capabilities": [
+      "tool:shell.read"
+    ],
+    "classification": "INTERNAL",
+    "objective_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "proposed_by": "agent-example",
+    "decided_by": "agent-example",
+    "actor_identity_assurance": "claimed",
+    "authorization_basis": "owner-charter",
+    "parent_charter_digest": "sha256:da5b8fbf624cdbe55326f293ff8d98ec68a14db63a6c85612d27762194d550f4",
+    "lineage": [
+      "charter-example",
+      "team-example"
+    ],
+    "created_at": "2026-01-01T00:00:00Z",
+    "digest": "sha256:feec3a28f26235380851d358a0d54a5c418d9a71ac21f8b04ffde135bc8f1c3f"
+  },
+  "receipts": [
+    {
+      "schema": "seif.team-charter-receipt.v1",
+      "sequence": 1,
+      "at": "2026-01-01T00:00:00Z",
+      "action": "create_team",
+      "charter_id": "charter-example",
+      "charter_digest": "sha256:da5b8fbf624cdbe55326f293ff8d98ec68a14db63a6c85612d27762194d550f4",
+      "tenant_id": "tenant-example",
+      "team_id": "team-example",
+      "team_digest": "sha256:feec3a28f26235380851d358a0d54a5c418d9a71ac21f8b04ffde135bc8f1c3f",
+      "proposed_by": "agent-example",
+      "actor": "agent-example",
+      "actor_identity_assurance": "claimed",
+      "authorization_basis": "owner-charter",
+      "result": "ok",
+      "digest": "sha256:60e9561ca452900d921dc342a1352dca9ff848250cde49631d7400a3fdda4b1d"
+    },
+    {
+      "schema": "seif.team-charter-receipt.v1",
+      "sequence": 2,
+      "at": "2026-01-01T00:00:01Z",
+      "action": "create_team",
+      "charter_id": "charter-example",
+      "charter_digest": "sha256:da5b8fbf624cdbe55326f293ff8d98ec68a14db63a6c85612d27762194d550f4",
+      "tenant_id": "tenant-example",
+      "team_id": "team-denied",
+      "team_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "actor": "agent-example",
+      "actor_identity_assurance": "claimed",
+      "authorization_basis": "owner-charter",
+      "result": "denied",
+      "code": "member_limit",
+      "previous_receipt_digest": "sha256:60e9561ca452900d921dc342a1352dca9ff848250cde49631d7400a3fdda4b1d",
+      "digest": "sha256:2c1cb59505c69b3f53d920295242a008d7d691a0c303c5e2e31ba75e32453c88"
+    }
+  ],
+  "trusted_receipt_head": "sha256:2c1cb59505c69b3f53d920295242a008d7d691a0c303c5e2e31ba75e32453c88",
+  "pinned_objective_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "now": "2026-01-01T00:00:01Z",
+  "checkpoint_at": "2026-01-01T00:00:00Z",
+  "max_checkpoint_age_seconds": 60
+}

@@ -1,0 +1,1235 @@
+{
+  "id": "seif-runtime-v0-to-project-v1",
+  "source_format": "seif.runtime.v0",
+  "source": {
+    "schema": "seif.runtime.v0",
+    "project": "plain-b",
+    "workspace_id": "ws_aee60aa36856ae20",
+    "pins": {
+      "file": "workspace.seif.json"
+    },
+    "registry": "ghcr.io/and2carvalho",
+    "registry_auth": {
+      "user": "and2carvalho",
+      "token_env": "SEIF_CONTRACT_PAT",
+      "purpose": "publicar as imagens no GHCR (escopo write:packages)"
+    },
+    "env": {
+      "file": "infra/.env",
+      "example": "infra/env.example"
+    },
+    "ingress": {
+      "bind": "127.0.0.1",
+      "port": 7330
+    },
+    "ollama": {
+      "mode": "host",
+      "url": "http://host.docker.internal:11434"
+    },
+    "postgres": {
+      "image": "postgres:16.4-alpine",
+      "databases": [
+        {
+          "name": "engine",
+          "role": "engine",
+          "password_ref": "ENGINE_DB_PASSWORD"
+        },
+        {
+          "name": "log",
+          "role": "log",
+          "password_ref": "LOG_DB_PASSWORD"
+        },
+        {
+          "name": "langchain",
+          "role": "langchain",
+          "password_ref": "LANGCHAIN_DB_PASSWORD"
+        }
+      ]
+    },
+    "object_store": {
+      "image": "cgr.dev/chainguard/minio@sha256:3afa53f93cbc0f3301d3d0fb455a66462b0195f0010d587c2f589dcec0a6627e",
+      "root_user_ref": "MINIO_ROOT_USER",
+      "root_password_ref": "MINIO_ROOT_PASSWORD",
+      "buckets": [
+        "ws-aee60aa36856ae20-plain-b-cas",
+        "ws-aee60aa36856ae20-plain-b-log-bodies"
+      ]
+    },
+    "services": [
+      {
+        "name": "postgres",
+        "image": "postgres:16.4-alpine",
+        "port": 5432,
+        "health": {
+          "live": "/",
+          "ready": "/"
+        },
+        "env": {},
+        "env_refs": [
+          "POSTGRES_SUPERUSER_PASSWORD"
+        ],
+        "volumes": []
+      },
+      {
+        "name": "minio",
+        "image": "cgr.dev/chainguard/minio@sha256:3afa53f93cbc0f3301d3d0fb455a66462b0195f0010d587c2f589dcec0a6627e",
+        "port": 9000,
+        "health": {
+          "live": "/minio/health/live",
+          "ready": "/minio/health/live"
+        },
+        "env": {},
+        "env_refs": [
+          "MINIO_ROOT_USER",
+          "MINIO_ROOT_PASSWORD"
+        ],
+        "volumes": []
+      },
+      {
+        "name": "seif-engine",
+        "member": "seif-engine",
+        "image_dockerfile": "runtime/images/seif-engine/Dockerfile",
+        "build_secrets": [
+          {
+            "id": "seif_contract_pat",
+            "env": "SEIF_CONTRACT_PAT",
+            "purpose": "ler o seif-protocol-contract privado no build do engine"
+          }
+        ],
+        "port": 7331,
+        "health": {
+          "live": "/health",
+          "ready": "/ready"
+        },
+        "database": {
+          "name": "engine",
+          "dsn_env": "SEIF_PG_DSN"
+        },
+        "buckets": [
+          "ws-aee60aa36856ae20-plain-b-cas"
+        ],
+        "env": {
+          "SEIF_HOST": "0.0.0.0",
+          "SEIF_PORT": "7331",
+          "SEIF_HOME": "/data/seif",
+          "SEIF_AUTH_BACKEND": "postgres",
+          "SEIF_LOG_URL": "http://seif-log:8000",
+          "SEIF_CAS_BLOB_BACKEND": "s3",
+          "SEIF_CAS_S3_ENDPOINT_URL": "http://minio:9000",
+          "SEIF_CAS_S3_BUCKET": "ws-aee60aa36856ae20-plain-b-cas"
+        },
+        "env_refs": [
+          "SEIF_LOG_TOKEN"
+        ],
+        "migrate": {
+          "command": [
+            "seif-engine-migrate"
+          ]
+        },
+        "volumes": [
+          {
+            "source": "engine-data",
+            "target": "/data"
+          },
+          {
+            "source": "engine-home",
+            "target": "/data/seif"
+          }
+        ],
+        "depends_on": [
+          "postgres",
+          "minio",
+          "seif-log"
+        ]
+      },
+      {
+        "name": "seif-log",
+        "member": "seif-log",
+        "image_dockerfile": "runtime/images/seif-log/Dockerfile",
+        "port": 8000,
+        "health": {
+          "live": "/healthz",
+          "ready": "/ready"
+        },
+        "database": {
+          "name": "log",
+          "dsn_env": "DATABASE_URL"
+        },
+        "buckets": [
+          "ws-aee60aa36856ae20-plain-b-log-bodies"
+        ],
+        "env": {
+          "LOG_LEVEL": "INFO",
+          "SEIF_AUTH_PRIMARY_URL": "http://seif-engine:7331",
+          "S3_ENDPOINT_URL": "http://minio:9000",
+          "S3_BUCKET": "ws-aee60aa36856ae20-plain-b-log-bodies",
+          "S3_PRESIGNED_URL_TTL_SECONDS": "300"
+        },
+        "env_refs": [
+          "SEIFLOG_ADMIN_TOKEN",
+          "SEIF_LOG_SIGNING_KEY_HEX"
+        ],
+        "migrate": {
+          "command": [
+            "python",
+            "-m",
+            "api.migrate"
+          ]
+        },
+        "depends_on": [
+          "postgres",
+          "minio"
+        ]
+      },
+      {
+        "name": "langchain-seif",
+        "member": "langchain-seif",
+        "image_dockerfile": "runtime/images/langchain-seif/Dockerfile",
+        "port": 8000,
+        "health": {
+          "live": "/api/health",
+          "ready": "/api/ready"
+        },
+        "database": {
+          "name": "langchain",
+          "dsn_env": "LANGCHAIN_SEIF_DATABASE_URL"
+        },
+        "env": {
+          "LANGCHAIN_SEIF_PROJETO": "/project",
+          "LANGCHAIN_SEIF_STATE_DIR": "/state",
+          "LANGCHAIN_SEIF_API_HOSTS_PERMITIDOS": "[\"127.0.0.1:7330\", \"localhost:7330\"]",
+          "LANGCHAIN_SEIF_API_ORIGENS_PERMITIDAS": "[\"http://127.0.0.1:7330\", \"http://localhost:7330\"]",
+          "LANGCHAIN_SEIF_ROOT_PATH": "/lc",
+          "SEIF_ENGINE_URL": "http://seif-engine:7331",
+          "OLLAMA_BASE_URL": "http://host.docker.internal:11434"
+        },
+        "env_refs": [
+          "OPERATOR_TOKEN",
+          "CONSUMER_TOKEN",
+          "OBSERVER_TOKEN"
+        ],
+        "volumes": [
+          {
+            "source": "projects/plain-b",
+            "target": "/project",
+            "read_only": true
+          },
+          {
+            "source": "langchain-state",
+            "target": "/state"
+          }
+        ],
+        "depends_on": [
+          "postgres",
+          "seif-engine"
+        ]
+      },
+      {
+        "name": "ingress",
+        "image": "nginx:1.27.5-alpine",
+        "port": 80,
+        "health": {
+          "live": "/nginx-health",
+          "ready": "/nginx-health"
+        },
+        "env": {},
+        "env_refs": [],
+        "depends_on": [
+          "seif-engine",
+          "seif-log",
+          "langchain-seif"
+        ]
+      }
+    ],
+    "machines": {
+      "mini": {
+        "memory_budget": "7G",
+        "resources": {
+          "postgres": {
+            "cpus": "1.0",
+            "memory": "1G"
+          },
+          "minio": {
+            "cpus": "0.5",
+            "memory": "512M"
+          },
+          "seif-engine": {
+            "cpus": "3.0",
+            "memory": "2G"
+          },
+          "seif-log": {
+            "cpus": "1.0",
+            "memory": "768M"
+          },
+          "langchain-seif": {
+            "cpus": "2.0",
+            "memory": "1536M"
+          },
+          "ingress": {
+            "cpus": "0.5",
+            "memory": "128M"
+          }
+        },
+        "host_ports": {
+          "ingress": 7330
+        },
+        "k8s": {
+          "cluster": "plain-b-mini",
+          "host_port": 7340
+        }
+      },
+      "consumer-node": {
+        "memory_budget": "5G",
+        "resources": {
+          "postgres": {
+            "cpus": "1.0",
+            "memory": "768M"
+          },
+          "minio": {
+            "cpus": "0.5",
+            "memory": "384M"
+          },
+          "seif-engine": {
+            "cpus": "2.0",
+            "memory": "1536M"
+          },
+          "seif-log": {
+            "cpus": "0.5",
+            "memory": "512M"
+          },
+          "langchain-seif": {
+            "cpus": "1.5",
+            "memory": "1024M"
+          },
+          "ingress": {
+            "cpus": "0.5",
+            "memory": "128M"
+          }
+        },
+        "host_ports": {
+          "ingress": 7330
+        }
+      }
+    },
+    "workspace_pins": [
+      {
+        "git_url": "https://github.com/and2carvalho/seif-cli",
+        "name": "seif-cli",
+        "path": "../seif-cli",
+        "pin_commit": "afd770023f2f0de9d224ee8ff6f17fd13ce3fa8c",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-engine",
+        "name": "seif-engine",
+        "path": "../seif-engine",
+        "pin_commit": "0ed1840b2da9862d8473cf0aa60242f9d21fc78a",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-log.git",
+        "name": "seif-log",
+        "path": "../seif-log",
+        "pin_commit": "9c1a80a499b398fb6f0c1ba2b30bfb00587c05df",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-protocol",
+        "name": "seif-protocol",
+        "path": "../seif-protocol",
+        "pin_commit": "dba7f9778cc5f96432ffff139344686b7f3fd393",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-schema",
+        "name": "seif-schema",
+        "path": "../seif-schema",
+        "pin_commit": "4a0bc1d73463e426f0d57b34d3ba22e655b13a7f",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-protocol-contract-public.git",
+        "name": "seif-protocol-contract",
+        "path": "../seif-protocol-contract",
+        "pin_commit": "92f8128d7f43bab0330d6729163f01d9cf52a3af",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-core.git",
+        "name": "seif-core",
+        "path": "../seif-core",
+        "pin_commit": "2d73a0164225c087799fe5c7e1217ed668640b90",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-application.git",
+        "name": "seif-application",
+        "path": "../seif-application",
+        "pin_commit": "6bb53b5496d5a1a00ab2e7f2ce808870b9079280",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "contato@seifprotocol.com:and2carvalho/langchain-seif.git",
+        "name": "langchain-seif",
+        "path": "../projects/langchain-seif",
+        "pin_commit": "671f229afa3e22c3bc59a480cd8959c40772e6cc",
+        "pin_policy": "fail-closed-with-auditable-override"
+      },
+      {
+        "git_url": "https://github.com/and2carvalho/seif-workstation.git",
+        "name": "seif-workstation",
+        "path": "../seif-workstation",
+        "pin_commit": "ec61bac5f4e835d50215e5cb839d5fd056b1043c",
+        "pin_policy": "fail-closed-with-auditable-override"
+      }
+    ],
+    "k8s": {
+      "namespace": "plain-b",
+      "k3s_image": "rancher/k3s:v1.35.5-k3s1@sha256:2074403abe1bded11ef3dde09d457e13be8e0b64c218b1c4f8269b4565cfbc65"
+    }
+  },
+  "converted": {
+    "schema": "SEIF-PROJECT-v1",
+    "profile": "full",
+    "project": {
+      "name": "plain-b",
+      "slug": "plain-b",
+      "owner": "and2carvalho",
+      "purpose": "Full SEIF ecosystem runtime."
+    },
+    "workspaces": [
+      {
+        "key": "plain-b",
+        "title": "plain-b",
+        "role": "sovereign-project",
+        "identity": {
+          "workspace_id": "ws_aee60aa36856ae20"
+        },
+        "store": {
+          "kind": "local"
+        },
+        "access": "read-write",
+        "room": {
+          "enabled": true,
+          "scope": "workspace-only"
+        },
+        "context": {
+          "scope": "workspace-only",
+          "profile": "plain-b"
+        }
+      }
+    ],
+    "runtime": {
+      "network": {
+        "mode": "private"
+      },
+      "registry": {
+        "reference": "ghcr.io/and2carvalho",
+        "credential": "SEIF_CONTRACT_PAT",
+        "user": "and2carvalho"
+      },
+      "source_pins": {
+        "reference": "workspace.seif.json",
+        "members": [
+          {
+            "git_url": "https://github.com/and2carvalho/seif-cli",
+            "name": "seif-cli",
+            "path": "../seif-cli",
+            "pin_commit": "afd770023f2f0de9d224ee8ff6f17fd13ce3fa8c",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-engine",
+            "name": "seif-engine",
+            "path": "../seif-engine",
+            "pin_commit": "0ed1840b2da9862d8473cf0aa60242f9d21fc78a",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-log.git",
+            "name": "seif-log",
+            "path": "../seif-log",
+            "pin_commit": "9c1a80a499b398fb6f0c1ba2b30bfb00587c05df",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-protocol",
+            "name": "seif-protocol",
+            "path": "../seif-protocol",
+            "pin_commit": "dba7f9778cc5f96432ffff139344686b7f3fd393",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-schema",
+            "name": "seif-schema",
+            "path": "../seif-schema",
+            "pin_commit": "4a0bc1d73463e426f0d57b34d3ba22e655b13a7f",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-protocol-contract-public.git",
+            "name": "seif-protocol-contract",
+            "path": "../seif-protocol-contract",
+            "pin_commit": "92f8128d7f43bab0330d6729163f01d9cf52a3af",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-core.git",
+            "name": "seif-core",
+            "path": "../seif-core",
+            "pin_commit": "2d73a0164225c087799fe5c7e1217ed668640b90",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-application.git",
+            "name": "seif-application",
+            "path": "../seif-application",
+            "pin_commit": "6bb53b5496d5a1a00ab2e7f2ce808870b9079280",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "contato@seifprotocol.com:and2carvalho/langchain-seif.git",
+            "name": "langchain-seif",
+            "path": "../projects/langchain-seif",
+            "pin_commit": "671f229afa3e22c3bc59a480cd8959c40772e6cc",
+            "pin_policy": "fail-closed-with-auditable-override"
+          },
+          {
+            "git_url": "https://github.com/and2carvalho/seif-workstation.git",
+            "name": "seif-workstation",
+            "path": "../seif-workstation",
+            "pin_commit": "ec61bac5f4e835d50215e5cb839d5fd056b1043c",
+            "pin_policy": "fail-closed-with-auditable-override"
+          }
+        ]
+      },
+      "environment_files": [
+        "infra/.env",
+        "infra/env.example"
+      ],
+      "ingress": {
+        "bind": "127.0.0.1",
+        "port": 7330,
+        "service": "ingress"
+      },
+      "databases": [
+        {
+          "name": "engine",
+          "role": "engine",
+          "password_env": "ENGINE_DB_PASSWORD"
+        },
+        {
+          "name": "log",
+          "role": "log",
+          "password_env": "LOG_DB_PASSWORD"
+        },
+        {
+          "name": "langchain",
+          "role": "langchain",
+          "password_env": "LANGCHAIN_DB_PASSWORD"
+        }
+      ],
+      "object_storage": {
+        "image": {
+          "reference": "cgr.dev/chainguard/minio@sha256:3afa53f93cbc0f3301d3d0fb455a66462b0195f0010d587c2f589dcec0a6627e",
+          "pin": {
+            "kind": "commit",
+            "value": "dba7f9778cc5f96432ffff139344686b7f3fd393"
+          }
+        },
+        "credential_envs": [
+          "MINIO_ROOT_USER",
+          "MINIO_ROOT_PASSWORD"
+        ],
+        "buckets": [
+          "ws-aee60aa36856ae20-plain-b-cas",
+          "ws-aee60aa36856ae20-plain-b-log-bodies"
+        ]
+      },
+      "models": [
+        {
+          "mode": "host",
+          "url": "http://host.docker.internal:11434"
+        }
+      ],
+      "resource_profiles": {
+        "mini": {
+          "memory_budget": "7G",
+          "host_ports": {
+            "ingress": 7330
+          },
+          "resources": {
+            "postgres": {
+              "cpus": "1.0",
+              "memory": "1G"
+            },
+            "minio": {
+              "cpus": "0.5",
+              "memory": "512M"
+            },
+            "seif-engine": {
+              "cpus": "3.0",
+              "memory": "2G"
+            },
+            "seif-log": {
+              "cpus": "1.0",
+              "memory": "768M"
+            },
+            "langchain-seif": {
+              "cpus": "2.0",
+              "memory": "1536M"
+            },
+            "ingress": {
+              "cpus": "0.5",
+              "memory": "128M"
+            }
+          },
+          "k8s": {
+            "cluster": "plain-b-mini",
+            "host_port": 7340
+          }
+        },
+        "consumer-node": {
+          "memory_budget": "5G",
+          "host_ports": {
+            "ingress": 7330
+          },
+          "resources": {
+            "postgres": {
+              "cpus": "1.0",
+              "memory": "768M"
+            },
+            "minio": {
+              "cpus": "0.5",
+              "memory": "384M"
+            },
+            "seif-engine": {
+              "cpus": "2.0",
+              "memory": "1536M"
+            },
+            "seif-log": {
+              "cpus": "0.5",
+              "memory": "512M"
+            },
+            "langchain-seif": {
+              "cpus": "1.5",
+              "memory": "1024M"
+            },
+            "ingress": {
+              "cpus": "0.5",
+              "memory": "128M"
+            }
+          }
+        }
+      },
+      "credentials": [
+        {
+          "name": "SEIF_CONTRACT_PAT",
+          "purpose": "ler o seif-protocol-contract privado no build do engine",
+          "scope": "build",
+          "optional": false,
+          "inputs": [
+            "process-environment",
+            "local-dotenv"
+          ]
+        },
+        {
+          "name": "SEIF_CONTRACT_PAT",
+          "purpose": "publicar as imagens no GHCR (escopo write:packages)",
+          "scope": "registry-push",
+          "optional": true,
+          "inputs": [
+            "process-environment",
+            "local-dotenv"
+          ]
+        }
+      ],
+      "services": [
+        {
+          "name": "postgres",
+          "role": "database",
+          "image": {
+            "reference": "postgres:16.4-alpine",
+            "pin": {
+              "kind": "commit",
+              "value": "dba7f9778cc5f96432ffff139344686b7f3fd393"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "database"
+          ],
+          "ports": [
+            {
+              "container": 5432,
+              "exposure": "internal"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "volume",
+                "name": "postgres-data"
+              },
+              "target": "/var/lib/postgresql/data",
+              "access": "read-write"
+            }
+          ],
+          "environment": [
+            {
+              "name": "POSTGRES_SUPERUSER_PASSWORD",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [],
+          "health_paths": [
+            "/"
+          ],
+          "health": {
+            "live": "/",
+            "ready": "/"
+          }
+        },
+        {
+          "name": "minio",
+          "role": "object-storage",
+          "image": {
+            "reference": "cgr.dev/chainguard/minio@sha256:3afa53f93cbc0f3301d3d0fb455a66462b0195f0010d587c2f589dcec0a6627e",
+            "pin": {
+              "kind": "commit",
+              "value": "dba7f9778cc5f96432ffff139344686b7f3fd393"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "object-storage"
+          ],
+          "ports": [
+            {
+              "container": 9000,
+              "exposure": "internal"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "volume",
+                "name": "minio-data"
+              },
+              "target": "/data",
+              "access": "read-write"
+            }
+          ],
+          "environment": [
+            {
+              "name": "MINIO_ROOT_USER",
+              "kind": "reference"
+            },
+            {
+              "name": "MINIO_ROOT_PASSWORD",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [],
+          "health_paths": [
+            "/minio/health/live"
+          ],
+          "health": {
+            "live": "/minio/health/live",
+            "ready": "/minio/health/live"
+          }
+        },
+        {
+          "name": "seif-engine",
+          "role": "evidence-engine",
+          "image": {
+            "reference": "ghcr.io/and2carvalho/seif-engine:0ed1840b2da9",
+            "pin": {
+              "kind": "commit",
+              "value": "0ed1840b2da9862d8473cf0aa60242f9d21fc78a"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "engine"
+          ],
+          "ports": [
+            {
+              "container": 7331,
+              "exposure": "internal"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "volume",
+                "name": "engine-data"
+              },
+              "target": "/data",
+              "access": "read-write"
+            },
+            {
+              "source": {
+                "kind": "volume",
+                "name": "engine-home"
+              },
+              "target": "/data/seif",
+              "access": "read-write"
+            }
+          ],
+          "environment": [
+            {
+              "name": "SEIF_HOST",
+              "kind": "literal",
+              "value": "0.0.0.0"
+            },
+            {
+              "name": "SEIF_PORT",
+              "kind": "literal",
+              "value": "7331"
+            },
+            {
+              "name": "SEIF_HOME",
+              "kind": "literal",
+              "value": "/data/seif"
+            },
+            {
+              "name": "SEIF_AUTH_BACKEND",
+              "kind": "literal",
+              "value": "postgres"
+            },
+            {
+              "name": "SEIF_LOG_URL",
+              "kind": "literal",
+              "value": "http://seif-log:8000"
+            },
+            {
+              "name": "SEIF_CAS_BLOB_BACKEND",
+              "kind": "literal",
+              "value": "s3"
+            },
+            {
+              "name": "SEIF_CAS_S3_ENDPOINT_URL",
+              "kind": "literal",
+              "value": "http://minio:9000"
+            },
+            {
+              "name": "SEIF_CAS_S3_BUCKET",
+              "kind": "literal",
+              "value": "ws-aee60aa36856ae20-plain-b-cas"
+            },
+            {
+              "name": "SEIF_LOG_TOKEN",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [
+            "SEIF_CONTRACT_PAT"
+          ],
+          "depends_on": [
+            "postgres",
+            "minio",
+            "seif-log"
+          ],
+          "health_paths": [
+            "/health",
+            "/ready"
+          ],
+          "build": {
+            "member": "seif-engine",
+            "dockerfile": "runtime/images/seif-engine/Dockerfile",
+            "source_commit": "0ed1840b2da9862d8473cf0aa60242f9d21fc78a"
+          },
+          "buckets": [
+            "ws-aee60aa36856ae20-plain-b-cas"
+          ],
+          "database": {
+            "name": "engine",
+            "dsn_env": "SEIF_PG_DSN"
+          },
+          "migration": [
+            "seif-engine-migrate"
+          ],
+          "health": {
+            "live": "/health",
+            "ready": "/ready"
+          }
+        },
+        {
+          "name": "seif-log",
+          "role": "append-only-log",
+          "image": {
+            "reference": "ghcr.io/and2carvalho/seif-log:9c1a80a499b3",
+            "pin": {
+              "kind": "commit",
+              "value": "9c1a80a499b398fb6f0c1ba2b30bfb00587c05df"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "log"
+          ],
+          "ports": [
+            {
+              "container": 8000,
+              "exposure": "internal"
+            }
+          ],
+          "volumes": [],
+          "environment": [
+            {
+              "name": "LOG_LEVEL",
+              "kind": "literal",
+              "value": "INFO"
+            },
+            {
+              "name": "SEIF_AUTH_PRIMARY_URL",
+              "kind": "literal",
+              "value": "http://seif-engine:7331"
+            },
+            {
+              "name": "S3_ENDPOINT_URL",
+              "kind": "literal",
+              "value": "http://minio:9000"
+            },
+            {
+              "name": "S3_BUCKET",
+              "kind": "literal",
+              "value": "ws-aee60aa36856ae20-plain-b-log-bodies"
+            },
+            {
+              "name": "S3_PRESIGNED_URL_TTL_SECONDS",
+              "kind": "literal",
+              "value": "300"
+            },
+            {
+              "name": "SEIFLOG_ADMIN_TOKEN",
+              "kind": "reference"
+            },
+            {
+              "name": "SEIF_LOG_SIGNING_KEY_HEX",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [],
+          "depends_on": [
+            "postgres",
+            "minio"
+          ],
+          "health_paths": [
+            "/healthz",
+            "/ready"
+          ],
+          "build": {
+            "member": "seif-log",
+            "dockerfile": "runtime/images/seif-log/Dockerfile",
+            "source_commit": "9c1a80a499b398fb6f0c1ba2b30bfb00587c05df"
+          },
+          "buckets": [
+            "ws-aee60aa36856ae20-plain-b-log-bodies"
+          ],
+          "database": {
+            "name": "log",
+            "dsn_env": "DATABASE_URL"
+          },
+          "migration": [
+            "python",
+            "-m",
+            "api.migrate"
+          ],
+          "health": {
+            "live": "/healthz",
+            "ready": "/ready"
+          }
+        },
+        {
+          "name": "langchain-seif",
+          "role": "langchain-runtime",
+          "image": {
+            "reference": "ghcr.io/and2carvalho/langchain-seif:671f229afa3e",
+            "pin": {
+              "kind": "commit",
+              "value": "671f229afa3e22c3bc59a480cd8959c40772e6cc"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "langchain-seif-api",
+            "studio"
+          ],
+          "ports": [
+            {
+              "container": 8000,
+              "exposure": "internal"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "workspace",
+                "name": "plain-b"
+              },
+              "target": "/project",
+              "access": "read"
+            },
+            {
+              "source": {
+                "kind": "volume",
+                "name": "langchain-state"
+              },
+              "target": "/state",
+              "access": "read-write"
+            }
+          ],
+          "environment": [
+            {
+              "name": "LANGCHAIN_SEIF_PROJETO",
+              "kind": "literal",
+              "value": "/project"
+            },
+            {
+              "name": "LANGCHAIN_SEIF_STATE_DIR",
+              "kind": "literal",
+              "value": "/state"
+            },
+            {
+              "name": "LANGCHAIN_SEIF_API_HOSTS_PERMITIDOS",
+              "kind": "literal",
+              "value": "[\"127.0.0.1:7330\", \"localhost:7330\"]"
+            },
+            {
+              "name": "LANGCHAIN_SEIF_API_ORIGENS_PERMITIDAS",
+              "kind": "literal",
+              "value": "[\"http://127.0.0.1:7330\", \"http://localhost:7330\"]"
+            },
+            {
+              "name": "LANGCHAIN_SEIF_ROOT_PATH",
+              "kind": "literal",
+              "value": "/lc"
+            },
+            {
+              "name": "SEIF_ENGINE_URL",
+              "kind": "literal",
+              "value": "http://seif-engine:7331"
+            },
+            {
+              "name": "OLLAMA_BASE_URL",
+              "kind": "literal",
+              "value": "http://host.docker.internal:11434"
+            },
+            {
+              "name": "OPERATOR_TOKEN",
+              "kind": "reference"
+            },
+            {
+              "name": "CONSUMER_TOKEN",
+              "kind": "reference"
+            },
+            {
+              "name": "OBSERVER_TOKEN",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [],
+          "depends_on": [
+            "postgres",
+            "seif-engine"
+          ],
+          "health_paths": [
+            "/api/health",
+            "/api/ready"
+          ],
+          "build": {
+            "member": "langchain-seif",
+            "dockerfile": "runtime/images/langchain-seif/Dockerfile",
+            "source_commit": "671f229afa3e22c3bc59a480cd8959c40772e6cc"
+          },
+          "database": {
+            "name": "langchain",
+            "dsn_env": "LANGCHAIN_SEIF_DATABASE_URL"
+          },
+          "health": {
+            "live": "/api/health",
+            "ready": "/api/ready"
+          }
+        },
+        {
+          "name": "ingress",
+          "role": "http-ingress",
+          "image": {
+            "reference": "nginx:1.27.5-alpine",
+            "pin": {
+              "kind": "commit",
+              "value": "dba7f9778cc5f96432ffff139344686b7f3fd393"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "ingress"
+          ],
+          "ports": [
+            {
+              "container": 80,
+              "exposure": "host",
+              "host": 7330,
+              "bind": "127.0.0.1"
+            }
+          ],
+          "volumes": [],
+          "environment": [],
+          "build_uses": [],
+          "depends_on": [
+            "seif-engine",
+            "seif-log",
+            "langchain-seif"
+          ],
+          "health_paths": [
+            "/nginx-health"
+          ],
+          "health": {
+            "live": "/nginx-health",
+            "ready": "/nginx-health"
+          }
+        },
+        {
+          "name": "workstation",
+          "role": "workstation",
+          "image": {
+            "reference": "registry.example/seif-workstation",
+            "pin": {
+              "kind": "commit",
+              "value": "ec61bac5f4e835d50215e5cb839d5fd056b1043c"
+            }
+          },
+          "placement": "host",
+          "components": [
+            "workstation"
+          ],
+          "ports": [
+            {
+              "container": 5173,
+              "exposure": "host",
+              "host": 5173,
+              "bind": "127.0.0.1"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "volume",
+                "name": "engine-home"
+              },
+              "target": "/data/seif",
+              "access": "read"
+            },
+            {
+              "source": {
+                "kind": "workspace",
+                "name": "plain-b"
+              },
+              "target": "/workspace",
+              "access": "read"
+            }
+          ],
+          "environment": [],
+          "build_uses": [],
+          "health_paths": [
+            "/healthz"
+          ]
+        }
+      ],
+      "orchestration": {
+        "k8s": {
+          "namespace": "plain-b",
+          "k3s_image": "rancher/k3s:v1.35.5-k3s1@sha256:2074403abe1bded11ef3dde09d457e13be8e0b64c218b1c4f8269b4565cfbc65"
+        }
+      }
+    }
+  },
+  "mapping": [
+    {
+      "source_path": "schema",
+      "target_path": "schema"
+    },
+    {
+      "source_path": "project",
+      "target_path": "project.slug"
+    },
+    {
+      "source_path": "workspace_id",
+      "target_path": "workspaces[0].identity.workspace_id"
+    },
+    {
+      "source_path": "pins.file",
+      "target_path": "runtime.source_pins.reference"
+    },
+    {
+      "source_path": "registry",
+      "target_path": "runtime.registry.reference"
+    },
+    {
+      "source_path": "registry_auth.token_env",
+      "target_path": "runtime.credentials[name=SEIF_CONTRACT_PAT]"
+    },
+    {
+      "source_path": "env.file,env.example",
+      "target_path": "runtime.environment_files"
+    },
+    {
+      "source_path": "ingress",
+      "target_path": "runtime.ingress"
+    },
+    {
+      "source_path": "ollama",
+      "target_path": "runtime.models[0]"
+    },
+    {
+      "source_path": "postgres",
+      "target_path": "runtime.databases"
+    },
+    {
+      "source_path": "object_store",
+      "target_path": "runtime.object_storage"
+    },
+    {
+      "source_path": "services",
+      "target_path": "runtime.services"
+    },
+    {
+      "source_path": "machines",
+      "target_path": "runtime.resource_profiles"
+    },
+    {
+      "source_path": "registry_auth.user,purpose",
+      "target_path": "runtime.registry.user and runtime.credentials"
+    },
+    {
+      "source_path": "services[*].member,image_dockerfile",
+      "target_path": "runtime.services[*].build"
+    },
+    {
+      "source_path": "services[*].env,env_refs",
+      "target_path": "runtime.services[*].environment"
+    },
+    {
+      "source_path": "services[*].health",
+      "target_path": "runtime.services[*].health"
+    },
+    {
+      "source_path": "services[*].database,buckets,command,migrate,volumes,depends_on",
+      "target_path": "runtime.services[*]"
+    },
+    {
+      "source_path": "workspace_pins[*].name,git_url,path,pin_commit,pin_policy",
+      "target_path": "runtime.source_pins.members[*]"
+    },
+    {
+      "source_path": "k8s",
+      "target_path": "runtime.orchestration.k8s"
+    },
+    {
+      "source_path": "machines.*.k8s",
+      "target_path": "runtime.resource_profiles.*.k8s"
+    }
+  ]
+}

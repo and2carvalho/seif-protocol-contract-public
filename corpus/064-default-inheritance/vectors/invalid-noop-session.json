@@ -1,0 +1,306 @@
+{
+  "id": "invalid-noop-session",
+  "document": {
+    "schema": "seif.default-inheritance.v1",
+    "defaults_source": {
+      "ref": {
+        "kind": "default-collection",
+        "id": "product/defaults"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:ad4c292e78880187a71e5ac5d7ca1ecd3a4a0987790a6b130a38b3b553bbdbd0",
+      "items": [
+        {
+          "ref": {
+            "kind": "skill",
+            "id": "seif-executor"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-executor"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "classification": "INTERNAL"
+        },
+        {
+          "ref": {
+            "kind": "skill",
+            "id": "seif-hotfix"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-hotfix"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+          "classification": "INTERNAL"
+        },
+        {
+          "ref": {
+            "kind": "skill",
+            "id": "seif-issue-reporting"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-issue-reporting"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "classification": "INTERNAL"
+        },
+        {
+          "ref": {
+            "kind": "skill",
+            "id": "seif-orchestrator"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-orchestrator"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "classification": "INTERNAL"
+        },
+        {
+          "ref": {
+            "kind": "skill",
+            "id": "seif-context-cascade"
+          },
+          "origin": {
+            "system": "seif",
+            "workspace_id": "ws_product",
+            "asset_id": "seif-context-cascade"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "classification": "INTERNAL"
+        }
+      ]
+    },
+    "layers": [
+      {
+        "level": "product",
+        "context_policy": {
+          "ref": {
+            "kind": "context-policy",
+            "id": "product/default-policy"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:ff002f50f721df9b42dbe7c123579714389c2af91700e31c419ff0ac53eacc02"
+        }
+      },
+      {
+        "level": "host",
+        "context_policy": {
+          "ref": {
+            "kind": "context-policy",
+            "id": "host/default-policy"
+          },
+          "version": "1.0.0",
+          "digest": "sha256:ba43fdb03235112cec3a92792f27ae7f07743bc8e76c81d7e49b1b735fd929a0"
+        }
+      },
+      {
+        "level": "workspace",
+        "default_items": [
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-hotfix"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-hotfix"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-issue-reporting"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-issue-reporting"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-orchestrator"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-orchestrator"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-context-cascade"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-context-cascade"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            "classification": "INTERNAL"
+          }
+        ]
+      },
+      {
+        "level": "session",
+        "default_items": [
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-hotfix"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-hotfix"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-issue-reporting"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-issue-reporting"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-orchestrator"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-orchestrator"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-context-cascade"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-context-cascade"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            "classification": "INTERNAL"
+          }
+        ]
+      },
+      {
+        "level": "child",
+        "default_items": [
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-issue-reporting"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-issue-reporting"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-orchestrator"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-orchestrator"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+            "classification": "INTERNAL"
+          },
+          {
+            "ref": {
+              "kind": "skill",
+              "id": "seif-context-cascade"
+            },
+            "origin": {
+              "system": "seif",
+              "workspace_id": "ws_product",
+              "asset_id": "seif-context-cascade"
+            },
+            "version": "1.0.0",
+            "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            "classification": "INTERNAL"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": "R4",
+  "source_registry": [
+    {
+      "ref": {
+        "kind": "default-collection",
+        "id": "product/defaults"
+      },
+      "version": "1.0.0",
+      "file": "sources/defaults.json"
+    },
+    {
+      "ref": {
+        "kind": "context-policy",
+        "id": "product/default-policy"
+      },
+      "version": "1.0.0",
+      "file": "sources/policy-product.json"
+    },
+    {
+      "ref": {
+        "kind": "context-policy",
+        "id": "host/default-policy"
+      },
+      "version": "1.0.0",
+      "file": "sources/policy-host-equal.json"
+    }
+  ]
+}

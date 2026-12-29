@@ -1,0 +1,9 @@
+{
+  "name": "005-unicode-cjk",
+  "description": "CJK characters in frontmatter and body",
+  "input_file": "005-unicode-cjk.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "f212ec63f2a9bb9e827e391676b52d8aba509c822f86e19ac73ea3e8f018c2ca"
+  }
+}

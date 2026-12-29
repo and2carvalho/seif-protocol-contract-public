@@ -1,0 +1,21 @@
+{
+  "description": "Slot 3: Latin + Cyrillic + Greek + Arabic, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "Hello Привет Γεια مرحبا\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "scripts": 4
+    },
+    "workspace_id": "ws_test_fixture_011"
+  },
+  "expected": {
+    "canonical_hash": "164f724b6892935b63658b8f13d5a39f5c8ab99ccb1a9710f32650a352c10b72",
+    "signature": "8fb1d94af230b96c72515cdb01e6ed15363447dc3edcdae8e1de5fac4d428df2cbe6fd20e0ccb042832a3da5d12765568f6ce9e842ffac19cbe55ef414130900",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "011-utf8-mixed-script-internal"
+}

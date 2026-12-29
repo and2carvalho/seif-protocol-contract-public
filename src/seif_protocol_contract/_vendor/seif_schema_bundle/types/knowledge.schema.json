@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/knowledge.schema.json",
+  "title": "SEIF-KNOWLEDGE-v1",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-KNOWLEDGE-v1"
+            },
+            "decay_exempt": {
+              "type": "boolean"
+            }
+          }
+        },
+        "body": {
+          "type": "object",
+          "description": "Structured KnowledgeUnit payload written by the Go product. Structural chunks and prose renderings are derived views.",
+          "required": [
+            "image",
+            "relevance"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "summary": {
+              "type": "string"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "updated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "input_kind": {
+              "type": "string"
+            },
+            "metadata": {
+              "type": "object"
+            },
+            "relevance": {
+              "type": "number"
+            },
+            "image": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Workspace image binding (never Pod-global)."
+            },
+            "pod_id": {
+              "type": "string"
+            },
+            "decay_days": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "original_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "compressed_words": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "compression_ratio": {
+              "type": "number"
+            },
+            "quality_gate": {
+              "type": "object"
+            },
+            "quality_assessment": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "application/json",
+  "x-frontmatter": {
+    "protocol": "SEIF-KNOWLEDGE-v1",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction"
+    ],
+    "extra": {
+      "decay_exempt": {
+        "type": "boolean"
+      }
+    }
+  },
+  "x-body": {
+    "type": "object",
+    "description": "Structured KnowledgeUnit payload written by the Go product. Structural chunks and prose renderings are derived views.",
+    "required": [
+      "image",
+      "relevance"
+    ],
+    "properties": {
+      "source": {
+        "type": "string"
+      },
+      "summary": {
+        "type": "string"
+      },
+      "version": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "updated_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "input_kind": {
+        "type": "string"
+      },
+      "metadata": {
+        "type": "object"
+      },
+      "relevance": {
+        "type": "number"
+      },
+      "image": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Workspace image binding (never Pod-global)."
+      },
+      "pod_id": {
+        "type": "string"
+      },
+      "decay_days": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "original_words": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "compressed_words": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "compression_ratio": {
+        "type": "number"
+      },
+      "quality_gate": {
+        "type": "object"
+      },
+      "quality_assessment": {
+        "type": "object"
+      }
+    }
+  }
+}

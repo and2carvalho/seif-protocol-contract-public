@@ -1,0 +1,83 @@
+{
+  "id": "067-project",
+  "status": "candidate",
+  "contract": "SEIF-PROJECT-v1",
+  "valid": [
+    "valid/default.json",
+    "valid/full.json",
+    "valid/simulation.json",
+    "valid/simulation-unavailable.json",
+    "valid/simulation-unresolved.json",
+    "valid/simulation-member-source.json"
+  ],
+  "compatibility": [
+    "compatibility/seif-runtime-v0-to-v1.json",
+    "compatibility/project-runtime-v1-to-project-v1.json"
+  ],
+  "invalid": "invalid/vectors.json",
+  "performance": [
+    "performance/large-document-200kb.json"
+  ],
+  "coverage": {
+    "k8s_profile": "full-only",
+    "k8s_runtime": "runtime.orchestration.k8s",
+    "machine_k8s": "runtime.resource_profiles.<machine>.k8s",
+    "invalid_vectors": [
+      "k3s-image-without-digest",
+      "k8s-in-default",
+      "k8s-host-port-out-of-range"
+    ],
+    "default_modes": {
+      "modes": [
+        "api",
+        "studio",
+        "workstation"
+      ],
+      "semantic_image_equality": [
+        "default-divergent-image-reference",
+        "default-divergent-image-pin"
+      ],
+      "invalid_vectors": [
+        "default-workstation-host-placement",
+        "default-service-host-bind",
+        "default-service-command-missing",
+        "default-service-command-empty",
+        "default-required-component-missing",
+        "default-service-command-empty-executable"
+      ]
+    },
+    "simulation_profile": {
+      "valid_vectors": [
+        "simulation.json",
+        "simulation-unavailable.json",
+        "simulation-unresolved.json",
+        "simulation-member-source.json"
+      ],
+      "rules": {
+        "S1": "Workspace targets use project workspace keys; sources use the selected SEIF-WORKSPACE-v2 container.name or members[*].name key. The selected marker authorizes member.path, including siblings; source.path remains inside that selected member root.",
+        "S2": "Ingress references a declared service and a listener port declared by that service.",
+        "S3": "Simulation ingress is tailnet-only and remains distinct from Docker host publication and public exposure.",
+        "S4": "An ingress observation is available only with the matching observed listener and healthy health check; failures are unavailable."
+      },
+      "default_rejections": [
+        "workspace_mappings",
+        "ingress"
+      ],
+      "invalid_vectors": [
+        "simulation-undeclared-source-workspace",
+        "simulation-undeclared-target-workspace",
+        "simulation-unsupported-git-metadata-strategy",
+        "simulation-invalid-workspace-access",
+        "simulation-undeclared-ingress-service",
+        "simulation-listener-not-declared-by-service",
+        "simulation-public-ingress",
+        "simulation-available-with-unhealthy-listener",
+        "simulation-project-workspace-key-is-not-registered-source",
+        "simulation-source-path-escapes-selected-member"
+      ],
+      "selected_workspace_fixture": "fixtures/selected-workspace/workspace.seif.json",
+      "source_key_lookup": "selected workspace container.name or members[*].name",
+      "sibling_selected_workspace_fixture": "fixtures/selected-workspace/sibling-workspace.seif.json"
+    }
+  }
+}

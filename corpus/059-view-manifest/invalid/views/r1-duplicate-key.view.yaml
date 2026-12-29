@@ -1,0 +1,22 @@
+schema: seif.view.v1
+id: minimal
+version: 1
+title: Minimal view
+title: Again
+compat:
+  renderer: 1.0.0
+  components: {text: 1.0.0}
+project: {ref: "workspace:ws_example"}
+views:
+  - id: main
+    title: Main
+    layout:
+      columns: 24
+      items:
+        - {panel: hello, col: 0, row: 0, width: 24, height: 2}
+panels:
+  - id: hello
+    component: text
+    version: 1.0.0
+    options:
+      content: A view with one static text panel.

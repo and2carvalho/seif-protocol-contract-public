@@ -1,0 +1,113 @@
+name: artifact schema contract
+
+on:
+  pull_request:
+    paths:
+      - src/seif_protocol_contract/_vendor/**
+      - src/seif_protocol_contract/envelope_v1.py
+      - src/seif_protocol_contract/asset_version_v1.py
+      - corpus/055-asset-version-identity.json
+      - tests/fixtures/envelope_v1_1/**
+      - tests/test_envelope_v1_1.py
+      - tests/test_asset_version_v1.py
+      - docs/schemas/SEIF-TEAM-CHARTER-v1.json
+      - corpus/080-team-charter-v1/**
+      - tests/test_team_charter_v1.py
+      - protocol-spec-v0.md
+      - docs/README.md
+      - tests/test_vendored_schema_bundle.py
+      - pyproject.toml
+      - uv.lock
+      - tests/test_lockfile.py
+      - .github/workflows/schema-contract.yml
+  push:
+    branches: [main]
+    paths:
+      - src/seif_protocol_contract/_vendor/**
+      - src/seif_protocol_contract/envelope_v1.py
+      - src/seif_protocol_contract/asset_version_v1.py
+      - corpus/055-asset-version-identity.json
+      - tests/fixtures/envelope_v1_1/**
+      - tests/test_envelope_v1_1.py
+      - tests/test_asset_version_v1.py
+      - docs/schemas/SEIF-TEAM-CHARTER-v1.json
+      - corpus/080-team-charter-v1/**
+      - tests/test_team_charter_v1.py
+      - protocol-spec-v0.md
+      - docs/README.md
+      - tests/test_vendored_schema_bundle.py
+      - pyproject.toml
+      - uv.lock
+      - tests/test_lockfile.py
+      - .github/workflows/schema-contract.yml
+  repository_dispatch:
+    types: [seif-schema-release]
+
+jobs:
+  verify:
+    if: github.event_name != 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv lock --check
+      - run: python -m pip install '.[dev]'
+      - run: python scripts/verify-vendored-seif-schema.py
+      - run: pytest -q tests/test_vendored_schema_bundle.py tests/test_envelope_v1.py tests/test_envelope_v1_1.py tests/test_asset_version_v1.py tests/test_lockfile.py tests/test_team_charter_v1.py tests/test_spec_meta.py
+
+  update:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: and2carvalho/seif-schema
+          ref: ${{ github.event.client_payload.ref }}
+          token: ${{ secrets.SEIF_SCHEMA_REPO_PAT }}
+          path: .schema-source
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh, verify, and propose pinned bundle
+        run: |
+          set -euo pipefail
+          rsync -a --delete .schema-source/dist/ src/seif_protocol_contract/_vendor/seif_schema_bundle/
+          commit="$(git -C .schema-source rev-parse HEAD)"
+          version="$(jq -r .version .schema-source/dist/bundle-manifest.json)"
+          tree="$(jq -r .tree_sha256 .schema-source/dist/bundle-manifest.json)"
+          jq -n \
+            --arg source_repo https://github.com/and2carvalho/seif-schema \
+            --arg version "$version" \
+            --arg release "v${version}" \
+            --arg commit "$commit" \
+            --arg tree_sha256 "$tree" \
+            '{protocol:"SEIF-SCHEMA-VENDOR-LOCK-v1",source_repo:$source_repo,version:$version,release:$release,commit:$commit,tree_sha256:$tree_sha256,bundle_path:"seif_schema_bundle"}' \
+            > src/seif_protocol_contract/_vendor/seif-schema.lock.json
+          rm -rf .schema-source
+          python -m pip install . pytest
+          python scripts/verify-vendored-seif-schema.py
+          pytest -q tests/test_vendored_schema_bundle.py tests/test_envelope_v1.py tests/test_envelope_v1_1.py tests/test_asset_version_v1.py
+          if [ -z "$(git status --porcelain -- src/seif_protocol_contract/_vendor)" ]; then
+            echo "schema bundle is already current"
+            exit 0
+          fi
+          branch="chore/schema-${version}-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git add src/seif_protocol_contract/_vendor
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+            commit -m "chore(schema): update artifact contract to ${version}"
+          git push -u origin "$branch"
+          gh pr create \
+            --title "chore(schema): update artifact contract to ${version}" \
+            --body "Automated update from and2carvalho/seif-schema@${commit}." \
+            --base main \
+            --head "$branch"
+        env:
+          GH_TOKEN: ${{ github.token }}

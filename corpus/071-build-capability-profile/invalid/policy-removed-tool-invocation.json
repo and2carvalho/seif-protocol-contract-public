@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "schema": "seif.build-capability-profile.v1",
+    "build": {
+      "application_id": "example.echo",
+      "build_id": "echo-1",
+      "version": "1.0.0"
+    },
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "tools": [
+      {
+        "server_id": "seif.context",
+        "name": "context_resolve",
+        "version": "1.0.0",
+        "descriptor_digest": "sha256:a50432ac43277de8e282278d045bf10587de51f29ad3749a36289510a78b7933"
+      }
+    ],
+    "skills": [],
+    "context_sources": [],
+    "digest": "sha256:f84618ca340217b38f67dbdac339b78ffaf82b878c87dbf7e1752e9455ebbfa5"
+  },
+  "host_policy": {
+    "tools": [],
+    "skills": [],
+    "context_sources": []
+  },
+  "authorization": {
+    "tools": [
+      {
+        "server_id": "seif.context",
+        "name": "context_resolve",
+        "version": "1.0.0",
+        "descriptor_digest": "sha256:a50432ac43277de8e282278d045bf10587de51f29ad3749a36289510a78b7933"
+      }
+    ]
+  },
+  "invocation": {
+    "server_id": "seif.context",
+    "name": "context_resolve",
+    "version": "1.0.0",
+    "descriptor_digest": "sha256:a50432ac43277de8e282278d045bf10587de51f29ad3749a36289510a78b7933"
+  }
+}

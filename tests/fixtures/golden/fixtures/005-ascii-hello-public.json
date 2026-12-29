@@ -1,0 +1,19 @@
+{
+  "description": "Slot 2: ASCII hello world, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "hello world\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_005"
+  },
+  "expected": {
+    "canonical_hash": "e5498bc4d914c359f4413bf021d375e3f3235ba08652250550ef2aabba448635",
+    "signature": "ba663efd3919211279884124357564b2179fbe0d2cb7fe32e94f9b35fcb99dd4337b4b5d93ab01a7e64bf5961c2488aefa605baece7263e0639b4a6636fbe006",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "005-ascii-hello-public"
+}

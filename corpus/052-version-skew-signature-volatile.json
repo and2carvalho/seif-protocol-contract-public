@@ -1,0 +1,43 @@
+{
+  "name": "052-version-skew-signature-volatile",
+  "description": "P2-B version-skew: the top-level 'signature' field in a SEIF-EVIDENCE-v1 frame is a volatile key and is NOT included in canonical_hash computation. A verifier receiving a frame from a different signer, or one that re-signs with a different key, must produce the same canonical_hash. This vector documents the canonical_hash for the signed form; verifiers must recompute from Evidence fields only (kind, content_type, content_sha256, classification, workspace_id, metadata).",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "version_skew_content_stable",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "p2b": "version-skew-test",
+      "version_note": "v_skew_001"
+    },
+    "workspace_id": "ws_p2b_skew_001"
+  },
+  "expected": {
+    "canonical_hash": "af801a6f58bf730babd2733818d254abe677fc2f941930715cff62c6b34dd403",
+    "signature": "8dfe69707b421159e159804e7c5d5406708f5ce32db8337c18121f2319c26ebe765b39855f04e8b180460dc95475bc1870854ce17d2d90b43f3acdc093813106",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "version_skew_properties": {
+    "volatile_keys_excluded_from_hash": [
+      "signature",
+      "integrity_hash",
+      "key_fingerprint",
+      "fingerprint",
+      "generated_at",
+      "status",
+      "updated_at",
+      "consumed",
+      "consumed_at",
+      "parked_at"
+    ],
+    "invariant": "canonical_hash computed from Evidence fields only; signature field present in frame does NOT affect canonical_hash; a re-signed frame with different signature but identical Evidence fields must produce the same canonical_hash",
+    "source": "seif-schema/canonicalization.json hash_scope=envelope_frontmatter_plus_body_excluding_volatile; SEIF-EVIDENCE-v1 canonical formula in protocol-spec-v0.md §8.1"
+  },
+  "produced_by": {
+    "implementation": "seif-cli",
+    "revision": "465cf3b",
+    "language": "Go"
+  }
+}

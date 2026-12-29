@@ -1,0 +1,19 @@
+{
+  "protocol": "SEIF-CONTEXT-POLICY-v1",
+  "profile": "guru-verificador",
+  "verbs": {
+    "review": {
+      "expand": true,
+      "layer_limits": {
+        "invariant": 1,
+        "memo": 0
+      },
+      "min_relevance": 0,
+      "budget": 4096,
+      "max_age_seconds": 86400,
+      "required_layers": [
+        "invariant"
+      ]
+    }
+  }
+}

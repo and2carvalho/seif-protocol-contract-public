@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: module + application/yaml, confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "key: value\nnested:\n  k2: v2\n",
+    "content_encoding": "utf-8",
+    "content_type": "application/yaml",
+    "kind": "module",
+    "metadata": {
+      "format": "yaml"
+    },
+    "workspace_id": "ws_test_fixture_042"
+  },
+  "expected": {
+    "canonical_hash": "49ec4d7559caf81b9b01a0c02cb1c7cfa1bd9eb47bd462f6a3c2c9f99a9ff065",
+    "signature": "65823149a5f741d487e7a27084014a416405d20b1fd744b67eb31034d715526aa5b7564fbe885a89a0724bc33de64ace94bc1deab3176c537b3d33bfc368a40f",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "042-round-module-confidential-yaml"
+}

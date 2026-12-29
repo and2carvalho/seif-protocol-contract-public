@@ -1,0 +1,563 @@
+{
+  "schema": "seif.view-source-type.v1",
+  "id": "legal-training-lab.snapshot.v1",
+  "version": "1.0.0",
+  "title": "Read model do laboratório jurídico (cópia alterada)",
+  "description": "Snapshot served by scripts/lab_observability.py of legal-llm-training (GET of the snapshot, loopback, read only). It is derived from JSONL logs, training_status.json, the newest checkpoint metadata and the registries. A stale status is never proof of activity.",
+  "producer": {
+    "name": "legal-training-lab",
+    "adapter": "http-json"
+  },
+  "provenance": {
+    "producer": "legal-training-lab",
+    "source_revision": "03177cbb9517849245a08b13def912ff2e7d676d"
+  },
+  "params": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "response": {
+    "format": "legal-training-lab.snapshot.v1",
+    "schema": {
+      "type": "object",
+      "required": [
+        "schema",
+        "generated_at",
+        "state",
+        "sources",
+        "catalog",
+        "metrics",
+        "timeline"
+      ],
+      "properties": {
+        "schema": {
+          "const": "legal-training-lab.snapshot.v1"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "training_complete",
+            "planned_pause",
+            "failure_observed",
+            "training_progress_observed",
+            "training_started_last_progress_not_fresh",
+            "remote_state_unknown"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{16}$"
+        },
+        "step_observed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "horizon": {
+          "type": "integer"
+        },
+        "pause_at": {
+          "type": "integer"
+        },
+        "run_config": {
+          "type": "object"
+        },
+        "last_checkpoint_saved_event": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "latest_checkpoint_metadata": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "last_event": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "event": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "time": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "step": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "training_status": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "global_step": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "updated_at": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "stale": {
+              "type": "boolean"
+            }
+          }
+        },
+        "observer_connection_lost": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "hardware": {
+          "type": "object",
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "unknown",
+                "observed"
+              ]
+            }
+          }
+        },
+        "colab_observation": {
+          "type": "object"
+        },
+        "estimate": {
+          "type": "object",
+          "required": [
+            "state"
+          ],
+          "properties": {
+            "state": {
+              "enum": [
+                "insufficient_samples",
+                "estimate_only"
+              ]
+            },
+            "time_to_pause_seconds": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "sources": {
+          "type": "object"
+        },
+        "diagnostics": {
+          "type": [
+            "object",
+            "array"
+          ]
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "segment_id",
+              "step"
+            ],
+            "properties": {
+              "segment_id": {
+                "type": "string"
+              },
+              "step": {
+                "type": "integer"
+              },
+              "time": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "training_loss": {
+                "type": "number"
+              },
+              "evaluation_loss": {
+                "type": "number"
+              },
+              "grad_norm": {
+                "type": "number"
+              },
+              "learning_rate": {
+                "type": "number"
+              },
+              "epoch": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "time": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "event": {
+                "enum": [
+                  "start",
+                  "train_begin",
+                  "metrics",
+                  "checkpoint",
+                  "planned_pause",
+                  "paused_planned",
+                  "failed",
+                  "complete",
+                  "evaluation_complete"
+                ]
+              },
+              "step": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "checkpoint_valid": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "catalog": {
+          "type": "object",
+          "properties": {
+            "identity": {
+              "type": "object"
+            },
+            "dataset": {
+              "type": "object"
+            },
+            "benchmark_results": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "cases": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "state": {
+                    "enum": [
+                      "measured_synthetic",
+                      "measured_development"
+                    ]
+                  }
+                }
+              }
+            },
+            "experiments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "review_pending": {
+              "type": "object"
+            },
+            "dataset_preparation": {
+              "type": "object",
+              "required": [
+                "state"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "candidate_review_only",
+                    "not_materialized"
+                  ]
+                }
+              }
+            },
+            "release_evidence": {
+              "type": "object"
+            },
+            "integration": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "const": "synthetic_disposable_release"
+                }
+              }
+            },
+            "spatial_contract": {
+              "type": "object"
+            },
+            "sources": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "training-state": {
+      "shape": "record",
+      "title": "Estado derivado do treino",
+      "fields": {
+        "status": "state",
+        "time": "generated_at"
+      },
+      "epistemic": {
+        "default": "DERIVED"
+      }
+    },
+    "training-progress": {
+      "shape": "record",
+      "title": "Passo observado e horizonte",
+      "fields": {
+        "value": "step_observed",
+        "max": "horizon"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      },
+      "freshness": {
+        "observed_at": {
+          "from": "response",
+          "field": "last_event.time"
+        },
+        "max_age_seconds": 900
+      }
+    },
+    "training-status-file": {
+      "shape": "record",
+      "path": "training_status",
+      "fields": {
+        "status": "value",
+        "time": "updated_at"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      },
+      "freshness": {
+        "observed_at": {
+          "from": "response",
+          "field": "training_status.updated_at"
+        },
+        "max_age_seconds": 300
+      }
+    },
+    "metrics": {
+      "shape": "series",
+      "path": "metrics",
+      "fields": {
+        "time": "time",
+        "id": "step"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "timeline": {
+      "shape": "events",
+      "path": "timeline",
+      "fields": {
+        "time": "time",
+        "kind": "event",
+        "label": "event"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "checkpoint": {
+      "shape": "record",
+      "path": "latest_checkpoint_metadata",
+      "fields": {
+        "value": "global_step",
+        "max": "max_steps",
+        "time": "source_mtime"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "hardware": {
+      "shape": "record",
+      "path": "hardware",
+      "fields": {
+        "status": "state",
+        "label": "gpu",
+        "time": "observed_at"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "estimate": {
+      "shape": "record",
+      "path": "estimate",
+      "fields": {
+        "value": "time_to_pause_seconds",
+        "status": "state"
+      },
+      "epistemic": {
+        "default": "DERIVED"
+      }
+    },
+    "dataset": {
+      "shape": "record",
+      "path": "catalog.dataset",
+      "fields": {
+        "id": "id",
+        "label": "name"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "dataset-preparation": {
+      "shape": "record",
+      "path": "catalog.dataset_preparation",
+      "fields": {
+        "status": "state"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "review-pending": {
+      "shape": "record",
+      "path": "catalog.review_pending",
+      "fields": {
+        "id": "packet_id",
+        "status": "state",
+        "value": "cases"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "benchmark-results": {
+      "shape": "table",
+      "path": "catalog.benchmark_results",
+      "fields": {
+        "id": "id",
+        "status": "state",
+        "value": "cases"
+      },
+      "epistemic": {
+        "default": "OBSERVED"
+      }
+    },
+    "experiments": {
+      "shape": "table",
+      "path": "catalog.experiments",
+      "fields": {
+        "id": "id",
+        "status": "state"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "release-evidence": {
+      "shape": "record",
+      "path": "catalog.release_evidence",
+      "fields": {
+        "id": "release_digest",
+        "status": "scientific_validity"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    },
+    "integration": {
+      "shape": "record",
+      "path": "catalog.integration",
+      "fields": {
+        "status": "state"
+      },
+      "epistemic": {
+        "default": "KNOWN"
+      }
+    }
+  },
+  "freshness": {
+    "observed_at": {
+      "from": "response",
+      "field": "generated_at"
+    },
+    "max_age_seconds": 300
+  },
+  "operations": [
+    {
+      "id": "training.pause",
+      "label": "Pausar treino",
+      "effect": "read",
+      "description": "Reclassified as read by a second definition of the same id."
+    },
+    {
+      "id": "training.continue",
+      "label": "Continuar treino",
+      "effect": "write_remote",
+      "description": "The lab has no write surface. Declared so that a view shows it unavailable."
+    },
+    {
+      "id": "experiment.create",
+      "label": "Criar experimento",
+      "effect": "write_local",
+      "description": "The branch matrix is plan only. Declared so that a view shows it unavailable."
+    }
+  ]
+}

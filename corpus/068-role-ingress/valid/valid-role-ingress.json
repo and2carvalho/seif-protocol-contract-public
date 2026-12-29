@@ -1,0 +1,26 @@
+{
+  "schema": "seif.role-ingress.v1",
+  "cycle": "c17-fase10-integrated-editor",
+  "orchestrators": [
+    "dyan",
+    "dyan-2"
+  ],
+  "rules": "Read governed skills as files when the client does not deliver an envelope at launch.",
+  "roles": [
+    {
+      "id": "executor",
+      "client": "codex",
+      "executor_id_prefix": "kerwal",
+      "context_profile": "executor",
+      "skills": [
+        "seif-executor",
+        "seif-context-cascade",
+        "seif-issue-reporting"
+      ],
+      "onboarding": "plans/ecossistema/briefs/c17-onboard-executor.md",
+      "measure": [],
+      "presentation": "@{orchestrators} @guru {executor_id} (executor) pronto",
+      "wait_for": "espere um brief do orquestrador da sua faixa"
+    }
+  ]
+}

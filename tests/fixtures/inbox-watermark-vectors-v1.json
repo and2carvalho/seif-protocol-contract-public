@@ -1,0 +1,28 @@
+{
+  "schema": "seif.inbox-watermark-vectors.v1",
+  "formula": "lower_hex(sha256(utf8(sender_identity) || base64_decode(envelope_seif) || utf8(sent_at)))",
+  "sent_at_format": "YYYY-MM-DDTHH:MM:SS.mmmZ",
+  "vectors": [
+    {
+      "name": "padded_base64",
+      "sender_identity": "agent:alpha",
+      "envelope_seif": "aGVsbG8=",
+      "sent_at": "2026-12-29T02:10:00.000Z",
+      "watermark_hash": "61a74a22a2440ed203defd1ce4b9be8bd5b8e5c6c86b306d025fa33dd921593b"
+    },
+    {
+      "name": "no_padding_needed_multiple_of_3",
+      "sender_identity": "ws_sender/node-1",
+      "envelope_seif": "YWJjMTIz",
+      "sent_at": "2026-12-29T02:10:00.123Z",
+      "watermark_hash": "af62f5c9e0f31339a0b204e3d2ee950355d6ac18460fc5100d5ebfe9e2fd2f08"
+    },
+    {
+      "name": "non_ascii_bytes",
+      "sender_identity": "agente:curador",
+      "envelope_seif": "AP/Dp+Kckw==",
+      "sent_at": "2026-12-29T02:10:59.999Z",
+      "watermark_hash": "befd606f62d1e3cfb70d16bdd442a70e1e19b1a1d10ee60e16129ee03ba84364"
+    }
+  ]
+}

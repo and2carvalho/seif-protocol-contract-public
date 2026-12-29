@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/envelope.schema.json",
+  "title": "SEIF-ENVELOPE-v1.1",
+  "description": "The universal container for every first-class SEIF artifact: YAML frontmatter (routing/provenance/identity + volatile state) + a body whose encoding is declared by content_type. Replaces the ≥4 divergent physical shapes with one contract.",
+  "type": "object",
+  "required": [
+    "frontmatter",
+    "body"
+  ],
+  "properties": {
+    "frontmatter": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "classification",
+        "instruction"
+      ],
+      "properties": {
+        "protocol": {
+          "type": "string",
+          "description": "Type discriminator, e.g. SEIF-CYCLE-v1. Selects the per-type schema in registry.json.",
+          "pattern": "^SEIF-[A-Z0-9-]+-v[0-9]+$"
+        },
+        "content_type": {
+          "type": "string",
+          "description": "Declares the body encoding. NEW in v1.1. Absent → application/json (backward compatible with v1 artifacts).",
+          "enum": [
+            "application/json",
+            "text/markdown"
+          ],
+          "default": "application/json"
+        },
+        "classification": {
+          "type": "string",
+          "enum": [
+            "PUBLIC",
+            "INTERNAL",
+            "CONFIDENTIAL"
+          ]
+        },
+        "instruction": {
+          "type": "string",
+          "description": "Human/agent-readable orientation line: what this artifact is and how to read it."
+        },
+        "module_id": {
+          "type": "string",
+          "description": "Routing id (lifted from body if present)."
+        },
+        "cycle_id": {
+          "type": "string",
+          "description": "Routing id binding the artifact to a cycle."
+        },
+        "cycle_ref": {
+          "type": "string",
+          "description": "Explicit reference to the OPEN cycle that created this artifact."
+        },
+        "cycle_ref_status": {
+          "type": "string",
+          "enum": [
+            "LINKED",
+            "NO_ACTIVE_CYCLE",
+            "INVALID_POINTER"
+          ],
+          "description": "Result of resolving the active cycle pointer when this artifact was created."
+        },
+        "pending_id": {
+          "type": "string",
+          "description": "Reserved routing key (stable canonical position; no live producer/consumer)."
+        },
+        "decay_exempt": {
+          "type": "boolean",
+          "description": "Exempt from relevance decay (A13)."
+        },
+        "status": {
+          "type": "string",
+          "description": "VOLATILE lifecycle state. Authoritative here — never in filename/sidecar/graph. Excluded from the canonical identity hash."
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "VOLATILE. Excluded from hash."
+        },
+        "consumed": {
+          "type": "boolean",
+          "description": "VOLATILE (seeds/pending). Excluded from hash. Sidecar is a derived mirror."
+        },
+        "consumed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "VOLATILE. Excluded from hash."
+        },
+        "generated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "VOLATILE. Excluded from hash."
+        },
+        "integrity_hash": {
+          "type": "string",
+          "description": "VOLATILE. Excluded from hash (it IS a function of the hash)."
+        },
+        "key_fingerprint": {
+          "type": "string",
+          "description": "VOLATILE. Excluded from hash."
+        },
+        "signature": {
+          "type": "string",
+          "description": "VOLATILE. Ed25519 over the canonical bytes. Excluded from hash."
+        },
+        "fingerprint": {
+          "type": "string",
+          "description": "VOLATILE. Excluded from hash."
+        }
+      }
+    },
+    "body": {
+      "description": "Semantic payload. JSON object when content_type=application/json; raw markdown string when content_type=text/markdown."
+    }
+  },
+  "x-frontmatter-order": [
+    "protocol",
+    "content_type",
+    "module_id",
+    "cycle_id",
+    "pending_id",
+    "classification",
+    "decay_exempt",
+    "instruction",
+    "status",
+    "updated_at",
+    "consumed",
+    "consumed_at",
+    "consumed_in_cycle",
+    "quarantine_reason",
+    "quarantined_at",
+    "superseded_by",
+    "parked_at",
+    "generated_at",
+    "integrity_hash",
+    "key_fingerprint",
+    "signature",
+    "fingerprint"
+  ],
+  "x-required-frontmatter": [
+    "protocol",
+    "classification",
+    "instruction"
+  ],
+  "x-volatile-keys": [
+    "integrity_hash",
+    "key_fingerprint",
+    "signature",
+    "fingerprint",
+    "generated_at",
+    "status",
+    "updated_at",
+    "consumed",
+    "consumed_at",
+    "consumed_in_cycle",
+    "quarantine_reason",
+    "quarantined_at",
+    "superseded_by",
+    "parked_at"
+  ],
+  "x-routing-body-keys": [
+    "_instruction",
+    "protocol",
+    "content_type",
+    "module_id",
+    "cycle_id",
+    "pending_id",
+    "classification",
+    "decay_exempt",
+    "schema",
+    "status",
+    "updated_at",
+    "consumed",
+    "consumed_at",
+    "parked_at",
+    "integrity_hash",
+    "key_fingerprint",
+    "signature",
+    "fingerprint"
+  ],
+  "x-canonical-hash-scope": "envelope_frontmatter_plus_body_excluding_volatile",
+  "x-compat-note": "v1.1 adds content_type + the volatile keys consumed/consumed_at. When content_type is absent a reader MUST assume application/json, so every pre-existing v1 JSON artifact hashes identically. Only NEW markdown-bodied artifacts (memo/memory/knowledge migrated into .seif envelopes) and the re-versioned seed (v3) get fresh canonical hashes — acceptable because there are no external clients yet."
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Slot 4: ANSI escape sequence bytes, confidential, base64",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "G1szMW1SRUQbWzBtIG5vcm1hbA==",
+    "content_encoding": "base64",
+    "content_type": "application/octet-stream",
+    "kind": "diff",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_015"
+  },
+  "expected": {
+    "canonical_hash": "07040e19cc00be46774fe93263f705d2c6ab5a8b2cfe0908c610177a64469fa4",
+    "signature": "7e24c39d275c86419925c39705b345af9bf944b77954ed0453aed79f0db96b3948be9489a07adf02fa57ab72babce254c094a13636a43af9e4c59913d5acaa0a",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "015-control-bytes-ansi-escape-confidential"
+}

@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "path": ".seif/modules/decision-001.seif",
+      "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "size": 128,
+      "classification": "INTERNAL"
+    }
+  ],
+  "base_manifest_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "removed_paths": [
+    ".seif/modules/old-note.seif"
+  ],
+  "nucleus": {
+    "parent": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  }
+}

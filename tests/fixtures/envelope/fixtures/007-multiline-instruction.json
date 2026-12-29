@@ -1,0 +1,9 @@
+{
+  "name": "007-multiline-instruction",
+  "description": "Multiline instruction emitted as YAML block literal (|)",
+  "input_file": "007-multiline-instruction.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "27a2faf00d5798a7aed3a1e056079737f99723bc65638a319ca8e68232cac5ee"
+  }
+}

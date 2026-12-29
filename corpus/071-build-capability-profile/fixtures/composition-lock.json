@@ -1,0 +1,17 @@
+{
+  "schema": "seif.runtime.source-composition-lock.v1",
+  "members": {
+    "seif-infra": {
+      "git_url": "https://example.invalid/seif-infra.git",
+      "pin_commit": "0000000000000000000000000000000000000000"
+    },
+    "seif-cli": {
+      "git_url": "https://example.invalid/seif-cli.git",
+      "pin_commit": "1111111111111111111111111111111111111111"
+    },
+    "langchain-seif": {
+      "git_url": "https://example.invalid/langchain-seif.git",
+      "pin_commit": "2222222222222222222222222222222222222222"
+    }
+  }
+}

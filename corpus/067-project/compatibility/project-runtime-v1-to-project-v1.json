@@ -1,0 +1,414 @@
+{
+  "id": "project-runtime-v1-to-project-v1",
+  "source_format": "seif.project-runtime.v1",
+  "source": {
+    "schema": "seif.project-runtime.v1",
+    "project": {
+      "name": "Editor Runtime Monitor",
+      "slug": "editor-runtime-project",
+      "owner": "and2carvalho",
+      "purpose": "Isolated SEIF runtime that observes declared workspace stores without sharing a host daemon or store."
+    },
+    "build": {
+      "image": "editor-runtime-project:local",
+      "context": ".",
+      "dockerfile": "containers/runtime/Dockerfile",
+      "inputs": [
+        {
+          "name": "seif-cli",
+          "path": "vendor/seif-cli",
+          "role": "runtime-cli-and-workstation"
+        },
+        {
+          "name": "langchain-seif",
+          "path": "vendor/langchain-seif",
+          "role": "studio-and-agent-api"
+        },
+        {
+          "name": "project-config",
+          "path": "project.json",
+          "role": "workspace-registry-and-build-contract"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "ref": "${SEIF_RUNTIME_IMAGE:-editor-runtime-project:local}"
+        },
+        {
+          "name": "studio",
+          "url": "http://127.0.0.1:${SEIF_STUDIO_PORT:-5181}"
+        },
+        {
+          "name": "workstation",
+          "url": "http://127.0.0.1:${SEIF_WORKSTATION_PORT:-5173}/open"
+        },
+        {
+          "name": "monitor-api",
+          "url": "http://127.0.0.1:${SEIF_MONITOR_PORT:-8280}/api/workspaces"
+        }
+      ]
+    },
+    "runtime": {
+      "home": "/data/seif-home",
+      "state": "/data",
+      "network": "project-private",
+      "host_daemon": false,
+      "host_workspace_mounts": false,
+      "sync": {
+        "source_workspace_command": "seif sync --apply --push",
+        "observer_command": "seif clone on first materialization; seif pull thereafter",
+        "source_of_truth": "declared-workspace-engine-store",
+        "observes_unsynced_local_files": false,
+        "interval_seconds_env": "SEIF_SYNC_INTERVAL_SECONDS",
+        "engine_url_env": "SEIF_ENGINE_URL",
+        "engine_token_env": "SEIF_ENGINE_TOKEN"
+      }
+    },
+    "workspaces": [
+      {
+        "key": "supervisor",
+        "title": "Runtime Monitor",
+        "identity": "generated-on-first-start",
+        "root": "/runtime/workspaces/supervisor",
+        "store_volume": "supervisor_store",
+        "store_owner": "this-runtime",
+        "access": "read-write",
+        "room": {
+          "enabled": true,
+          "scope": "workspace-only"
+        },
+        "context": {
+          "scope": "workspace-only",
+          "profile": "supervisor"
+        }
+      },
+      {
+        "key": "editor-default-project",
+        "title": "Editor Default Project",
+        "identity": "ws_5dfd1d0fe040910d",
+        "identity_env": "SEIF_EDITOR_WORKSPACE_ID",
+        "root": "/runtime/workspaces/editor-default-project",
+        "root_env": "SEIF_EDITOR_WORKSPACE_PATH",
+        "store_volume": "editor_default_store",
+        "store_owner": "declared-engine-workspace",
+        "sync": "clone-pull",
+        "access": "read-only-to-agents",
+        "room": {
+          "enabled": true,
+          "scope": "workspace-only"
+        },
+        "context": {
+          "scope": "workspace-only",
+          "profile": "editor-default-project"
+        }
+      }
+    ],
+    "monitor": {
+      "targets": [
+        "editor-default-project"
+      ],
+      "measure": [
+        "source_revision",
+        "cycle_count",
+        "evidence_count",
+        "invariant_count",
+        "memory_count"
+      ],
+      "publish_to": "supervisor.room",
+      "room_transcripts_cross_workspace": false,
+      "interval_seconds_env": "SEIF_MONITOR_INTERVAL_SECONDS"
+    }
+  },
+  "converted": {
+    "schema": "SEIF-PROJECT-v1",
+    "profile": "default",
+    "project": {
+      "name": "Editor Runtime Monitor",
+      "slug": "editor-runtime-project",
+      "owner": "and2carvalho",
+      "purpose": "Isolated SEIF runtime that observes declared workspace stores without sharing a host daemon or store."
+    },
+    "workspaces": [
+      {
+        "key": "supervisor",
+        "title": "Runtime Monitor",
+        "role": "runtime-supervisor",
+        "identity": {
+          "generate_on_first_start": true
+        },
+        "store": {
+          "kind": "volume",
+          "volume": "supervisor_store"
+        },
+        "access": "read-write",
+        "room": {
+          "enabled": true,
+          "scope": "workspace-only"
+        },
+        "context": {
+          "scope": "workspace-only",
+          "profile": "supervisor"
+        },
+        "root": "/runtime/workspaces/supervisor",
+        "store_owner": "this-runtime"
+      },
+      {
+        "key": "editor-default-project",
+        "title": "Editor Default Project",
+        "role": "observed-workspace",
+        "identity": {
+          "workspace_id": "ws_5dfd1d0fe040910d"
+        },
+        "store": {
+          "kind": "clone-pull",
+          "source_workspace_id": "ws_5dfd1d0fe040910d",
+          "engine_url_env": "SEIF_ENGINE_URL",
+          "engine_token_env": "SEIF_ENGINE_TOKEN"
+        },
+        "access": "read",
+        "room": {
+          "enabled": true,
+          "scope": "workspace-only"
+        },
+        "context": {
+          "scope": "workspace-only",
+          "profile": "editor-default-project"
+        },
+        "root": "/runtime/workspaces/editor-default-project",
+        "store_owner": "declared-engine-workspace",
+        "identity_env": "SEIF_EDITOR_WORKSPACE_ID",
+        "root_env": "SEIF_EDITOR_WORKSPACE_PATH"
+      }
+    ],
+    "runtime": {
+      "network": {
+        "mode": "private"
+      },
+      "storage": {
+        "home": "/data/seif-home",
+        "state": "/data",
+        "host_daemon": false,
+        "host_workspace_mounts": false
+      },
+      "sync": {
+        "source_workspace_command": "seif sync --apply --push",
+        "observer_command": "seif clone on first materialization; seif pull thereafter",
+        "source_of_truth": "declared-workspace-engine-store",
+        "observes_unsynced_local_files": false,
+        "interval_env": "SEIF_SYNC_INTERVAL_SECONDS",
+        "engine_url_env": "SEIF_ENGINE_URL",
+        "engine_token_env": "SEIF_ENGINE_TOKEN"
+      },
+      "credentials": [
+        {
+          "name": "SEIF_ENGINE_TOKEN",
+          "purpose": "Clone and pull the declared Engine workspace store.",
+          "scope": "runtime",
+          "optional": true,
+          "inputs": [
+            "process-environment",
+            "local-dotenv"
+          ]
+        }
+      ],
+      "services": [
+        {
+          "name": "project-runtime",
+          "role": "isolated-multi-workspace-runtime",
+          "image": {
+            "reference": "editor-runtime-project:local",
+            "pin": {
+              "kind": "commit",
+              "value": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+            }
+          },
+          "placement": "container",
+          "components": [
+            "cli",
+            "daemon",
+            "workstation",
+            "studio",
+            "langchain-seif-api",
+            "monitor"
+          ],
+          "ports": [
+            {
+              "container": 5173,
+              "exposure": "host",
+              "host": 5173,
+              "bind": "127.0.0.1"
+            },
+            {
+              "container": 5180,
+              "exposure": "host",
+              "host": 5181,
+              "bind": "127.0.0.1"
+            },
+            {
+              "container": 8000,
+              "exposure": "host",
+              "host": 8001,
+              "bind": "127.0.0.1"
+            },
+            {
+              "container": 8280,
+              "exposure": "host",
+              "host": 8280,
+              "bind": "127.0.0.1"
+            }
+          ],
+          "volumes": [
+            {
+              "source": {
+                "kind": "volume",
+                "name": "runtime_home"
+              },
+              "target": "/data",
+              "access": "read-write"
+            },
+            {
+              "source": {
+                "kind": "volume",
+                "name": "supervisor_store"
+              },
+              "target": "/runtime/workspaces/supervisor",
+              "access": "read-write"
+            },
+            {
+              "source": {
+                "kind": "volume",
+                "name": "editor_default_store"
+              },
+              "target": "/runtime/workspaces/editor-default-project",
+              "access": "read"
+            }
+          ],
+          "environment": [
+            {
+              "name": "SEIF_ENGINE_URL",
+              "kind": "reference"
+            },
+            {
+              "name": "SEIF_ENGINE_TOKEN",
+              "kind": "reference"
+            }
+          ],
+          "build_uses": [],
+          "build": {
+            "context": ".",
+            "dockerfile": "containers/runtime/Dockerfile",
+            "inputs": [
+              {
+                "name": "seif-cli",
+                "path": "vendor/seif-cli",
+                "role": "runtime-cli-and-workstation",
+                "source_commit": "afd770023f2f0de9d224ee8ff6f17fd13ce3fa8c"
+              },
+              {
+                "name": "langchain-seif",
+                "path": "vendor/langchain-seif",
+                "role": "studio-and-agent-api",
+                "source_commit": "967a0be1d461ab7b90e77e5ff7c199b4905787c7"
+              },
+              {
+                "name": "project-config",
+                "path": "project.json",
+                "role": "workspace-registry-and-build-contract",
+                "source_commit": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+              }
+            ],
+            "outputs": [
+              {
+                "name": "image",
+                "ref": "${SEIF_RUNTIME_IMAGE:-editor-runtime-project:local}"
+              },
+              {
+                "name": "studio",
+                "url": "http://127.0.0.1:${SEIF_STUDIO_PORT:-5181}"
+              },
+              {
+                "name": "workstation",
+                "url": "http://127.0.0.1:${SEIF_WORKSTATION_PORT:-5173}/open"
+              },
+              {
+                "name": "monitor-api",
+                "url": "http://127.0.0.1:${SEIF_MONITOR_PORT:-8280}/api/workspaces"
+              }
+            ],
+            "source_commit": "0d9c70e1a5208fcd0cb6a860a6eda67821237438"
+          },
+          "command": [
+            "seifrt",
+            "api"
+          ]
+        }
+      ],
+      "monitor": {
+        "targets": [
+          "editor-default-project"
+        ],
+        "measure": [
+          "source_revision",
+          "cycle_count",
+          "evidence_count",
+          "invariant_count",
+          "memory_count"
+        ],
+        "publish_to": "supervisor.room",
+        "room_transcripts_cross_workspace": false,
+        "interval_env": "SEIF_MONITOR_INTERVAL_SECONDS"
+      }
+    }
+  },
+  "mapping": [
+    {
+      "source_path": "schema",
+      "target_path": "schema"
+    },
+    {
+      "source_path": "project",
+      "target_path": "project"
+    },
+    {
+      "source_path": "workspaces[*].key,title,identity,store_volume,store_owner,sync,access,room,context",
+      "target_path": "workspaces[*]"
+    },
+    {
+      "source_path": "runtime.home,state,host_daemon,host_workspace_mounts",
+      "target_path": "runtime.storage"
+    },
+    {
+      "source_path": "runtime.network",
+      "target_path": "runtime.network.mode (project-private normalized to private)"
+    },
+    {
+      "source_path": "runtime.sync",
+      "target_path": "runtime.sync"
+    },
+    {
+      "source_path": "build.image,context,dockerfile,inputs,outputs",
+      "target_path": "runtime.services[project-runtime]"
+    },
+    {
+      "source_path": "monitor",
+      "target_path": "runtime.monitor"
+    },
+    {
+      "source_path": "workspaces[*].identity",
+      "target_path": "workspaces[*].identity"
+    },
+    {
+      "source_path": "build.context,dockerfile,inputs,outputs",
+      "target_path": "runtime.services[project-runtime].build"
+    },
+    {
+      "source_path": "runtime.sync.source_workspace_command,observer_command,source_of_truth,observes_unsynced_local_files,interval_seconds_env,engine_url_env,engine_token_env",
+      "target_path": "runtime.sync"
+    },
+    {
+      "source_path": "workspaces[*].identity_env,root,root_env,store_owner",
+      "target_path": "workspaces[*]"
+    }
+  ]
+}

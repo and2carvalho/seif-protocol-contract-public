@@ -1,0 +1,1 @@
+{"profile":"observation-evidence/v1","version":1,"vectors":"vectors.json","sha256":"a096a02deff705eb68ceea56690d80914f8dc776b01f384134dfbd8ce0ff7895","supported_directionality":["Go->Python","Python->Go","Log reader/validator"],"outcomes":{"valid":3,"invalid":4,"canonical":1}}

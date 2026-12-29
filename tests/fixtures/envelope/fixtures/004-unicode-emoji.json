@@ -1,0 +1,9 @@
+{
+  "name": "004-unicode-emoji",
+  "description": "Multi-byte UTF-8 emoji in instruction and body",
+  "input_file": "004-unicode-emoji.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "e9d809e937fc08717f4246d0764511377c0582376e2d0f54766bfff3725ad384"
+  }
+}

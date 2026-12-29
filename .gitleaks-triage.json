@@ -1,0 +1,317 @@
+{
+  "schema": "c20.gitleaks-triage.v1",
+  "findings": [
+    {
+      "fingerprint": "corpus/051-observation-evidence-v1-profile.json:generic-api-key:24",
+      "path": "corpus/051-observation-evidence-v1-profile.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "corpus/052-version-skew-signature-volatile.json:generic-api-key:20",
+      "path": "corpus/052-version-skew-signature-volatile.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/001-empty-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/001-empty-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/004-empty-public-file.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/004-empty-public-file.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/005-ascii-hello-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/005-ascii-hello-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/003-empty-public-commit.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/003-empty-public-commit.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/010-utf8-cjk-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/010-utf8-cjk-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/016-control-bytes-binary-blob-confidential.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/016-control-bytes-binary-blob-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/007-ascii-module-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/007-ascii-module-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/024-json-null-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/024-json-null-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/023-json-empty-object-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/023-json-empty-object-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/027-empty-metadata-public-commit.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/027-empty-metadata-public-commit.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/028-empty-metadata-public-evidence-frame.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/028-empty-metadata-public-evidence-frame.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/026-empty-metadata-public-file.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/026-empty-metadata-public-file.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/034-numeric-large-integer-confidential.json:generic-api-key:19",
+      "path": "tests/fixtures/golden/fixtures/034-numeric-large-integer-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/029-nested-metadata-3-levels-internal.json:generic-api-key:25",
+      "path": "tests/fixtures/golden/fixtures/029-nested-metadata-3-levels-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/033-numeric-zero-and-negative-zero-confidential.json:generic-api-key:19",
+      "path": "tests/fixtures/golden/fixtures/033-numeric-zero-and-negative-zero-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/036-numeric-floats-confidential.json:generic-api-key:21",
+      "path": "tests/fixtures/golden/fixtures/036-numeric-floats-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/025-empty-metadata-public-diff.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/025-empty-metadata-public-diff.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/037-unicode-metadata-cjk-keys-public.json:generic-api-key:19",
+      "path": "tests/fixtures/golden/fixtures/037-unicode-metadata-cjk-keys-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/032-nested-metadata-mixed-keys-internal.json:generic-api-key:33",
+      "path": "tests/fixtures/golden/fixtures/032-nested-metadata-mixed-keys-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/038-unicode-metadata-emoji-values-public.json:generic-api-key:19",
+      "path": "tests/fixtures/golden/fixtures/038-unicode-metadata-emoji-values-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/043-round-file-public-xml.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/043-round-file-public-xml.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/042-round-module-confidential-yaml.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/042-round-module-confidential-yaml.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/044-round-diff-confidential-go.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/044-round-diff-confidential-go.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/046-round-commit-public-empty-meta.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/046-round-commit-public-empty-meta.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/047-round-file-internal-html.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/047-round-file-internal-html.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/035-numeric-negative-integers-confidential.json:generic-api-key:20",
+      "path": "tests/fixtures/golden/fixtures/035-numeric-negative-integers-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/041-round-commit-internal-md.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/041-round-commit-internal-md.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/048-round-module-public-toml.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/048-round-module-public-toml.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/045-round-evidence-frame-public-csv.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/045-round-evidence-frame-public-csv.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/021-json-flat-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/021-json-flat-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/013-control-bytes-confidential.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/013-control-bytes-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/009-utf8-emoji-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/009-utf8-emoji-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/014-control-bytes-with-null-confidential.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/014-control-bytes-with-null-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/015-control-bytes-ansi-escape-confidential.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/015-control-bytes-ansi-escape-confidential.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/039-unicode-metadata-mixed-scripts-public.json:generic-api-key:20",
+      "path": "tests/fixtures/golden/fixtures/039-unicode-metadata-mixed-scripts-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/022-json-array-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/022-json-array-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/030-nested-metadata-5-levels-internal.json:generic-api-key:26",
+      "path": "tests/fixtures/golden/fixtures/030-nested-metadata-5-levels-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/008-ascii-single-char-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/008-ascii-single-char-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/011-utf8-mixed-script-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/011-utf8-mixed-script-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/031-nested-metadata-with-arrays-internal.json:generic-api-key:39",
+      "path": "tests/fixtures/golden/fixtures/031-nested-metadata-with-arrays-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/006-ascii-diff-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/006-ascii-diff-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/040-unicode-metadata-nfc-stable-public.json:generic-api-key:20",
+      "path": "tests/fixtures/golden/fixtures/040-unicode-metadata-nfc-stable-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/002-empty-public-evidence-frame.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/002-empty-public-evidence-frame.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/012-utf8-accents-internal.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/012-utf8-accents-internal.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/050-round-diff-internal-jsonl.json:generic-api-key:18",
+      "path": "tests/fixtures/golden/fixtures/050-round-diff-internal-jsonl.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/049-round-evidence-frame-confidential-large-meta.json:generic-api-key:37",
+      "path": "tests/fixtures/golden/fixtures/049-round-evidence-frame-confidential-large-meta.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/017-large-blob-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/017-large-blob-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/020-large-blob-1mib-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/020-large-blob-1mib-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/018-large-blob-512kib-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/018-large-blob-512kib-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    },
+    {
+      "fingerprint": "tests/fixtures/golden/fixtures/019-large-blob-base64-public.json:generic-api-key:16",
+      "path": "tests/fixtures/golden/fixtures/019-large-blob-base64-public.json",
+      "rule": "generic-api-key",
+      "reason": "Synthetic public test fixture triaged by singularity in c20 REQ-17"
+    }
+  ]
+}

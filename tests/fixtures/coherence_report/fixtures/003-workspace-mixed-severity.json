@@ -1,0 +1,51 @@
+{
+  "description": "HIGH + MEDIUM + LOW findings; ok=false.",
+  "expected": {
+    "canonical_hash": "7141d4cbf7f9abe3142c69f860b8d5c20260d242620c6b7994d2200374ba71c9",
+    "protocol": "SEIF-COHERENCE-REPORT-v1"
+  },
+  "input_body": {
+    "as_of": "2026-05-26T14:00:00+00:00",
+    "audit_result": {
+      "counts": {
+        "HIGH": 1,
+        "LOW": 1,
+        "MEDIUM": 1,
+        "REVIEW": 0
+      },
+      "dangling_dependencies": [],
+      "duplicate_open_locks": [],
+      "memos_grounded": 8,
+      "memos_total": 10,
+      "missing_invariants": [],
+      "ok": false,
+      "violations": [
+        {
+          "evidence": "depends_on a SUPERSEDED node",
+          "memo": "DESIGN-MEMO-x.md",
+          "rule": "superseded-reference",
+          "severity": "HIGH"
+        },
+        {
+          "evidence": "invariant changed after as_of; re-validate",
+          "memo": "DESIGN-MEMO-y.md",
+          "rule": "stale-grounding",
+          "severity": "MEDIUM"
+        },
+        {
+          "evidence": "GROUNDED but constrained_by empty",
+          "memo": "DESIGN-MEMO-z.md",
+          "rule": "missing-grounding",
+          "severity": "LOW"
+        }
+      ]
+    },
+    "ceiling": "INTERNAL",
+    "engine_version": "fixture-v1",
+    "protocol": "SEIF-COHERENCE-REPORT-v1",
+    "scope": "workspace",
+    "workspace_id": "ws-fixture-003"
+  },
+  "name": "003-workspace-mixed-severity",
+  "scope": "signed_body_excluding_engine_signature_and_transparency_log"
+}

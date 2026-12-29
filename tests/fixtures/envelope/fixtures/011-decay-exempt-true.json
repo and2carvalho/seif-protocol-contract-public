@@ -1,0 +1,9 @@
+{
+  "name": "011-decay-exempt-true",
+  "description": "decay_exempt present and true",
+  "input_file": "011-decay-exempt-true.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "2fec60a93356e06ad135625da234bffaf6ac936fc4a7ebe389ae2793e3a42d68"
+  }
+}

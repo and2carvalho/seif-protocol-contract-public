@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Virtualenv
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~
+
+# SEIF workspace artifacts (sovereign tier — symlink to seif-admin)
+.seif
+
+# Scratch / tmp
+/tmp/
+/scratch/
+.local/
+
+# OTS provenance siblings (track .md, derive .ots)
+docs/*.ots
+*.ots

@@ -1,0 +1,7 @@
+{
+  "schema": "seif.object-ref.v1",
+  "kind": "package",
+  "id": "example.package",
+  "scope": {"kind": "workspace", "id": "workspace:fixture"},
+  "version": "2.1.0"
+}

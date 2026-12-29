@@ -1,0 +1,114 @@
+{
+  "schema": "seif.context-entry.v1",
+  "subject": {
+    "epistemic": "OBSERVED",
+    "kind": "agent",
+    "assurance": "declared",
+    "executor_id": "coord-1",
+    "session_id": "session-1",
+    "client": "kiro",
+    "role": "governance"
+  },
+  "profile": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "classification_ceiling": "INTERNAL",
+  "governing": {
+    "active_cycle": [
+      {
+        "ref": {
+          "kind": "cycle",
+          "id": "plain-b/c1"
+        },
+        "classification": "PUBLIC",
+        "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "inclusion_reason": "required governed context"
+      }
+    ],
+    "ratified_decisions": [
+      {
+        "ref": {
+          "kind": "decision",
+          "id": "plain-b/d1"
+        },
+        "classification": "INTERNAL",
+        "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "inclusion_reason": "ratified decision"
+      }
+    ],
+    "invariants": [],
+    "memory_index": [],
+    "open_pending": [],
+    "journal_recent": []
+  },
+  "explorable": {
+    "verbs": [
+      "graph",
+      "inspect",
+      "gov-search",
+      "memory-query",
+      "read-artifact"
+    ],
+    "scope": {
+      "mode": "subtree",
+      "rule": "anchor-and-descendants"
+    },
+    "order": "logical-distance-ascending"
+  },
+  "explanation": [
+    {
+      "item": {
+        "kind": "cycle",
+        "id": "plain-b/c1"
+      },
+      "chain": {
+        "available": true,
+        "eligible": true,
+        "required": true,
+        "selected": true,
+        "ordered": true,
+        "delivered": true
+      }
+    },
+    {
+      "item": {
+        "kind": "decision",
+        "id": "plain-b/d1"
+      },
+      "chain": {
+        "available": true,
+        "eligible": true,
+        "required": true,
+        "selected": true,
+        "ordered": true,
+        "delivered": true
+      }
+    }
+  ],
+  "delivery": {
+    "delivered_at": "2026-12-05T12:00:00Z",
+    "digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+  },
+  "excluded": {
+    "classification": [
+      {
+        "ref": {
+          "kind": "decision",
+          "id": "plain-b/secret-decision"
+        },
+        "classification": "CONFIDENTIAL"
+      }
+    ],
+    "outside_scope": [
+      {
+        "kind": "workspace",
+        "id": "other"
+      }
+    ],
+    "no_grant": [
+      {
+        "kind": "agent",
+        "id": "other/agent"
+      }
+    ]
+  },
+  "unknowns": []
+}

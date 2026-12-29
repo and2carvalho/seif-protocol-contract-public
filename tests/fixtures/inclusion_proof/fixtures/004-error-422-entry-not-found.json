@@ -1,0 +1,18 @@
+{
+  "description": "Error response shape when the entry id is unknown (HTTP 404). Carries SEIF-ERROR-v1, not SEIF-INCLUSION-PROOF-v1, so the inclusion-proof schema validator MUST reject this body - this is the negative test the contract suite uses to prove the schema doesn't accept arbitrary objects.",
+  "expected": {
+    "envelope_canonical_hash": "613b06489f2940b7041d0463d757ddeaab769f794368ed99b6ae36e47a481a78",
+    "protocol": "SEIF-ERROR-v1"
+  },
+  "input_body": {
+    "error": {
+      "code": "entry_not_found",
+      "message": "no log entry with that id",
+      "request_id": "req-fixture-004"
+    },
+    "http_status": 404,
+    "protocol": "SEIF-ERROR-v1"
+  },
+  "name": "004-error-422-entry-not-found",
+  "scope": "envelope_canonical_bytes_plus_sth_payload_bytes"
+}

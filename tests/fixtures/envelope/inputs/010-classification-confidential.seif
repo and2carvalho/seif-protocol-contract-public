@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: CONFIDENTIAL
+instruction: "Golden corpus fixture: confidential envelope."
+---
+{"secret_note":"not for public export"}

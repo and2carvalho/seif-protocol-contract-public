@@ -1,0 +1,10 @@
+{
+  "schema": "seif.observation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "project", "id": "project:fixture", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "target": {"schema": "seif.object-ref.v1", "kind": "resource", "id": "resource:desired-state", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "method": "configuration-declaration",
+  "recorded_at": "2026-12-20T10:00:00Z",
+  "knowledge": "declared",
+  "freshness": {"state": "fresh", "valid_until": "2026-12-20T10:05:00Z"},
+  "value": {"enabled": true}
+}

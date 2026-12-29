@@ -1,0 +1,32 @@
+{
+  "schema": "seif.view-app.v1",
+  "id": "oversized.app",
+  "version": 1,
+  "title": "Pacote acima do limite agregado",
+  "project": {
+    "ref": "workspace:ws_example"
+  },
+  "views": [
+    {
+      "path": "views/part-1.view.json",
+      "digest": "sha256:dd237743af70c00b9e30a8c3d78321dac11b0abadedb47ae4b09f56e9a5763c2"
+    },
+    {
+      "path": "views/part-2.view.json",
+      "digest": "sha256:80847184264b895d3d6fe48c8bda2658140ebc5b57ad710d148c2fde1074026a"
+    },
+    {
+      "path": "views/part-3.view.json",
+      "digest": "sha256:af2685fbf9d76fe581311b635ebd5b9b7ed654fd15a56e2e60b709c586fd0533"
+    },
+    {
+      "path": "views/part-4.view.json",
+      "digest": "sha256:af10123989060372daa4bf9358d1096f63cd60b62757720c76dc712d64ea95ed"
+    },
+    {
+      "path": "views/part-5.view.json",
+      "digest": "sha256:615226be3fb2b9d95d39c463e655d5230cc5416369179d28eef06a745678a1f7"
+    }
+  ],
+  "source_types": []
+}

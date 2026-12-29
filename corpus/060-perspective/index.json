@@ -1,0 +1,426 @@
+{
+  "protocol": "SEIF-PERSPECTIVE-v1",
+  "name": "060-perspective",
+  "status": "candidate",
+  "spec": "seif-protocol/spec/core/perspective.md",
+  "schemas": "seif-schema/experiments/perspective/registry.json",
+  "description": "Valid and invalid vectors for seif.perspective.v1. A valid case carries its digest H(J(value)). An invalid case carries the exact set of codes a validator reports: P1 for reading, then SCHEMA when the schema refuses the file, otherwise every semantic rule it breaks (P2 to P8). A case with P codes passes the schema. A case that needs the identifiers of other parties (P8) lists them in others. The vectors grant no authority and say nothing about whether any work runs, stopped or finished.",
+  "license": "CC0-1.0",
+  "outside_conformance_baseline": true,
+  "cases": [
+    {
+      "id": "agent-fresh",
+      "path": "valid/agent-fresh.json",
+      "valid": true,
+      "digest": "sha256:629b395525b3776e6e8e2f2e54f7e38f95078ff044c5e55a688fd7f11c75a1ad",
+      "note": "An agent in a workspace with a pod, a live claim and the four signals fresh. Layout and attribute space are references only; the coordinate is the one of the graph. Context is unknown: nothing traces a delivery."
+    },
+    {
+      "id": "agent-expired-signals",
+      "path": "valid/agent-expired-signals.json",
+      "valid": true,
+      "digest": "sha256:f6f6d8b07f51e3fcf8c40f2528a815ecb64eaccad7b22265fd0e5b34593e285d",
+      "note": "Half an hour later. The claim, the session entry and the output are stale: old, not stopped. The daemon did not answer and is unknown, not stopped. Nothing here says the agent stopped."
+    },
+    {
+      "id": "human-outside-workspace",
+      "path": "valid/human-outside-workspace.json",
+      "valid": true,
+      "digest": "sha256:569252c7f9fced754cc792b7986f4b32cb374316a0ab51e721dff22857c09697",
+      "note": "A person in a plain shell outside any workspace. Everything that is not known is null and has its unknown. The daemon answered."
+    },
+    {
+      "id": "workstation-session",
+      "path": "valid/workstation-session.json",
+      "valid": true,
+      "digest": "sha256:37fdd4c550c121da018ad60f27403ccfd57eecfd61db7a2d080d7d8afc11bfc1",
+      "note": "The browser session of the Workstation asks. The subject is the session, not an agent: no executor, read-only surface, no workspace. No record of any agent is read."
+    },
+    {
+      "id": "agent-context-known",
+      "path": "valid/agent-context-known.json",
+      "valid": true,
+      "digest": "sha256:a2e765d7ad1f9d90e24caad8be5dd12e76e5a030e5c44566c60ebe0a36442910",
+      "note": "A context with a trace of delivery: the references are in the order they were delivered. Without a trace the context is unknown, never reconstructed."
+    },
+    {
+      "id": "agent-others-counted",
+      "path": "valid/agent-others-counted.json",
+      "valid": true,
+      "digest": "sha256:57126001b1c8502ef4b78d155f1813b9f5373c8aceced365a030c9391b07dc4d",
+      "note": "Other parties limit the agent. The checkout lease is held by another, three paths are claimed by others, two others are in the room. They appear only as numbers: no executor, session, claim id, path or message."
+    },
+    {
+      "id": "agent-claims-mixed",
+      "path": "valid/agent-claims-mixed.json",
+      "valid": true,
+      "digest": "sha256:c5c27313a1e997ec122a793eb6730daf3db1ec68f604aa052ff8cfab94874a51",
+      "note": "Two claims: one renewed, one expired exactly at the instant of the perspective (the boundary is exclusive). The signal is stale because one is not fresh; the latest renewal is the observed_at and the earliest expiry the valid_until."
+    },
+    {
+      "id": "signal-state-stopped",
+      "path": "invalid/signal-state-stopped.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A signal state that says stopped. The format has fresh, stale and unknown only: an expired signal never becomes stopped."
+    },
+    {
+      "id": "signal-state-dead",
+      "path": "invalid/signal-state-dead.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Another word for the same inference."
+    },
+    {
+      "id": "visual-coordinate-in-membership",
+      "path": "invalid/visual-coordinate-in-membership.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A position inside the logical coordinate of belonging. Position is layout and is not part of this profile."
+    },
+    {
+      "id": "visual-coordinate-beside-the-coord",
+      "path": "invalid/visual-coordinate-beside-the-coord.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A radius next to the coordinate."
+    },
+    {
+      "id": "layout-with-position",
+      "path": "invalid/layout-with-position.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The layout space carries a reference to a view, not a position or a size."
+    },
+    {
+      "id": "attribute-space-with-coordinates",
+      "path": "invalid/attribute-space-with-coordinates.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The attribute space carries a reference, not a point."
+    },
+    {
+      "id": "layout-reference-is-a-url",
+      "path": "invalid/layout-reference-is-a-url.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The layout reference is `view:<id>`, never an address."
+    },
+    {
+      "id": "authority-from-layout",
+      "path": "invalid/authority-from-layout.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A limit whose source is the layout. Moving an element in the layout never changes what the subject may do."
+    },
+    {
+      "id": "authority-from-attribute-space",
+      "path": "invalid/authority-from-attribute-space.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A limit whose source is the attribute space. Proximity is neither membership nor authorization."
+    },
+    {
+      "id": "denied-code-with-the-wrong-source",
+      "path": "invalid/denied-code-with-the-wrong-source.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Each denied code has one source."
+    },
+    {
+      "id": "claims-limit-without-count",
+      "path": "invalid/claims-limit-without-count.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The claims of others are a number, so the entry has a count."
+    },
+    {
+      "id": "fresh-without-validity",
+      "path": "invalid/fresh-without-validity.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A fresh signal says until when it holds."
+    },
+    {
+      "id": "unknown-signal-with-validity",
+      "path": "invalid/unknown-signal-with-validity.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An unknown signal has no validity: nothing was seen."
+    },
+    {
+      "id": "context-known-without-trace",
+      "path": "invalid/context-known-without-trace.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A known context needs the trace of its delivery."
+    },
+    {
+      "id": "context-unknown-with-delivered",
+      "path": "invalid/context-unknown-with-delivered.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A context that is unknown lists nothing: it is not reconstructed from policy."
+    },
+    {
+      "id": "absolute-path-in-the-branch",
+      "path": "invalid/absolute-path-in-the-branch.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "No string holds an absolute path."
+    },
+    {
+      "id": "executor-id-is-a-path",
+      "path": "invalid/executor-id-is-a-path.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An id is never an absolute path."
+    },
+    {
+      "id": "room-lists-other-members",
+      "path": "invalid/room-lists-other-members.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Other members are a count, never a list."
+    },
+    {
+      "id": "claims-listed-by-id",
+      "path": "invalid/claims-listed-by-id.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The claims of others are a count: no claim id, no path."
+    },
+    {
+      "id": "unknown-property",
+      "path": "invalid/unknown-property.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A property the profile does not define."
+    },
+    {
+      "id": "unknown-code-outside-the-set",
+      "path": "invalid/unknown-code-outside-the-set.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An unknown code that infers a stop."
+    },
+    {
+      "id": "capability-source-is-not-the-daemon-config",
+      "path": "invalid/capability-source-is-not-the-daemon-config.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A capability comes from the daemon configuration."
+    },
+    {
+      "id": "signal-expired-asserted-fresh",
+      "path": "invalid/signal-expired-asserted-fresh.json",
+      "valid": false,
+      "rules": [
+        "P2"
+      ],
+      "note": "The perspective is half an hour after the evidence, and every signal is still called fresh. Expired evidence is stale."
+    },
+    {
+      "id": "signal-from-the-future-asserted-fresh",
+      "path": "invalid/signal-from-the-future-asserted-fresh.json",
+      "valid": false,
+      "rules": [
+        "P2"
+      ],
+      "note": "Evidence dated after the perspective is not evidence."
+    },
+    {
+      "id": "stale-before-it-expired",
+      "path": "invalid/stale-before-it-expired.json",
+      "valid": false,
+      "rules": [
+        "P2"
+      ],
+      "note": "A signal called stale while it is still inside its validity."
+    },
+    {
+      "id": "unknown-signal-without-entry",
+      "path": "invalid/unknown-signal-without-entry.json",
+      "valid": false,
+      "rules": [
+        "P3"
+      ],
+      "note": "A signal that is unknown has an entry in unknowns that says why."
+    },
+    {
+      "id": "null-workspace-without-entry",
+      "path": "invalid/null-workspace-without-entry.json",
+      "valid": false,
+      "rules": [
+        "P3"
+      ],
+      "note": "A null workspace says why it is null."
+    },
+    {
+      "id": "entry-for-a-value-that-is-there",
+      "path": "invalid/entry-for-a-value-that-is-there.json",
+      "valid": false,
+      "rules": [
+        "P3"
+      ],
+      "note": "An unknown entry for a signal that was seen."
+    },
+    {
+      "id": "context-unknown-without-entry",
+      "path": "invalid/context-unknown-without-entry.json",
+      "valid": false,
+      "rules": [
+        "P3"
+      ],
+      "note": "A context without a trace says it has none."
+    },
+    {
+      "id": "capabilities-out-of-order",
+      "path": "invalid/capabilities-out-of-order.json",
+      "valid": false,
+      "rules": [
+        "P5"
+      ],
+      "note": "Lists are in canonical byte order."
+    },
+    {
+      "id": "unknowns-out-of-order",
+      "path": "invalid/unknowns-out-of-order.json",
+      "valid": false,
+      "rules": [
+        "P5"
+      ],
+      "note": "The unknowns are in byte order of the field, then the code."
+    },
+    {
+      "id": "revision-of-another-content",
+      "path": "invalid/revision-of-another-content.json",
+      "valid": false,
+      "rules": [
+        "P6"
+      ],
+      "note": "The revision is the digest of the content without the timestamps."
+    },
+    {
+      "id": "browser-session-with-an-executor",
+      "path": "invalid/browser-session-with-an-executor.json",
+      "valid": false,
+      "rules": [
+        "P7"
+      ],
+      "note": "A browser session is not an agent: it has no executor and the surface is the workstation."
+    },
+    {
+      "id": "workstation-channel-for-an-agent",
+      "path": "invalid/workstation-channel-for-an-agent.json",
+      "valid": false,
+      "rules": [
+        "P7"
+      ],
+      "note": "The channel workstation is for a browser session only."
+    },
+    {
+      "id": "declared-without-an-executor",
+      "path": "invalid/declared-without-an-executor.json",
+      "valid": false,
+      "rules": [
+        "P7"
+      ],
+      "note": "An assurance of declared needs a declared executor."
+    },
+    {
+      "id": "another-executor-in-the-objective",
+      "path": "invalid/another-executor-in-the-objective.json",
+      "valid": false,
+      "rules": [
+        "P8"
+      ],
+      "note": "The document names a party that is not the subject.",
+      "others": [
+        "codex-7f3a9c"
+      ]
+    },
+    {
+      "id": "another-claim-id-in-the-branch",
+      "path": "invalid/another-claim-id-in-the-branch.json",
+      "valid": false,
+      "rules": [
+        "P8"
+      ],
+      "note": "A claim id of another party.",
+      "others": [
+        "claim-20261205T115500Z-9d2e41aa"
+      ]
+    },
+    {
+      "id": "duplicate-key",
+      "path": "invalid/duplicate-key.json",
+      "valid": false,
+      "rules": [
+        "P1"
+      ],
+      "note": "A key twice in one object: two readers pick different values."
+    },
+    {
+      "id": "non-integer-number",
+      "path": "invalid/non-integer-number.json",
+      "valid": false,
+      "rules": [
+        "P1"
+      ],
+      "note": "A number written as a fraction. This profile has integers only."
+    },
+    {
+      "id": "source-type-perspective",
+      "path": "valid/source-types/seif.perspective.v1.source-type.json",
+      "valid": true,
+      "format": "source-type",
+      "digest": "sha256:1475b714575940e64f7c41b93fdab74a07085e945c8148d1171d5b961e6bfb5b",
+      "note": "The perspective as a source type of the view contract: outputs subject, situation, signals and limits, all records. The response is the wire schema seif.perspective.v1 of the candidate registry. No operation."
+    }
+  ]
+}

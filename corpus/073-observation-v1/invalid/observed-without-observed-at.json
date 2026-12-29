@@ -1,0 +1,10 @@
+{
+  "schema": "seif.observation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "runtime", "id": "runtime:fixture", "scope": {"kind": "node", "id": "node:fixture"}},
+  "target": {"schema": "seif.object-ref.v1", "kind": "service", "id": "service:api", "scope": {"kind": "project", "id": "project:fixture"}},
+  "method": "health-probe",
+  "recorded_at": "2026-12-20T10:10:00Z",
+  "knowledge": "observed",
+  "freshness": {"state": "unknown"},
+  "value": {"health": "healthy"}
+}

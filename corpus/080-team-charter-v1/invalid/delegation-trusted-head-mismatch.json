@@ -1,0 +1,173 @@
+{
+  "parent": {
+    "schema": "seif.team-charter.v1",
+    "charter_id": "charter-example",
+    "tenant_id": "tenant-example",
+    "grantor": "owner-example",
+    "grantee_executors": [
+      "agent-example",
+      "agent-two"
+    ],
+    "max_teams": 4,
+    "max_members": 4,
+    "allowed_roles": [
+      "executor",
+      "curator"
+    ],
+    "capability_ceiling": [
+      "tool:shell.read",
+      "tool:fs.write"
+    ],
+    "ttl_seconds": 86400,
+    "created_at": "2026-01-01T00:00:00Z",
+    "expires_at": "2026-01-02T00:00:00Z",
+    "classification_ceiling": "INTERNAL",
+    "may_create_roles": false,
+    "may_cross_tenant": false,
+    "max_depth": 2,
+    "depth": 0,
+    "state": {
+      "status": "active",
+      "teams_used": [
+        "team-example"
+      ],
+      "roles_created": [],
+      "budget_used": 0,
+      "delegated_teams": 0,
+      "delegated_budget": 0,
+      "last_receipt_digest": "sha256:25960d24d9ac69a7d8240c47274f72d783ef84515aa09b66d769c881e5ee3682"
+    },
+    "digest": "sha256:ad9384085b2f04b1a1440d5c08ac877dcbe31bd59cf4f52f3351c2b9f37caee5",
+    "signature": {
+      "algorithm": "Ed25519",
+      "key_id": "test-owner-anchor",
+      "encoding": "base64url-no-padding",
+      "value": "SfQsirhD40Xxvty5W3PUje8I4AbdKmWsH1nzGNzddNHRnm6YkG0J_qkbDtfxDTvF08a9mqFKpvHhn3kuyOzKAg"
+    },
+    "budget": 20,
+    "grantee_roles": [
+      "executor"
+    ]
+  },
+  "child": {
+    "schema": "seif.team-charter.v1",
+    "charter_id": "child-charter",
+    "tenant_id": "tenant-example",
+    "grantor": "charter-example",
+    "grantee_executors": [
+      "agent-example"
+    ],
+    "max_teams": 2,
+    "max_members": 2,
+    "allowed_roles": [
+      "executor"
+    ],
+    "capability_ceiling": [
+      "tool:shell.read"
+    ],
+    "ttl_seconds": 43200,
+    "created_at": "2026-01-01T00:00:00Z",
+    "expires_at": "2026-01-01T12:00:00Z",
+    "budget": 10,
+    "classification_ceiling": "INTERNAL",
+    "may_create_roles": false,
+    "may_cross_tenant": false,
+    "max_depth": 2,
+    "parent_charter_id": "charter-example",
+    "parent_charter_digest": "sha256:ad9384085b2f04b1a1440d5c08ac877dcbe31bd59cf4f52f3351c2b9f37caee5",
+    "depth": 1,
+    "state": {
+      "status": "active",
+      "teams_used": [
+        "delegated-team"
+      ],
+      "roles_created": [],
+      "budget_used": 0,
+      "delegated_teams": 0,
+      "delegated_budget": 0,
+      "last_receipt_digest": "sha256:2d038a5e308c817f4f1831b1073e5bb044496a2a786c484d8117e9e785b9e349"
+    },
+    "digest": "sha256:03d4201b3a83297f11744796f47440993b9fe03d547688c317214dd968b2362c",
+    "signature": {
+      "algorithm": "Ed25519",
+      "key_id": "test-owner-anchor",
+      "encoding": "base64url-no-padding",
+      "value": "7rir35vExvBMsaEAjd3XeEKM0rStZRcKDGOWZt0p7NMtwSvcCvj9xGls6q3y5kTtX9izUrWCDB6hnUgj0BcyDQ"
+    },
+    "grantee_roles": [
+      "executor"
+    ]
+  },
+  "team": {
+    "schema": "seif.team-declaration.v1",
+    "team_id": "delegated-team",
+    "tenant_id": "tenant-example",
+    "charter_id": "child-charter",
+    "roles": [
+      "executor"
+    ],
+    "members": [
+      "agent-example"
+    ],
+    "capabilities": [
+      "tool:shell.read"
+    ],
+    "classification": "INTERNAL",
+    "objective_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "proposed_by": "agent-example",
+    "decided_by": "agent-example",
+    "actor_identity_assurance": "claimed",
+    "authorization_basis": "delegated-charter",
+    "parent_charter_digest": "sha256:03d4201b3a83297f11744796f47440993b9fe03d547688c317214dd968b2362c",
+    "lineage": [
+      "charter-example",
+      "child-charter",
+      "delegated-team"
+    ],
+    "created_at": "2026-01-01T00:00:00Z",
+    "digest": "sha256:fd8056b1404eb7918946cfdbf8ea3b118d45d3aa7ee57e773471fce86ff7efb2"
+  },
+  "lifecycle": {
+    "now": "2026-01-01T00:00:01Z",
+    "checkpoint_at": "2026-01-01T00:00:01Z",
+    "max_checkpoint_age_seconds": 60
+  },
+  "parent_receipts": [
+    {
+      "schema": "seif.team-charter-receipt.v1",
+      "sequence": 1,
+      "at": "2026-01-01T00:00:00Z",
+      "action": "create_team",
+      "charter_id": "charter-example",
+      "charter_digest": "sha256:ad9384085b2f04b1a1440d5c08ac877dcbe31bd59cf4f52f3351c2b9f37caee5",
+      "tenant_id": "tenant-example",
+      "team_id": "team-example",
+      "team_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "actor": "owner-example",
+      "actor_identity_assurance": "claimed",
+      "authorization_basis": "owner-charter",
+      "result": "ok",
+      "digest": "sha256:25960d24d9ac69a7d8240c47274f72d783ef84515aa09b66d769c881e5ee3682"
+    }
+  ],
+  "child_receipts": [
+    {
+      "schema": "seif.team-charter-receipt.v1",
+      "sequence": 1,
+      "at": "2026-01-01T00:00:00Z",
+      "action": "create_team",
+      "charter_id": "child-charter",
+      "charter_digest": "sha256:03d4201b3a83297f11744796f47440993b9fe03d547688c317214dd968b2362c",
+      "tenant_id": "tenant-example",
+      "team_id": "delegated-team",
+      "team_digest": "sha256:fd8056b1404eb7918946cfdbf8ea3b118d45d3aa7ee57e773471fce86ff7efb2",
+      "actor": "agent-example",
+      "actor_identity_assurance": "claimed",
+      "authorization_basis": "delegated-charter",
+      "result": "ok",
+      "digest": "sha256:2d038a5e308c817f4f1831b1073e5bb044496a2a786c484d8117e9e785b9e349"
+    }
+  ],
+  "trusted_parent_head": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+  "trusted_child_head": "sha256:2d038a5e308c817f4f1831b1073e5bb044496a2a786c484d8117e9e785b9e349"
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "seif.typed-relation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "workspace", "id": "workspace:member", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "predicate": "belongs-to",
+  "target": {"schema": "seif.object-ref.v1", "kind": "workspace", "id": "workspace:container", "scope": {"kind": "installation", "id": "installation:fixture"}},
+  "scope": {"schema": "seif.object-ref.v1", "kind": "installation", "id": "installation:fixture", "scope": {"kind": "global", "id": "seif"}},
+  "access_condition": {"state": "not-specified"}
+}

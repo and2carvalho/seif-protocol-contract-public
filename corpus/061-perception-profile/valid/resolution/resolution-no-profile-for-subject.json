@@ -1,0 +1,12 @@
+{
+  "schema": "seif.perception-resolution.v1",
+  "profile": null,
+  "reason": "NO_PROFILE_FOR_SUBJECT",
+  "scope": {
+    "workspace": null,
+    "task": null
+  },
+  "daemon": "reachable",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "items": []
+}

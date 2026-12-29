@@ -1,0 +1,76 @@
+{
+  "id": "product/defaults",
+  "version": "1.0.0",
+  "items": [
+    {
+      "ref": {
+        "kind": "skill",
+        "id": "seif-executor"
+      },
+      "origin": {
+        "system": "seif",
+        "workspace_id": "ws_product",
+        "asset_id": "seif-executor"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "classification": "INTERNAL"
+    },
+    {
+      "ref": {
+        "kind": "skill",
+        "id": "seif-hotfix"
+      },
+      "origin": {
+        "system": "seif",
+        "workspace_id": "ws_product",
+        "asset_id": "seif-hotfix"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "classification": "INTERNAL"
+    },
+    {
+      "ref": {
+        "kind": "skill",
+        "id": "seif-issue-reporting"
+      },
+      "origin": {
+        "system": "seif",
+        "workspace_id": "ws_product",
+        "asset_id": "seif-issue-reporting"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "classification": "INTERNAL"
+    },
+    {
+      "ref": {
+        "kind": "skill",
+        "id": "seif-orchestrator"
+      },
+      "origin": {
+        "system": "seif",
+        "workspace_id": "ws_product",
+        "asset_id": "seif-orchestrator"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "classification": "INTERNAL"
+    },
+    {
+      "ref": {
+        "kind": "skill",
+        "id": "seif-context-cascade"
+      },
+      "origin": {
+        "system": "seif",
+        "workspace_id": "ws_product",
+        "asset_id": "seif-context-cascade"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+      "classification": "INTERNAL"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+# Resolution vector for unknown source types, not a realistic example. It uses the
+# layout needs of Carimbó (tabs in the main region, a side inspector, a time-range
+# variable, a vendor component, a review queue with an approval operation), but the
+# source types carimbo.vigia-coverage.v1, carimbo.indicators.v1 and
+# langchain-seif.approvals.v1 are working names that no producer publishes and no
+# trusted registry holds. Those panels resolve UNAVAILABLE with their fallback
+# message, and the approval operation is UNAVAILABLE with SOURCE_TYPE_UNKNOWN; the
+# expected resolution is in index.json. Carimbó's real source types come in slice I.
+schema: seif.view.v1
+id: carimbo.operations
+version: 3
+title: Carimbó · operação editorial
+compat:
+  renderer: 1.0.0
+  components:
+    resource-graph: 1.0.0
+    table: 1.0.0
+    x-carimbo.cover-compare: 1.0.0
+    metric: 1.0.0
+    review-queue: 1.0.0
+    inspector: 1.0.0
+    evidence-viewer: 1.0.0
+    resource-tree: 1.0.0
+project:
+  ref: project:lcs:carimbo
+provenance:
+  producer: langchain-seif-studio
+  producer_version: 0.1.0
+  generated_at: "2026-12-05T12:00:00Z"
+perspectives:
+  - id: editorial
+    title: Operação editorial
+    views: [operations, team]
+variables:
+  - id: window
+    type: time-range
+    label: Janela
+    default: 24h
+  - id: project
+    type: project
+    label: Projeto
+    default: project:lcs:carimbo
+sources:
+  graph:
+    type: langchain-seif.project-graph.v1
+    binding: carimbo-lcs
+    params:
+      max_nodes: 500
+  project:
+    type: seif.inspect.v2
+    binding: local-seif
+    params:
+      ref: {var: project}
+  environment:
+    type: seif.graph.v1
+    binding: local-seif
+    params:
+      scope: environment
+      level: project
+  coverage:
+    type: carimbo.vigia-coverage.v1
+    binding: carimbo-vigia
+    params:
+      window: {var: window}
+  indicators:
+    type: carimbo.indicators.v1
+    binding: carimbo-vigia
+  approvals:
+    type: langchain-seif.approvals.v1
+    binding: carimbo-lcs
+views:
+  - id: operations
+    title: Visão operacional
+    layout:
+      columns: 24
+      regions:
+        - {id: main, role: main}
+        - {id: side, role: side, title: Inspector}
+      tabs:
+        - {id: overview, title: Visão operacional}
+        - {id: review, title: Revisão editorial}
+        - {id: evidence, title: Evidências}
+      items:
+        - {panel: team-graph, region: main, tab: overview, col: 0, row: 0, width: 14, height: 8}
+        - {panel: blind-spots, region: main, tab: overview, col: 14, row: 0, width: 10, height: 8}
+        - {panel: cover-compare, region: main, tab: overview, col: 0, row: 8, width: 12, height: 5}
+        - {panel: indicators, region: main, tab: overview, col: 12, row: 8, width: 12, height: 5}
+        - {panel: review-queue, region: main, tab: review, col: 0, row: 0, width: 24, height: 10}
+        - {panel: evidence, region: main, tab: evidence, col: 0, row: 0, width: 24, height: 10}
+        - {panel: project-inspector, region: side, col: 0, row: 0, width: 24, height: 18}
+  - id: team
+    title: Equipe e ambiente
+    layout:
+      columns: 24
+      items:
+        - {panel: team-graph, col: 0, row: 0, width: 16, height: 10}
+        - {panel: environment-tree, col: 16, row: 0, width: 8, height: 10}
+panels:
+  - id: team-graph
+    title: Equipe, agentes e ferramentas
+    component: resource-graph
+    version: 1.0.0
+    source: graph
+    output: graph
+    options:
+      layout: radial
+      max_nodes: 500
+  - id: blind-spots
+    title: Temas com menor cobertura
+    component: table
+    version: 1.0.0
+    source: coverage
+    output: themes
+    transform:
+      - {type: sort, field: coverage, order: asc}
+      - {type: limit, count: 10}
+      - {type: format-unit, field: coverage, unit: percent, decimals: 0}
+    options:
+      row_key: theme
+      columns:
+        - {field: theme, label: Tema}
+        - {field: coverage, label: Cobertura, unit: percent}
+    fallback:
+      message: A fonte de cobertura do Carimbó ainda não publicou o seu source type.
+  - id: cover-compare
+    title: Comparação de capas
+    component: x-carimbo.cover-compare
+    version: 1.0.0
+    source: coverage
+    output: covers
+    options:
+      columns: 4
+    fallback:
+      component: table
+      message: Componente de comparação de capas indisponível neste Workstation.
+  - id: indicators
+    title: Indicadores econômicos
+    component: metric
+    version: 1.0.0
+    source: indicators
+    output: latest
+    options:
+      field: value
+      unit: percent
+      decimals: 2
+    fallback:
+      message: Indicadores sem source type publicado.
+  - id: review-queue
+    title: Fila de revisão editorial
+    component: review-queue
+    version: 1.0.0
+    source: approvals
+    output: queue
+    operations: [decide-approval]
+    options:
+      id_field: id
+      title_field: title
+      status_field: status
+      priority_field: priority
+    fallback:
+      message: A fila de aprovações ainda não tem leitura HTTP (fatia F).
+  - id: project-inspector
+    title: Inspector · Carimbó
+    component: inspector
+    version: 1.0.0
+    source: project
+    output: resource
+    options:
+      sections: [identity, state, declared, effective, related, evidence, operations, unknowns]
+  - id: evidence
+    title: Evidências do projeto
+    component: evidence-viewer
+    version: 1.0.0
+    source: project
+    output: evidence
+    options:
+      mode: summary
+  - id: environment-tree
+    title: Ambiente
+    component: resource-tree
+    version: 1.0.0
+    source: environment
+    output: tree
+    options:
+      max_depth: 4
+      show_counts: false
+interactions:
+  - id: graph-selects-inspector
+    panel: team-graph
+    trigger: select
+    do: select
+    target: project-inspector
+  - id: graph-opens-team
+    panel: team-graph
+    trigger: activate
+    do: navigate
+    view: team
+  - id: queue-inspects
+    panel: review-queue
+    trigger: select
+    do: inspect
+    target: project-inspector
+  - id: queue-decides
+    panel: review-queue
+    trigger: activate
+    do: invoke-operation
+    operation: decide-approval
+  - id: tree-inspects
+    panel: environment-tree
+    trigger: select
+    do: inspect
+    target: project-inspector
+operations:
+  - id: decide-approval
+    label: Decidir aprovação
+    ref: {source: approvals, id: approval.decide}
+exposure:
+  evidence: summary
+  redact: [payload]

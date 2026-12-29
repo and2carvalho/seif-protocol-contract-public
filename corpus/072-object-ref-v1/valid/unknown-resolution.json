@@ -1,0 +1,10 @@
+{
+  "schema": "seif.object-resolution.v1",
+  "ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "session",
+    "id": "session:fixture-unknown",
+    "scope": {"kind": "workspace", "id": "workspace:fixture"}
+  },
+  "status": "unknown"
+}

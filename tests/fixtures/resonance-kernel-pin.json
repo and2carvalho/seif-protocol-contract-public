@@ -1,0 +1,12 @@
+{
+  "_doc": "Pinned canonical RESONANCE kernel identity — the arbiter for the single-source-of-truth invariant (DESIGN-MEMO-2026-06-03-resonance-canonical-source-and-product-incorporation §D1-D4). The signed kernel `seif/RESONANCE.json` is the canonical source; every product (seif-cli, seif-engine, the umbrella store) embeds a byte-identical copy and verifies its canonical_hash against this pin at boot. The golden doc is vendored verbatim at tests/fixtures/golden-resonance/RESONANCE.json. canonical_hash is sha256 over the canonical JSON of the document MINUS cryptographic_identity.content_signature (sort_keys=True, separators=(',',':'), ensure_ascii=False, UTF-8) — identical to seif/src/seif/core/sign_resonance.py §7. PHASE 1: hash-verify only; Ed25519 signature verification is a separate dedicated session (pending-2026-06-03-product-kernel-ed25519-runtime-verification).",
+  "as_of": "2026-06-03",
+  "protocol": "SEIF-RESONANCE-PIN-v1",
+  "pin": {
+    "kernel_version": "SEIF-RESONANCE-v3",
+    "behavioral_axiom_count": 29,
+    "canonical_hash": "1ed8f00898cecb26afef26715a62961da6816b6459deda67ef1b115570c43f6e",
+    "canonical_hash_method": "sha256_of_canonical_json_excluding_content_signature",
+    "signed_by": "f7d92796ced56849"
+  }
+}

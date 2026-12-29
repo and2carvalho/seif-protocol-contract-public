@@ -1,0 +1,34 @@
+{
+  "verb": "review",
+  "budget": 4,
+  "candidates": [
+    {"ref":"memo-a", "locator":"a/body", "layer":"memo", "content":"áá"},
+    {"ref":"memo-b", "locator":"b/body", "layer":"memo", "content":"bbbb"},
+    {"ref":"pending-c", "locator":"c/body", "layer":"pending", "content":"ccccc"}
+  ],
+  "accepted_edges": [
+    {"source":"memo-a", "target":"pending-c", "rel":"depends_on"},
+    {"source":"pending-c", "target":"memo-b", "rel":"depends_on"}
+  ],
+  "ineligible_refs": ["confidential-x", "secret-y"],
+  "rankers": [
+    {
+      "strategy":"reference-static", "ranker_version":"1",
+      "ranking":[{"ref":"memo-a","score":0},{"ref":"pending-c","score":0},{"ref":"memo-b","score":0}],
+      "selected":["memo-a"], "excluded":{"memo-b":"budget","pending-c":"budget"},
+      "boundary":[{"from":"memo-a","ref":"pending-c","rel":"depends_on","direction":"forward"}]
+    },
+    {
+      "strategy":"fixture-stub", "ranker_version":"1",
+      "ranking":[{"ref":"memo-b","score":1},{"ref":"memo-a","score":0.8}],
+      "selected":["memo-b"], "excluded":{"memo-a":"budget","pending-c":"not_ranked"},
+      "boundary":[{"from":"memo-b","ref":"pending-c","rel":"depends_on","direction":"reverse"}]
+    }
+  ],
+  "invalid_rankings": [
+    [{"ref":"confidential-x","score":1}],
+    [{"ref":"unknown","score":1}],
+    [{"ref":"memo-a","score":0.6},{"ref":"memo-a","score":0.4}],
+    [{"ref":"memo-b","score":"not a number"}]
+  ]
+}

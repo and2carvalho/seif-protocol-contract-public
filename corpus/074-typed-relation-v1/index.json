@@ -1,0 +1,25 @@
+{
+  "id": "074-typed-relation-v1",
+  "status": "candidate",
+  "contract": "seif.typed-relation.v1",
+  "valid": [
+    "valid/depends-on.json",
+    "valid/composes.json",
+    "valid/observes-requires-evaluation.json",
+    "valid/belongs-to.json",
+    "valid/delivers-to.json"
+  ],
+  "invalid": [
+    "invalid/unknown-predicate.json",
+    "invalid/missing-scope.json",
+    "invalid/public-access-claim.json",
+    "invalid/implicit-allow.json",
+    "invalid/malformed-authority-contract.json",
+    "invalid/absolute-path-endpoint.json"
+  ],
+  "coverage": {
+    "predicates": ["depends-on", "composes", "observes", "belongs-to", "delivers-to"],
+    "access_condition_is_non_authoritative": true,
+    "scope_is_explicit": true
+  }
+}

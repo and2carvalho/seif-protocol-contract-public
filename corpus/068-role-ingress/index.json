@@ -1,0 +1,15 @@
+{
+  "id": "068-role-ingress",
+  "status": "candidate",
+  "contract": "seif.role-ingress.v1",
+  "valid": [
+    "valid/valid-role-ingress.json"
+  ],
+  "invalid": [
+    "invalid/capabilities-not-allowed.json",
+    "invalid/unknown-field.json",
+    "invalid/invalid-onboarding-path.json",
+    "invalid/empty-skills.json",
+    "invalid/duplicate-role-id.json"
+  ]
+}

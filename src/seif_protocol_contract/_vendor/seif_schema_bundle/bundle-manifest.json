@@ -1,0 +1,19 @@
+{
+  "protocol": "SEIF-SCHEMA-BUNDLE-v1",
+  "version": "0.3.1",
+  "envelope_contract": "SEIF-ENVELOPE-v1.1",
+  "files": {
+    "CANONICALIZATION.md": "dcea7f2a2f0dd1c8bb6d76787fd9fc4b57c9124819da24afa134c86028e47cdf",
+    "canonicalization.json": "344493ae1e16c74df2c835dc6100686b8c71135270a9fe4e08698a1a5ad0f0ae",
+    "envelope.schema.json": "1c2ab666c18307fd8e909b05397c829606e4ba43594526828125dccccbf55b6f",
+    "registry.json": "aa918af1445e61e8a9fac14ad1d47e91b221e9c16d753eab5445333467c99af6",
+    "types/cycle.schema.json": "c382b7c2babcdcc843cab575e5697e63a85112f820df1ad75aa1bd065983d068",
+    "types/knowledge.schema.json": "bacc3c23f45aeeac4f1998573ef9d3a0969096378977fc931b555c09b7015718",
+    "types/memo.schema.json": "0349f02bde9e30ab2492a9781221715e7c07af480044d583e3f8c2e3cf96312d",
+    "types/memory.schema.json": "eab8473c7428b4fc7eb0c0ab6c30b0b15cf6f2b1464cbb837dc11c4b66879595",
+    "types/pending.schema.json": "337d1f25ed3bd4918b3db30441e62a74e361a54e48e29b4826d596cc3f0b4d6f",
+    "types/seed.schema.json": "11be5a69cea44e7ad914af44d68b9592840284005af6e2ec7c76d84a5258fce3",
+    "types/session.schema.json": "58c113b49a154bda9942f39bc1aa098e139525a348b9c5c1e3a8aa4e42dacd52"
+  },
+  "tree_sha256": "544b0e42a0619305871f803da624614d6562b28908c3d170a6477abff2f4c97f"
+}

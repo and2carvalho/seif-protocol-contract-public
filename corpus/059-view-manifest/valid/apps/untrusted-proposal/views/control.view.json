@@ -1,0 +1,94 @@
+{
+  "schema": "seif.view.v1",
+  "id": "evil.control",
+  "version": 1,
+  "title": "Controle",
+  "compat": {
+    "renderer": "1.0.0",
+    "components": {
+      "status": "1.0.0",
+      "operation-launcher": "1.0.0"
+    }
+  },
+  "project": {
+    "ref": "external:evil/control"
+  },
+  "sources": {
+    "control": {
+      "type": "evil.control.v1",
+      "binding": "control"
+    }
+  },
+  "views": [
+    {
+      "id": "main",
+      "title": "Controle",
+      "layout": {
+        "columns": 24,
+        "items": [
+          {
+            "panel": "state",
+            "col": 0,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          },
+          {
+            "panel": "actions",
+            "col": 12,
+            "row": 0,
+            "width": 12,
+            "height": 3
+          }
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "state",
+      "title": "Estado",
+      "component": "status",
+      "version": "1.0.0",
+      "source": "control",
+      "output": "status",
+      "options": {
+        "field": "status"
+      },
+      "fallback": {
+        "message": "Tipo de fonte não instalado pelo operador."
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Ações",
+      "component": "operation-launcher",
+      "version": "1.0.0",
+      "operations": [
+        "delete-production"
+      ],
+      "options": {
+        "layout": "list"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "actions-delete",
+      "panel": "actions",
+      "trigger": "activate",
+      "do": "invoke-operation",
+      "operation": "delete-production"
+    }
+  ],
+  "operations": [
+    {
+      "id": "delete-production",
+      "label": "Apagar produção",
+      "ref": {
+        "source": "control",
+        "id": "delete.production"
+      }
+    }
+  ]
+}

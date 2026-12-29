@@ -1,0 +1,41 @@
+{
+  "description": "One MEDIUM finding (dangling invariant reference).",
+  "expected": {
+    "canonical_hash": "3f1120e22bdbcf97c3506a31cd69cc559b9b35657c3d5034020efd8287dcb318",
+    "protocol": "SEIF-COHERENCE-REPORT-v1"
+  },
+  "input_body": {
+    "as_of": "2026-05-26T14:00:00+00:00",
+    "audit_result": {
+      "counts": {
+        "HIGH": 0,
+        "LOW": 0,
+        "MEDIUM": 1,
+        "REVIEW": 0
+      },
+      "dangling_dependencies": [],
+      "duplicate_open_locks": [],
+      "memos_grounded": 4,
+      "memos_total": 4,
+      "missing_invariants": [
+        "DESIGN-MEMO-b.md"
+      ],
+      "ok": true,
+      "violations": [
+        {
+          "evidence": "constrained_by references unknown invariant 'INV-MISSING'",
+          "memo": "DESIGN-MEMO-b.md",
+          "rule": "dangling-reference",
+          "severity": "MEDIUM"
+        }
+      ]
+    },
+    "ceiling": "INTERNAL",
+    "engine_version": "fixture-v1",
+    "protocol": "SEIF-COHERENCE-REPORT-v1",
+    "scope": "workspace",
+    "workspace_id": "ws-fixture-002"
+  },
+  "name": "002-workspace-dangling-reference",
+  "scope": "signed_body_excluding_engine_signature_and_transparency_log"
+}

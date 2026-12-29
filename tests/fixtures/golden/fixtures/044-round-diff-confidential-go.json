@@ -1,0 +1,21 @@
+{
+  "description": "Slot 11: diff + text/x-go, confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "package main\n\nfunc main() {}\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/x-go",
+    "kind": "diff",
+    "metadata": {
+      "lang": "go"
+    },
+    "workspace_id": "ws_test_fixture_044"
+  },
+  "expected": {
+    "canonical_hash": "fa37b9067081700097cd87ad796e5db41b875c9e281233842fa10239752f918b",
+    "signature": "87c485f74f12675a428372f74271861621cc67465a97ea4741f052365e12f83bdf6b86632a258a306579a4fe4da764816120ade3daa5c4508c8058057e732202",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "044-round-diff-confidential-go"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": "SEIF-WORKSPACE-CONFIG-v1",
+  "_doc": "Fixture — container policy",
+  "canonical_writer": {
+    "host_label": "mini-m4",
+    "fingerprint": "abc123"
+  },
+  "gate_policy": {
+    "coherence": "soft",
+    "classification_ceiling": "CONFIDENTIAL"
+  },
+  "adapter_profile": ["claude-code", "cursor"],
+  "routines": {
+    "composition": "routines/composition.json"
+  }
+}

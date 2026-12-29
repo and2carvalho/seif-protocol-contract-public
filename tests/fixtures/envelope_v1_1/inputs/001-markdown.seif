@@ -1,0 +1,10 @@
+---
+protocol: SEIF-MEMORY-v1
+content_type: text/markdown
+module_id: memory-golden-001
+classification: INTERNAL
+instruction: Golden v1.1 raw markdown body.
+---
+# Canonical markdown
+
+Raw **UTF-8**: ação.

@@ -1,0 +1,70 @@
+{
+  "schema": "seif.composition.v1",
+  "id": "demo.release",
+  "scope": {
+    "kind": "project",
+    "id": "demo"
+  },
+  "version": "1.0.0",
+  "digest": "sha256:e16231b8e27f37336897a4d92e65b0c55b669c7c258976c8c83f4edd41d0579b",
+  "target_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "workspace",
+    "id": "demo.ws",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    }
+  },
+  "project_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "project",
+    "id": "demo.project",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "composition_lock": {
+    "schema": "seif.runtime.source-composition-lock.v1",
+    "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+  },
+  "build_profile_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "build-capability-profile",
+    "id": "demo.build",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "members": [
+    {
+      "package_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "package",
+        "id": "demo.widget",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        },
+        "version": "1.0.0",
+        "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+      },
+      "composition_point_id": "main-view",
+      "target_ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "view-source",
+        "id": "main",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        }
+      }
+    }
+  ]
+}

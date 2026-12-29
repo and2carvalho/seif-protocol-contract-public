@@ -1,0 +1,29 @@
+{
+  "description": "Slot 8: 5-level deeply nested metadata, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "nested-test-2\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "diff",
+    "metadata": {
+      "a": {
+        "b": {
+          "c": {
+            "d": {
+              "e": "deep"
+            }
+          }
+        }
+      }
+    },
+    "workspace_id": "ws_test_fixture_030"
+  },
+  "expected": {
+    "canonical_hash": "f26f0bfc6b1d5410c1a2d2f37329680f5daf9ce014bdfef696dda6946fe31afe",
+    "signature": "9ce990b8709803ae2618a5046850f41f5c0a68177736e557a50ea60c52e5af4b6b993291e2532f4845fce5ef2439a9ca281932a53e5d3f1f644c15c052b8a400",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "030-nested-metadata-5-levels-internal"
+}

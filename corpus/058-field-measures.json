@@ -1,0 +1,3536 @@
+{
+  "protocol": "SEIF-FIELD-MEASURES-v1",
+  "name": "058-field-measures",
+  "status": "candidate",
+  "description": "Synthetic vectors for the Euclidean field measures: ruler, mean width on the line and in the plane, incremental cost, sunflower, the Monte Carlo contract of the mean width and the historical affinity baseline. Input and expected use the shapes of the `seif field` verbs. No real store data, no sealed ids, no private content. The vectors do not say what a measure means and grant no authority.",
+  "license": "CC0-1.0",
+  "outside_conformance_baseline": true,
+  "source": {
+    "repository": "and2carvalho/legal-llm-training",
+    "path": "src/legal_lab/research/geometry.py",
+    "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+    "geometry_py_last_change_commit": "4410fc9a7882b7212d976be8e9ff12cf3958c8f4",
+    "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+    "generated_with": {
+      "python": "3.14.6",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1"
+    },
+    "laboratory_vectors": {
+      "path": "registry/research/field-vectors-v1.json",
+      "sha256": "c19a56d7bb7df32b56a0070494594b328e3494985742241affd2a2cb6923f36e",
+      "source_revision": "4b389a693046494a36ea8dc2865ae9dc59a327a2",
+      "note": "Delivered by the laboratory for legal-llm-training#2. Its cases overlap this file (ruler, planar mean width, is_sunflower, incremental cost, two Monte Carlo segments); the expected values here were computed again by running a copy of geometry.py with the sha256 above and agree with it."
+    },
+    "note": "Expected values come from running a copy of geometry.py (numpy.unique, SciPy Qhull). Reasons, witnesses, hull counts and ranking order are defined by this profile and derived next to the oracle."
+  },
+  "numeric_policy": {
+    "exact": "abs(actual - expected) <= absolute + relative * abs(expected), absolute = relative = 1e-12. Integers, strings, booleans and lists compare exactly.",
+    "statistical": "A seed fixes the stream of one implementation only; estimates from different generators are compared by standard errors, never bit for bit. See `tolerance` on each vector.",
+    "relations": "A vector with `relation` also states how its value relates to another vector's: `invariant` (equal) or `scaled` (value = factor * other value), within the tolerance of the vector.",
+    "errors": "`expected.error` is the code of the refused input. The laboratory raises ValueError; the code is this profile's."
+  },
+  "vectors": [
+    {
+      "id": "ruler-singleton",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [3, 4]
+        ]
+      },
+      "expected": {
+        "diameter": 0.0,
+        "dimension": 2,
+        "points": 1,
+        "unique_points": 1
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One point: diameter 0."
+    },
+    {
+      "id": "ruler-duplicates",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 0],
+          [0, 0],
+          [3, 4],
+          [3, 4]
+        ]
+      },
+      "expected": {
+        "diameter": 5.0,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 2
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Duplicates collapse; distinct points are 3-4-5 apart."
+    },
+    {
+      "id": "ruler-collinear",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+          [7, 7]
+        ]
+      },
+      "expected": {
+        "diameter": 9.899494936611665,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Collinear set: diameter is the distance between the extremes."
+    },
+    {
+      "id": "ruler-collinear-3d",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 0, 0],
+          [1, 2, 2],
+          [3, 6, 6]
+        ]
+      },
+      "expected": {
+        "diameter": 9.0,
+        "dimension": 3,
+        "points": 3,
+        "unique_points": 3
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Collinear in 3D: sqrt(9+36+36)=9."
+    },
+    {
+      "id": "ruler-square-unit",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1]
+        ]
+      },
+      "expected": {
+        "diameter": 1.4142135623730951,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Unit square: the diagonal, sqrt(2)."
+    },
+    {
+      "id": "ruler-permutation",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 1],
+          [1, 1],
+          [1, 0],
+          [0, 0]
+        ]
+      },
+      "expected": {
+        "diameter": 1.4142135623730951,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The same unit square listed in another order."
+    },
+    {
+      "id": "ruler-higher-dimension-negative",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [-1, -2, -3, -4],
+          [2, 2, 1, 0],
+          [0, 0, 0, 0]
+        ]
+      },
+      "expected": {
+        "diameter": 7.54983443527075,
+        "dimension": 4,
+        "points": 3,
+        "unique_points": 3
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Four dimensions with negative coordinates."
+    },
+    {
+      "id": "ruler-large-finite",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [-1e+150, 0],
+          [1e+150, 0]
+        ]
+      },
+      "expected": {
+        "diameter": 2e+150,
+        "dimension": 2,
+        "points": 2,
+        "unique_points": 2
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Large finite coordinates at the supported bound (1e150)."
+    },
+    {
+      "id": "ruler-signed-zero",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0.0, 0.0],
+          [-0.0, 0.0]
+        ]
+      },
+      "expected": {
+        "diameter": 0.0,
+        "dimension": 2,
+        "points": 2,
+        "unique_points": 1
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "-0 and +0 are one coordinate; diameter 0 over one distinct point."
+    },
+    {
+      "id": "ruler-pair-3d-345",
+      "measure": "ruler",
+      "lab_function": "ruler_distance",
+      "input": {
+        "a": [0, 0, 0],
+        "b": [3, 4, 0]
+      },
+      "expected": {
+        "distance": 5.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Distance between two 3D points."
+    },
+    {
+      "id": "ruler-pair-zero",
+      "measure": "ruler",
+      "lab_function": "ruler_distance",
+      "input": {
+        "a": [1.5, -2],
+        "b": [1.5, -2]
+      },
+      "expected": {
+        "distance": 0.0,
+        "dimension": 2
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A point and itself."
+    },
+    {
+      "id": "ruler-pair-1d",
+      "measure": "ruler",
+      "lab_function": "ruler_distance",
+      "input": {
+        "a": [-2],
+        "b": [5]
+      },
+      "expected": {
+        "distance": 7.0,
+        "dimension": 1
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One dimension."
+    },
+    {
+      "id": "ruler-error-dimension-mismatch",
+      "measure": "ruler",
+      "lab_function": "ruler_distance",
+      "input": {
+        "a": [1, 2],
+        "b": [1]
+      },
+      "expected": {
+        "error": "FIELD_DIMENSION_MISMATCH"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Two points of different dimension (lab: ValueError).",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "ruler-error-empty",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": []
+      },
+      "expected": {
+        "error": "FIELD_POINTS_EMPTY"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Empty set (lab: ValueError).",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "ruler-error-not-a-number",
+      "measure": "ruler",
+      "lab_function": "ruler_distance",
+      "input": {
+        "a": [0, "NaN"],
+        "b": [1, 2]
+      },
+      "expected": {
+        "error": "FIELD_INPUT_INVALID"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A coordinate that is not a JSON number. JSON has no NaN or Infinity; the lab raises ValueError.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "ruler-error-ragged",
+      "measure": "ruler",
+      "lab_function": "diameter",
+      "input": {
+        "points": [
+          [0, 0],
+          [1]
+        ]
+      },
+      "expected": {
+        "error": "FIELD_DIMENSION_MISMATCH"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Points of different dimension in one set.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-singleton",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [5, -3]
+        ]
+      },
+      "expected": {
+        "mean_width": 0.0,
+        "dimension": 2,
+        "points": 1,
+        "unique_points": 1,
+        "hull": {
+          "hull_vertices": 1,
+          "perimeter": 0.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One point: mean width 0."
+    },
+    {
+      "id": "mw-all-duplicates",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [1, 1],
+          [1, 1],
+          [1, 1]
+        ]
+      },
+      "expected": {
+        "mean_width": 0.0,
+        "dimension": 2,
+        "points": 3,
+        "unique_points": 1,
+        "hull": {
+          "hull_vertices": 1,
+          "perimeter": 0.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Repeated point: mean width 0."
+    },
+    {
+      "id": "mw-segment",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [3, 4]
+        ]
+      },
+      "expected": {
+        "mean_width": 5.0,
+        "dimension": 2,
+        "points": 2,
+        "unique_points": 2,
+        "hull": {
+          "hull_vertices": 2,
+          "perimeter": 10.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Segment: its length, 5 (perimeter 10 over 2)."
+    },
+    {
+      "id": "mw-collinear",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 1],
+          [2, 2],
+          [3, 3]
+        ]
+      },
+      "expected": {
+        "mean_width": 4.242640687119285,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4,
+        "hull": {
+          "hull_vertices": 2,
+          "perimeter": 8.48528137423857
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Collinear: the segment between the extremes, 3*sqrt(2)."
+    },
+    {
+      "id": "mw-triangle-345",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [3, 0],
+          [0, 4]
+        ]
+      },
+      "expected": {
+        "mean_width": 6.0,
+        "dimension": 2,
+        "points": 3,
+        "unique_points": 3,
+        "hull": {
+          "hull_vertices": 3,
+          "perimeter": 12.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "3-4-5 triangle: perimeter 12 over 2 is 6."
+    },
+    {
+      "id": "mw-square-unit",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1]
+        ]
+      },
+      "expected": {
+        "mean_width": 2.0,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 4.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Unit square: perimeter 4 over 2 is 2."
+    },
+    {
+      "id": "mw-square-interior",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [0.5, 0.5],
+          [0.25, 0.75]
+        ]
+      },
+      "expected": {
+        "mean_width": 2.0,
+        "dimension": 2,
+        "points": 6,
+        "unique_points": 6,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 4.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Interior points do not change the hull."
+    },
+    {
+      "id": "mw-square-edge-point",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [0.5, 0]
+        ]
+      },
+      "expected": {
+        "mean_width": 2.0,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 4.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A point on an edge is not a hull vertex."
+    },
+    {
+      "id": "mw-square-exterior",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1],
+          [2, 2]
+        ]
+      },
+      "expected": {
+        "mean_width": 3.23606797749979,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 6.47213595499958
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "An exterior point grows the hull."
+    },
+    {
+      "id": "mw-square-duplicates",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [1, 1],
+          [0, 1]
+        ]
+      },
+      "expected": {
+        "mean_width": 2.0,
+        "dimension": 2,
+        "points": 6,
+        "unique_points": 4,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 4.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Duplicates collapse."
+    },
+    {
+      "id": "mw-permutation",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [1, 1],
+          [0, 1],
+          [0, 0],
+          [1, 0]
+        ]
+      },
+      "expected": {
+        "mean_width": 2.0,
+        "dimension": 2,
+        "points": 4,
+        "unique_points": 4,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 4.0
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The unit square in another order."
+    },
+    {
+      "id": "mw-nearly-collinear",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0, 0],
+          [1, 0],
+          [0.5, 1e-06]
+        ]
+      },
+      "expected": {
+        "mean_width": 1.000000000001,
+        "dimension": 2,
+        "points": 3,
+        "unique_points": 3,
+        "hull": {
+          "hull_vertices": 3,
+          "perimeter": 2.000000000002
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Triangle of height 1e-6: half of its perimeter."
+    },
+    {
+      "id": "mw-base",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0.0, 0.0],
+          [4.0, 0.0],
+          [3.0, 2.0],
+          [1.0, 3.0],
+          [2.0, 1.0]
+        ]
+      },
+      "expected": {
+        "mean_width": 5.81720680758398,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 11.63441361516796
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Pentagon-like base shape with one interior point (2,1); reference for the relations below."
+    },
+    {
+      "id": "mw-rotated",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0.0, 0.0],
+          [3.464101615137755, 1.9999999999999998],
+          [1.598076211353316, 3.232050807568877],
+          [-0.6339745962155611, 3.098076211353316],
+          [1.2320508075688774, 1.8660254037844386]
+        ]
+      },
+      "expected": {
+        "mean_width": 5.817206807583979,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 11.634413615167958
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The base shape rotated by 30 degrees: same mean width.",
+      "relation": {
+        "kind": "invariant",
+        "to": "mw-base"
+      }
+    },
+    {
+      "id": "mw-translated",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [10.5, -7.25],
+          [14.5, -7.25],
+          [13.5, -5.25],
+          [11.5, -4.25],
+          [12.5, -6.25]
+        ]
+      },
+      "expected": {
+        "mean_width": 5.81720680758398,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 11.63441361516796
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The base shape translated by (10.5, -7.25): same mean width.",
+      "relation": {
+        "kind": "invariant",
+        "to": "mw-base"
+      }
+    },
+    {
+      "id": "mw-scaled",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0.0, 0.0],
+          [10.0, 0.0],
+          [7.5, 5.0],
+          [2.5, 7.5],
+          [5.0, 2.5]
+        ]
+      },
+      "expected": {
+        "mean_width": 14.543017018959949,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 29.086034037919898
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The base shape scaled by 2.5: the mean width scales linearly.",
+      "relation": {
+        "kind": "scaled",
+        "factor": 2.5,
+        "of": "mw-base"
+      }
+    },
+    {
+      "id": "mw-reflected",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [-0.0, 0.0],
+          [-4.0, 0.0],
+          [-3.0, 2.0],
+          [-1.0, 3.0],
+          [-2.0, 1.0]
+        ]
+      },
+      "expected": {
+        "mean_width": 5.81720680758398,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 11.63441361516796
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The base shape reflected across the y axis: same mean width.",
+      "relation": {
+        "kind": "invariant",
+        "to": "mw-base"
+      }
+    },
+    {
+      "id": "mw-rotated-translated-scaled",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [10.5, -7.25],
+          [19.16025403784439, -2.250000000000001],
+          [14.49519052838329, 0.8301270189221928],
+          [8.915063509461097, 0.49519052838329003],
+          [13.580127018922195, -2.5849364905389036]
+        ]
+      },
+      "expected": {
+        "mean_width": 14.54301701895995,
+        "dimension": 2,
+        "points": 5,
+        "unique_points": 5,
+        "hull": {
+          "hull_vertices": 4,
+          "perimeter": 29.0860340379199
+        }
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Rotation, translation and scaling together.",
+      "relation": {
+        "kind": "scaled",
+        "factor": 2.5,
+        "of": "mw-base"
+      }
+    },
+    {
+      "id": "mw-1d-segment",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0],
+          [3]
+        ]
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 1,
+        "points": 2,
+        "unique_points": 2,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Segment on the line: its length, 3 (max - min). Derived analytically; the laboratory raises ValueError for d != 2.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-1d-singleton",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [5]
+        ]
+      },
+      "expected": {
+        "mean_width": 0.0,
+        "dimension": 1,
+        "points": 1,
+        "unique_points": 1,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One point on the line: mean width 0. Derived analytically.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-1d-all-duplicates",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [2],
+          [2],
+          [2]
+        ]
+      },
+      "expected": {
+        "mean_width": 0.0,
+        "dimension": 1,
+        "points": 3,
+        "unique_points": 1,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Repeated point on the line: mean width 0. Derived analytically.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-1d-interior-duplicates",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [1],
+          [4],
+          [2],
+          [4],
+          [1],
+          [3]
+        ]
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 1,
+        "points": 6,
+        "unique_points": 4,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Interior points and duplicates do not change max - min = 3. Derived analytically.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-1d-negative-span",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [-2],
+          [5],
+          [1]
+        ]
+      },
+      "expected": {
+        "mean_width": 7.0,
+        "dimension": 1,
+        "points": 3,
+        "unique_points": 3,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Points on both sides of 0: max - min = 5 - (-2) = 7. Derived analytically.",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "mw-1d-translated",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [10.5],
+          [13.5]
+        ]
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 1,
+        "points": 2,
+        "unique_points": 2,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The segment [0, 3] translated by 10.5: same mean width.",
+      "lab_raises": "ValueError",
+      "relation": {
+        "kind": "invariant",
+        "to": "mw-1d-segment"
+      }
+    },
+    {
+      "id": "mw-1d-reflected",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0],
+          [-3]
+        ]
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 1,
+        "points": 2,
+        "unique_points": 2,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The segment [0, 3] reflected through 0: same mean width.",
+      "lab_raises": "ValueError",
+      "relation": {
+        "kind": "invariant",
+        "to": "mw-1d-segment"
+      }
+    },
+    {
+      "id": "mw-1d-scaled",
+      "measure": "mean_width",
+      "lab_function": "mean_width",
+      "input": {
+        "points": [
+          [0],
+          [7.5]
+        ]
+      },
+      "expected": {
+        "mean_width": 7.5,
+        "dimension": 1,
+        "points": 2,
+        "unique_points": 2,
+        "exactness": "exact"
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The segment [0, 3] scaled by 2.5: the mean width scales linearly.",
+      "lab_raises": "ValueError",
+      "relation": {
+        "kind": "scaled",
+        "factor": 2.5,
+        "of": "mw-1d-segment"
+      }
+    },
+    {
+      "id": "inc-error-dimension-unsupported",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [0, 0, 0],
+          [1, 1, 1]
+        ],
+        "additions": [
+          [
+            [2, 2, 2]
+          ]
+        ]
+      },
+      "expected": {
+        "error": "FIELD_DIMENSION_UNSUPPORTED"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The incremental cost is planar (lab: mean_width raises ValueError for d != 2).",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "inc-interior-exterior-duplicate-empty",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [0, 0],
+          [2, 0]
+        ],
+        "additions": [
+          [
+            [1, 0]
+          ],
+          [
+            [1, 1]
+          ],
+          [
+            [1, 1]
+          ],
+          []
+        ]
+      },
+      "expected": {
+        "dimension": 2,
+        "initial": 2.0,
+        "steps": [
+          {
+            "index": 0,
+            "added": 1,
+            "before": 2.0,
+            "after": 2.0,
+            "delta": 0.0
+          },
+          {
+            "index": 1,
+            "added": 1,
+            "before": 2.0,
+            "after": 2.414213562373095,
+            "delta": 0.4142135623730949
+          },
+          {
+            "index": 2,
+            "added": 1,
+            "before": 2.414213562373095,
+            "after": 2.414213562373095,
+            "delta": 0.0
+          },
+          {
+            "index": 3,
+            "added": 0,
+            "before": 2.414213562373095,
+            "after": 2.414213562373095,
+            "delta": 0.0
+          }
+        ],
+        "total": 0.4142135623730949
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Interior, exterior, duplicate exterior and empty batch; the exterior step adds sqrt(2)-1."
+    },
+    {
+      "id": "inc-from-singleton",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [-1, -1]
+        ],
+        "additions": [
+          [
+            [2, 3]
+          ],
+          [
+            [0.5, 1]
+          ]
+        ]
+      },
+      "expected": {
+        "dimension": 2,
+        "initial": 0.0,
+        "steps": [
+          {
+            "index": 0,
+            "added": 1,
+            "before": 0.0,
+            "after": 5.0,
+            "delta": 5.0
+          },
+          {
+            "index": 1,
+            "added": 1,
+            "before": 5.0,
+            "after": 5.0,
+            "delta": 0.0
+          }
+        ],
+        "total": 5.0
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A singleton grows to a length-5 segment; the next point lies on it."
+    },
+    {
+      "id": "inc-square-growth",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [0, 0],
+          [1, 0],
+          [1, 1],
+          [0, 1]
+        ],
+        "additions": [
+          [
+            [2, 0.5]
+          ],
+          [
+            [3, 0.5],
+            [3, 3]
+          ],
+          [
+            [0.5, 0.5]
+          ],
+          [
+            [-1, -1]
+          ]
+        ]
+      },
+      "expected": {
+        "dimension": 2,
+        "initial": 2.0,
+        "steps": [
+          {
+            "index": 0,
+            "added": 1,
+            "before": 2.0,
+            "after": 2.618033988749895,
+            "delta": 0.6180339887498949
+          },
+          {
+            "index": 1,
+            "added": 2,
+            "before": 2.618033988749895,
+            "after": 5.083552044136409,
+            "delta": 2.4655180553865144
+          },
+          {
+            "index": 2,
+            "added": 1,
+            "before": 5.083552044136409,
+            "after": 5.083552044136409,
+            "delta": 0.0
+          },
+          {
+            "index": 3,
+            "added": 1,
+            "before": 5.083552044136409,
+            "after": 6.306810562811272,
+            "delta": 1.2232585186748626
+          }
+        ],
+        "total": 4.306810562811272
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Square, then an exterior point, a batch of two, an interior point and a far corner."
+    },
+    {
+      "id": "inc-batch-equals-points",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [0, 0],
+          [1, 0]
+        ],
+        "additions": [
+          [
+            [0, 1],
+            [1, 1]
+          ]
+        ]
+      },
+      "expected": {
+        "dimension": 2,
+        "initial": 1.0,
+        "steps": [
+          {
+            "index": 0,
+            "added": 2,
+            "before": 1.0,
+            "after": 2.0,
+            "delta": 1.0
+          }
+        ],
+        "total": 1.0
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One batch of two points in a single step."
+    },
+    {
+      "id": "inc-monotone-chain",
+      "measure": "incremental_cost",
+      "lab_function": "incremental_hull_cost",
+      "input": {
+        "initial": [
+          [0, 0],
+          [1, 0],
+          [0, 1]
+        ],
+        "additions": [
+          [
+            [2, 2]
+          ],
+          [
+            [-2, 2]
+          ],
+          [
+            [-2, -2]
+          ],
+          [
+            [2, -2]
+          ]
+        ]
+      },
+      "expected": {
+        "dimension": 2,
+        "initial": 1.7071067811865475,
+        "steps": [
+          {
+            "index": 0,
+            "added": 1,
+            "before": 1.7071067811865475,
+            "after": 3.23606797749979,
+            "delta": 1.5289611963132423
+          },
+          {
+            "index": 1,
+            "added": 1,
+            "before": 3.23606797749979,
+            "after": 5.03224755112299,
+            "delta": 1.7961795736232
+          },
+          {
+            "index": 2,
+            "added": 1,
+            "before": 5.03224755112299,
+            "after": 6.92080962648189,
+            "delta": 1.8885620753588999
+          },
+          {
+            "index": 3,
+            "added": 1,
+            "before": 6.92080962648189,
+            "after": 8.0,
+            "delta": 1.0791903735181103
+          }
+        ],
+        "total": 6.292893218813452
+      },
+      "tolerance": {
+        "absolute": 1e-12,
+        "relative": 1e-12
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A triangle grows to a square, one corner per step; every delta is positive."
+    },
+    {
+      "id": "sf-shared-core",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["core", "a"],
+          ["core", "b"],
+          ["core", "c"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["core"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [1, 1, 1],
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Common core, three disjoint petals."
+    },
+    {
+      "id": "sf-empty-core",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "b"],
+          ["c"],
+          ["d", "e", "f"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": [],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [2, 1, 3],
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Pairwise disjoint sets: the core is empty and the family is a sunflower."
+    },
+    {
+      "id": "sf-variable-sizes",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["k", "a"],
+          ["k", "b", "c", "d"],
+          ["k"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["k"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [1, 3, 0],
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Petals of different sizes, one empty."
+    },
+    {
+      "id": "sf-empty-petal",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["core"],
+          ["core", "x"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["core"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [0, 1],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A set equal to the core has an empty petal."
+    },
+    {
+      "id": "sf-repeated-sets",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "core"],
+          ["a", "core"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["a", "core"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [0, 0],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Repeated sets: both petals are empty (the lab's is_sunflower counts repeats)."
+    },
+    {
+      "id": "sf-repeated-elements-in-set",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "a", "k"],
+          ["b", "k", "k"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["k"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [1, 1],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "An element repeated inside one set counts once."
+    },
+    {
+      "id": "sf-two-empty-sets",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          [],
+          []
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": [],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [0, 0],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Two empty sets: core empty, petals empty."
+    },
+    {
+      "id": "sf-triangular-negative",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "b"],
+          ["b", "c"],
+          ["a", "c"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": [],
+        "reason": "PETALS_OVERLAP",
+        "witness": {
+          "element": "a",
+          "sets": [0, 2]
+        },
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The triangular family: pairwise intersections differ, so no common core makes the petals disjoint."
+    },
+    {
+      "id": "sf-core-with-overlap",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["k", "a", "x"],
+          ["k", "b", "x"],
+          ["k", "c"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": ["k"],
+        "reason": "PETALS_OVERLAP",
+        "witness": {
+          "element": "x",
+          "sets": [0, 1]
+        },
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The sets share k, but x sits in two petals."
+    },
+    {
+      "id": "sf-chain-negative",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "b"],
+          ["b", "c"],
+          ["c", "d"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": [],
+        "reason": "PETALS_OVERLAP",
+        "witness": {
+          "element": "b",
+          "sets": [0, 1]
+        },
+        "sets": 3
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Consecutive sets overlap; no element is in all three."
+    },
+    {
+      "id": "sf-single-set",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a", "b"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": null,
+        "reason": "FAMILY_TOO_SMALL",
+        "sets": 1
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "One set is not a family: the laboratory returns no core."
+    },
+    {
+      "id": "sf-empty-family",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": []
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": null,
+        "reason": "FAMILY_TOO_SMALL",
+        "sets": 0
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "No sets."
+    },
+    {
+      "id": "sf-candidate-core-valid",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["k", "a"],
+          ["k", "b"]
+        ],
+        "core": ["k"]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["k"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [1, 1],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A candidate core equal to the intersection."
+    },
+    {
+      "id": "sf-candidate-core-not-common",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["k", "a"],
+          ["b"]
+        ],
+        "core": ["k"]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": ["k"],
+        "reason": "CORE_NOT_COMMON",
+        "witness": {
+          "element": "k",
+          "sets": [1]
+        },
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The candidate core is not in every set."
+    },
+    {
+      "id": "sf-candidate-core-too-small",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["k", "a"],
+          ["k", "b"]
+        ],
+        "core": []
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": [],
+        "reason": "PETALS_OVERLAP",
+        "witness": {
+          "element": "k",
+          "sets": [0, 1]
+        },
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The candidate core is smaller than the intersection: k stays in both petals."
+    },
+    {
+      "id": "sf-candidate-empty-valid",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["a"],
+          ["b"]
+        ],
+        "core": []
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": [],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [1, 1],
+        "sets": 2
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The empty candidate core is the intersection of disjoint sets."
+    },
+    {
+      "id": "sf-large-positive",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["core-0", "core-1", "core-2", "petal-0-0", "petal-0-1", "petal-0-2", "petal-0-3"],
+          ["core-0", "core-1", "core-2", "petal-1-0", "petal-1-1", "petal-1-2", "petal-1-3"],
+          ["core-0", "core-1", "core-2", "petal-2-0", "petal-2-1", "petal-2-2", "petal-2-3"],
+          ["core-0", "core-1", "core-2", "petal-3-0", "petal-3-1", "petal-3-2", "petal-3-3"],
+          ["core-0", "core-1", "core-2", "petal-4-0", "petal-4-1", "petal-4-2", "petal-4-3"],
+          ["core-0", "core-1", "core-2", "petal-5-0", "petal-5-1", "petal-5-2", "petal-5-3"],
+          ["core-0", "core-1", "core-2", "petal-6-0", "petal-6-1", "petal-6-2", "petal-6-3"],
+          ["core-0", "core-1", "core-2", "petal-7-0", "petal-7-1", "petal-7-2", "petal-7-3"],
+          ["core-0", "core-1", "core-2", "petal-8-0", "petal-8-1", "petal-8-2", "petal-8-3"],
+          ["core-0", "core-1", "core-2", "petal-9-0", "petal-9-1", "petal-9-2", "petal-9-3"],
+          ["core-0", "core-1", "core-2", "petal-10-0", "petal-10-1", "petal-10-2", "petal-10-3"],
+          ["core-0", "core-1", "core-2", "petal-11-0", "petal-11-1", "petal-11-2", "petal-11-3"],
+          ["core-0", "core-1", "core-2", "petal-12-0", "petal-12-1", "petal-12-2", "petal-12-3"],
+          ["core-0", "core-1", "core-2", "petal-13-0", "petal-13-1", "petal-13-2", "petal-13-3"],
+          ["core-0", "core-1", "core-2", "petal-14-0", "petal-14-1", "petal-14-2", "petal-14-3"],
+          ["core-0", "core-1", "core-2", "petal-15-0", "petal-15-1", "petal-15-2", "petal-15-3"],
+          ["core-0", "core-1", "core-2", "petal-16-0", "petal-16-1", "petal-16-2", "petal-16-3"],
+          ["core-0", "core-1", "core-2", "petal-17-0", "petal-17-1", "petal-17-2", "petal-17-3"],
+          ["core-0", "core-1", "core-2", "petal-18-0", "petal-18-1", "petal-18-2", "petal-18-3"],
+          ["core-0", "core-1", "core-2", "petal-19-0", "petal-19-1", "petal-19-2", "petal-19-3"],
+          ["core-0", "core-1", "core-2", "petal-20-0", "petal-20-1", "petal-20-2", "petal-20-3"],
+          ["core-0", "core-1", "core-2", "petal-21-0", "petal-21-1", "petal-21-2", "petal-21-3"],
+          ["core-0", "core-1", "core-2", "petal-22-0", "petal-22-1", "petal-22-2", "petal-22-3"],
+          ["core-0", "core-1", "core-2", "petal-23-0", "petal-23-1", "petal-23-2", "petal-23-3"],
+          ["core-0", "core-1", "core-2", "petal-24-0", "petal-24-1", "petal-24-2", "petal-24-3"],
+          ["core-0", "core-1", "core-2", "petal-25-0", "petal-25-1", "petal-25-2", "petal-25-3"],
+          ["core-0", "core-1", "core-2", "petal-26-0", "petal-26-1", "petal-26-2", "petal-26-3"],
+          ["core-0", "core-1", "core-2", "petal-27-0", "petal-27-1", "petal-27-2", "petal-27-3"],
+          ["core-0", "core-1", "core-2", "petal-28-0", "petal-28-1", "petal-28-2", "petal-28-3"],
+          ["core-0", "core-1", "core-2", "petal-29-0", "petal-29-1", "petal-29-2", "petal-29-3"],
+          ["core-0", "core-1", "core-2", "petal-30-0", "petal-30-1", "petal-30-2", "petal-30-3"],
+          ["core-0", "core-1", "core-2", "petal-31-0", "petal-31-1", "petal-31-2", "petal-31-3"],
+          ["core-0", "core-1", "core-2", "petal-32-0", "petal-32-1", "petal-32-2", "petal-32-3"],
+          ["core-0", "core-1", "core-2", "petal-33-0", "petal-33-1", "petal-33-2", "petal-33-3"],
+          ["core-0", "core-1", "core-2", "petal-34-0", "petal-34-1", "petal-34-2", "petal-34-3"],
+          ["core-0", "core-1", "core-2", "petal-35-0", "petal-35-1", "petal-35-2", "petal-35-3"],
+          ["core-0", "core-1", "core-2", "petal-36-0", "petal-36-1", "petal-36-2", "petal-36-3"],
+          ["core-0", "core-1", "core-2", "petal-37-0", "petal-37-1", "petal-37-2", "petal-37-3"],
+          ["core-0", "core-1", "core-2", "petal-38-0", "petal-38-1", "petal-38-2", "petal-38-3"],
+          ["core-0", "core-1", "core-2", "petal-39-0", "petal-39-1", "petal-39-2", "petal-39-3"],
+          ["core-0", "core-1", "core-2", "petal-40-0", "petal-40-1", "petal-40-2", "petal-40-3"],
+          ["core-0", "core-1", "core-2", "petal-41-0", "petal-41-1", "petal-41-2", "petal-41-3"],
+          ["core-0", "core-1", "core-2", "petal-42-0", "petal-42-1", "petal-42-2", "petal-42-3"],
+          ["core-0", "core-1", "core-2", "petal-43-0", "petal-43-1", "petal-43-2", "petal-43-3"],
+          ["core-0", "core-1", "core-2", "petal-44-0", "petal-44-1", "petal-44-2", "petal-44-3"],
+          ["core-0", "core-1", "core-2", "petal-45-0", "petal-45-1", "petal-45-2", "petal-45-3"],
+          ["core-0", "core-1", "core-2", "petal-46-0", "petal-46-1", "petal-46-2", "petal-46-3"],
+          ["core-0", "core-1", "core-2", "petal-47-0", "petal-47-1", "petal-47-2", "petal-47-3"],
+          ["core-0", "core-1", "core-2", "petal-48-0", "petal-48-1", "petal-48-2", "petal-48-3"],
+          ["core-0", "core-1", "core-2", "petal-49-0", "petal-49-1", "petal-49-2", "petal-49-3"],
+          ["core-0", "core-1", "core-2", "petal-50-0", "petal-50-1", "petal-50-2", "petal-50-3"],
+          ["core-0", "core-1", "core-2", "petal-51-0", "petal-51-1", "petal-51-2", "petal-51-3"],
+          ["core-0", "core-1", "core-2", "petal-52-0", "petal-52-1", "petal-52-2", "petal-52-3"],
+          ["core-0", "core-1", "core-2", "petal-53-0", "petal-53-1", "petal-53-2", "petal-53-3"],
+          ["core-0", "core-1", "core-2", "petal-54-0", "petal-54-1", "petal-54-2", "petal-54-3"],
+          ["core-0", "core-1", "core-2", "petal-55-0", "petal-55-1", "petal-55-2", "petal-55-3"],
+          ["core-0", "core-1", "core-2", "petal-56-0", "petal-56-1", "petal-56-2", "petal-56-3"],
+          ["core-0", "core-1", "core-2", "petal-57-0", "petal-57-1", "petal-57-2", "petal-57-3"],
+          ["core-0", "core-1", "core-2", "petal-58-0", "petal-58-1", "petal-58-2", "petal-58-3"],
+          ["core-0", "core-1", "core-2", "petal-59-0", "petal-59-1", "petal-59-2", "petal-59-3"],
+          ["core-0", "core-1", "core-2", "petal-60-0", "petal-60-1", "petal-60-2", "petal-60-3"],
+          ["core-0", "core-1", "core-2", "petal-61-0", "petal-61-1", "petal-61-2", "petal-61-3"],
+          ["core-0", "core-1", "core-2", "petal-62-0", "petal-62-1", "petal-62-2", "petal-62-3"],
+          ["core-0", "core-1", "core-2", "petal-63-0", "petal-63-1", "petal-63-2", "petal-63-3"],
+          ["core-0", "core-1", "core-2", "petal-64-0", "petal-64-1", "petal-64-2", "petal-64-3"],
+          ["core-0", "core-1", "core-2", "petal-65-0", "petal-65-1", "petal-65-2", "petal-65-3"],
+          ["core-0", "core-1", "core-2", "petal-66-0", "petal-66-1", "petal-66-2", "petal-66-3"],
+          ["core-0", "core-1", "core-2", "petal-67-0", "petal-67-1", "petal-67-2", "petal-67-3"],
+          ["core-0", "core-1", "core-2", "petal-68-0", "petal-68-1", "petal-68-2", "petal-68-3"],
+          ["core-0", "core-1", "core-2", "petal-69-0", "petal-69-1", "petal-69-2", "petal-69-3"],
+          ["core-0", "core-1", "core-2", "petal-70-0", "petal-70-1", "petal-70-2", "petal-70-3"],
+          ["core-0", "core-1", "core-2", "petal-71-0", "petal-71-1", "petal-71-2", "petal-71-3"],
+          ["core-0", "core-1", "core-2", "petal-72-0", "petal-72-1", "petal-72-2", "petal-72-3"],
+          ["core-0", "core-1", "core-2", "petal-73-0", "petal-73-1", "petal-73-2", "petal-73-3"],
+          ["core-0", "core-1", "core-2", "petal-74-0", "petal-74-1", "petal-74-2", "petal-74-3"],
+          ["core-0", "core-1", "core-2", "petal-75-0", "petal-75-1", "petal-75-2", "petal-75-3"],
+          ["core-0", "core-1", "core-2", "petal-76-0", "petal-76-1", "petal-76-2", "petal-76-3"],
+          ["core-0", "core-1", "core-2", "petal-77-0", "petal-77-1", "petal-77-2", "petal-77-3"],
+          ["core-0", "core-1", "core-2", "petal-78-0", "petal-78-1", "petal-78-2", "petal-78-3"],
+          ["core-0", "core-1", "core-2", "petal-79-0", "petal-79-1", "petal-79-2", "petal-79-3"],
+          ["core-0", "core-1", "core-2", "petal-80-0", "petal-80-1", "petal-80-2", "petal-80-3"],
+          ["core-0", "core-1", "core-2", "petal-81-0", "petal-81-1", "petal-81-2", "petal-81-3"],
+          ["core-0", "core-1", "core-2", "petal-82-0", "petal-82-1", "petal-82-2", "petal-82-3"],
+          ["core-0", "core-1", "core-2", "petal-83-0", "petal-83-1", "petal-83-2", "petal-83-3"],
+          ["core-0", "core-1", "core-2", "petal-84-0", "petal-84-1", "petal-84-2", "petal-84-3"],
+          ["core-0", "core-1", "core-2", "petal-85-0", "petal-85-1", "petal-85-2", "petal-85-3"],
+          ["core-0", "core-1", "core-2", "petal-86-0", "petal-86-1", "petal-86-2", "petal-86-3"],
+          ["core-0", "core-1", "core-2", "petal-87-0", "petal-87-1", "petal-87-2", "petal-87-3"],
+          ["core-0", "core-1", "core-2", "petal-88-0", "petal-88-1", "petal-88-2", "petal-88-3"],
+          ["core-0", "core-1", "core-2", "petal-89-0", "petal-89-1", "petal-89-2", "petal-89-3"],
+          ["core-0", "core-1", "core-2", "petal-90-0", "petal-90-1", "petal-90-2", "petal-90-3"],
+          ["core-0", "core-1", "core-2", "petal-91-0", "petal-91-1", "petal-91-2", "petal-91-3"],
+          ["core-0", "core-1", "core-2", "petal-92-0", "petal-92-1", "petal-92-2", "petal-92-3"],
+          ["core-0", "core-1", "core-2", "petal-93-0", "petal-93-1", "petal-93-2", "petal-93-3"],
+          ["core-0", "core-1", "core-2", "petal-94-0", "petal-94-1", "petal-94-2", "petal-94-3"],
+          ["core-0", "core-1", "core-2", "petal-95-0", "petal-95-1", "petal-95-2", "petal-95-3"],
+          ["core-0", "core-1", "core-2", "petal-96-0", "petal-96-1", "petal-96-2", "petal-96-3"],
+          ["core-0", "core-1", "core-2", "petal-97-0", "petal-97-1", "petal-97-2", "petal-97-3"],
+          ["core-0", "core-1", "core-2", "petal-98-0", "petal-98-1", "petal-98-2", "petal-98-3"],
+          ["core-0", "core-1", "core-2", "petal-99-0", "petal-99-1", "petal-99-2", "petal-99-3"],
+          ["core-0", "core-1", "core-2", "petal-100-0", "petal-100-1", "petal-100-2", "petal-100-3"],
+          ["core-0", "core-1", "core-2", "petal-101-0", "petal-101-1", "petal-101-2", "petal-101-3"],
+          ["core-0", "core-1", "core-2", "petal-102-0", "petal-102-1", "petal-102-2", "petal-102-3"],
+          ["core-0", "core-1", "core-2", "petal-103-0", "petal-103-1", "petal-103-2", "petal-103-3"],
+          ["core-0", "core-1", "core-2", "petal-104-0", "petal-104-1", "petal-104-2", "petal-104-3"],
+          ["core-0", "core-1", "core-2", "petal-105-0", "petal-105-1", "petal-105-2", "petal-105-3"],
+          ["core-0", "core-1", "core-2", "petal-106-0", "petal-106-1", "petal-106-2", "petal-106-3"],
+          ["core-0", "core-1", "core-2", "petal-107-0", "petal-107-1", "petal-107-2", "petal-107-3"],
+          ["core-0", "core-1", "core-2", "petal-108-0", "petal-108-1", "petal-108-2", "petal-108-3"],
+          ["core-0", "core-1", "core-2", "petal-109-0", "petal-109-1", "petal-109-2", "petal-109-3"],
+          ["core-0", "core-1", "core-2", "petal-110-0", "petal-110-1", "petal-110-2", "petal-110-3"],
+          ["core-0", "core-1", "core-2", "petal-111-0", "petal-111-1", "petal-111-2", "petal-111-3"],
+          ["core-0", "core-1", "core-2", "petal-112-0", "petal-112-1", "petal-112-2", "petal-112-3"],
+          ["core-0", "core-1", "core-2", "petal-113-0", "petal-113-1", "petal-113-2", "petal-113-3"],
+          ["core-0", "core-1", "core-2", "petal-114-0", "petal-114-1", "petal-114-2", "petal-114-3"],
+          ["core-0", "core-1", "core-2", "petal-115-0", "petal-115-1", "petal-115-2", "petal-115-3"],
+          ["core-0", "core-1", "core-2", "petal-116-0", "petal-116-1", "petal-116-2", "petal-116-3"],
+          ["core-0", "core-1", "core-2", "petal-117-0", "petal-117-1", "petal-117-2", "petal-117-3"],
+          ["core-0", "core-1", "core-2", "petal-118-0", "petal-118-1", "petal-118-2", "petal-118-3"],
+          ["core-0", "core-1", "core-2", "petal-119-0", "petal-119-1", "petal-119-2", "petal-119-3"],
+          ["core-0", "core-1", "core-2", "petal-120-0", "petal-120-1", "petal-120-2", "petal-120-3"],
+          ["core-0", "core-1", "core-2", "petal-121-0", "petal-121-1", "petal-121-2", "petal-121-3"],
+          ["core-0", "core-1", "core-2", "petal-122-0", "petal-122-1", "petal-122-2", "petal-122-3"],
+          ["core-0", "core-1", "core-2", "petal-123-0", "petal-123-1", "petal-123-2", "petal-123-3"],
+          ["core-0", "core-1", "core-2", "petal-124-0", "petal-124-1", "petal-124-2", "petal-124-3"],
+          ["core-0", "core-1", "core-2", "petal-125-0", "petal-125-1", "petal-125-2", "petal-125-3"],
+          ["core-0", "core-1", "core-2", "petal-126-0", "petal-126-1", "petal-126-2", "petal-126-3"],
+          ["core-0", "core-1", "core-2", "petal-127-0", "petal-127-1", "petal-127-2", "petal-127-3"],
+          ["core-0", "core-1", "core-2", "petal-128-0", "petal-128-1", "petal-128-2", "petal-128-3"],
+          ["core-0", "core-1", "core-2", "petal-129-0", "petal-129-1", "petal-129-2", "petal-129-3"],
+          ["core-0", "core-1", "core-2", "petal-130-0", "petal-130-1", "petal-130-2", "petal-130-3"],
+          ["core-0", "core-1", "core-2", "petal-131-0", "petal-131-1", "petal-131-2", "petal-131-3"],
+          ["core-0", "core-1", "core-2", "petal-132-0", "petal-132-1", "petal-132-2", "petal-132-3"],
+          ["core-0", "core-1", "core-2", "petal-133-0", "petal-133-1", "petal-133-2", "petal-133-3"],
+          ["core-0", "core-1", "core-2", "petal-134-0", "petal-134-1", "petal-134-2", "petal-134-3"],
+          ["core-0", "core-1", "core-2", "petal-135-0", "petal-135-1", "petal-135-2", "petal-135-3"],
+          ["core-0", "core-1", "core-2", "petal-136-0", "petal-136-1", "petal-136-2", "petal-136-3"],
+          ["core-0", "core-1", "core-2", "petal-137-0", "petal-137-1", "petal-137-2", "petal-137-3"],
+          ["core-0", "core-1", "core-2", "petal-138-0", "petal-138-1", "petal-138-2", "petal-138-3"],
+          ["core-0", "core-1", "core-2", "petal-139-0", "petal-139-1", "petal-139-2", "petal-139-3"],
+          ["core-0", "core-1", "core-2", "petal-140-0", "petal-140-1", "petal-140-2", "petal-140-3"],
+          ["core-0", "core-1", "core-2", "petal-141-0", "petal-141-1", "petal-141-2", "petal-141-3"],
+          ["core-0", "core-1", "core-2", "petal-142-0", "petal-142-1", "petal-142-2", "petal-142-3"],
+          ["core-0", "core-1", "core-2", "petal-143-0", "petal-143-1", "petal-143-2", "petal-143-3"],
+          ["core-0", "core-1", "core-2", "petal-144-0", "petal-144-1", "petal-144-2", "petal-144-3"],
+          ["core-0", "core-1", "core-2", "petal-145-0", "petal-145-1", "petal-145-2", "petal-145-3"],
+          ["core-0", "core-1", "core-2", "petal-146-0", "petal-146-1", "petal-146-2", "petal-146-3"],
+          ["core-0", "core-1", "core-2", "petal-147-0", "petal-147-1", "petal-147-2", "petal-147-3"],
+          ["core-0", "core-1", "core-2", "petal-148-0", "petal-148-1", "petal-148-2", "petal-148-3"],
+          ["core-0", "core-1", "core-2", "petal-149-0", "petal-149-1", "petal-149-2", "petal-149-3"],
+          ["core-0", "core-1", "core-2", "petal-150-0", "petal-150-1", "petal-150-2", "petal-150-3"],
+          ["core-0", "core-1", "core-2", "petal-151-0", "petal-151-1", "petal-151-2", "petal-151-3"],
+          ["core-0", "core-1", "core-2", "petal-152-0", "petal-152-1", "petal-152-2", "petal-152-3"],
+          ["core-0", "core-1", "core-2", "petal-153-0", "petal-153-1", "petal-153-2", "petal-153-3"],
+          ["core-0", "core-1", "core-2", "petal-154-0", "petal-154-1", "petal-154-2", "petal-154-3"],
+          ["core-0", "core-1", "core-2", "petal-155-0", "petal-155-1", "petal-155-2", "petal-155-3"],
+          ["core-0", "core-1", "core-2", "petal-156-0", "petal-156-1", "petal-156-2", "petal-156-3"],
+          ["core-0", "core-1", "core-2", "petal-157-0", "petal-157-1", "petal-157-2", "petal-157-3"],
+          ["core-0", "core-1", "core-2", "petal-158-0", "petal-158-1", "petal-158-2", "petal-158-3"],
+          ["core-0", "core-1", "core-2", "petal-159-0", "petal-159-1", "petal-159-2", "petal-159-3"],
+          ["core-0", "core-1", "core-2", "petal-160-0", "petal-160-1", "petal-160-2", "petal-160-3"],
+          ["core-0", "core-1", "core-2", "petal-161-0", "petal-161-1", "petal-161-2", "petal-161-3"],
+          ["core-0", "core-1", "core-2", "petal-162-0", "petal-162-1", "petal-162-2", "petal-162-3"],
+          ["core-0", "core-1", "core-2", "petal-163-0", "petal-163-1", "petal-163-2", "petal-163-3"],
+          ["core-0", "core-1", "core-2", "petal-164-0", "petal-164-1", "petal-164-2", "petal-164-3"],
+          ["core-0", "core-1", "core-2", "petal-165-0", "petal-165-1", "petal-165-2", "petal-165-3"],
+          ["core-0", "core-1", "core-2", "petal-166-0", "petal-166-1", "petal-166-2", "petal-166-3"],
+          ["core-0", "core-1", "core-2", "petal-167-0", "petal-167-1", "petal-167-2", "petal-167-3"],
+          ["core-0", "core-1", "core-2", "petal-168-0", "petal-168-1", "petal-168-2", "petal-168-3"],
+          ["core-0", "core-1", "core-2", "petal-169-0", "petal-169-1", "petal-169-2", "petal-169-3"],
+          ["core-0", "core-1", "core-2", "petal-170-0", "petal-170-1", "petal-170-2", "petal-170-3"],
+          ["core-0", "core-1", "core-2", "petal-171-0", "petal-171-1", "petal-171-2", "petal-171-3"],
+          ["core-0", "core-1", "core-2", "petal-172-0", "petal-172-1", "petal-172-2", "petal-172-3"],
+          ["core-0", "core-1", "core-2", "petal-173-0", "petal-173-1", "petal-173-2", "petal-173-3"],
+          ["core-0", "core-1", "core-2", "petal-174-0", "petal-174-1", "petal-174-2", "petal-174-3"],
+          ["core-0", "core-1", "core-2", "petal-175-0", "petal-175-1", "petal-175-2", "petal-175-3"],
+          ["core-0", "core-1", "core-2", "petal-176-0", "petal-176-1", "petal-176-2", "petal-176-3"],
+          ["core-0", "core-1", "core-2", "petal-177-0", "petal-177-1", "petal-177-2", "petal-177-3"],
+          ["core-0", "core-1", "core-2", "petal-178-0", "petal-178-1", "petal-178-2", "petal-178-3"],
+          ["core-0", "core-1", "core-2", "petal-179-0", "petal-179-1", "petal-179-2", "petal-179-3"],
+          ["core-0", "core-1", "core-2", "petal-180-0", "petal-180-1", "petal-180-2", "petal-180-3"],
+          ["core-0", "core-1", "core-2", "petal-181-0", "petal-181-1", "petal-181-2", "petal-181-3"],
+          ["core-0", "core-1", "core-2", "petal-182-0", "petal-182-1", "petal-182-2", "petal-182-3"],
+          ["core-0", "core-1", "core-2", "petal-183-0", "petal-183-1", "petal-183-2", "petal-183-3"],
+          ["core-0", "core-1", "core-2", "petal-184-0", "petal-184-1", "petal-184-2", "petal-184-3"],
+          ["core-0", "core-1", "core-2", "petal-185-0", "petal-185-1", "petal-185-2", "petal-185-3"],
+          ["core-0", "core-1", "core-2", "petal-186-0", "petal-186-1", "petal-186-2", "petal-186-3"],
+          ["core-0", "core-1", "core-2", "petal-187-0", "petal-187-1", "petal-187-2", "petal-187-3"],
+          ["core-0", "core-1", "core-2", "petal-188-0", "petal-188-1", "petal-188-2", "petal-188-3"],
+          ["core-0", "core-1", "core-2", "petal-189-0", "petal-189-1", "petal-189-2", "petal-189-3"],
+          ["core-0", "core-1", "core-2", "petal-190-0", "petal-190-1", "petal-190-2", "petal-190-3"],
+          ["core-0", "core-1", "core-2", "petal-191-0", "petal-191-1", "petal-191-2", "petal-191-3"],
+          ["core-0", "core-1", "core-2", "petal-192-0", "petal-192-1", "petal-192-2", "petal-192-3"],
+          ["core-0", "core-1", "core-2", "petal-193-0", "petal-193-1", "petal-193-2", "petal-193-3"],
+          ["core-0", "core-1", "core-2", "petal-194-0", "petal-194-1", "petal-194-2", "petal-194-3"],
+          ["core-0", "core-1", "core-2", "petal-195-0", "petal-195-1", "petal-195-2", "petal-195-3"],
+          ["core-0", "core-1", "core-2", "petal-196-0", "petal-196-1", "petal-196-2", "petal-196-3"],
+          ["core-0", "core-1", "core-2", "petal-197-0", "petal-197-1", "petal-197-2", "petal-197-3"],
+          ["core-0", "core-1", "core-2", "petal-198-0", "petal-198-1", "petal-198-2", "petal-198-3"],
+          ["core-0", "core-1", "core-2", "petal-199-0", "petal-199-1", "petal-199-2", "petal-199-3"],
+          ["core-0", "core-1", "core-2", "petal-200-0", "petal-200-1", "petal-200-2", "petal-200-3"],
+          ["core-0", "core-1", "core-2", "petal-201-0", "petal-201-1", "petal-201-2", "petal-201-3"],
+          ["core-0", "core-1", "core-2", "petal-202-0", "petal-202-1", "petal-202-2", "petal-202-3"],
+          ["core-0", "core-1", "core-2", "petal-203-0", "petal-203-1", "petal-203-2", "petal-203-3"],
+          ["core-0", "core-1", "core-2", "petal-204-0", "petal-204-1", "petal-204-2", "petal-204-3"],
+          ["core-0", "core-1", "core-2", "petal-205-0", "petal-205-1", "petal-205-2", "petal-205-3"],
+          ["core-0", "core-1", "core-2", "petal-206-0", "petal-206-1", "petal-206-2", "petal-206-3"],
+          ["core-0", "core-1", "core-2", "petal-207-0", "petal-207-1", "petal-207-2", "petal-207-3"],
+          ["core-0", "core-1", "core-2", "petal-208-0", "petal-208-1", "petal-208-2", "petal-208-3"],
+          ["core-0", "core-1", "core-2", "petal-209-0", "petal-209-1", "petal-209-2", "petal-209-3"],
+          ["core-0", "core-1", "core-2", "petal-210-0", "petal-210-1", "petal-210-2", "petal-210-3"],
+          ["core-0", "core-1", "core-2", "petal-211-0", "petal-211-1", "petal-211-2", "petal-211-3"],
+          ["core-0", "core-1", "core-2", "petal-212-0", "petal-212-1", "petal-212-2", "petal-212-3"],
+          ["core-0", "core-1", "core-2", "petal-213-0", "petal-213-1", "petal-213-2", "petal-213-3"],
+          ["core-0", "core-1", "core-2", "petal-214-0", "petal-214-1", "petal-214-2", "petal-214-3"],
+          ["core-0", "core-1", "core-2", "petal-215-0", "petal-215-1", "petal-215-2", "petal-215-3"],
+          ["core-0", "core-1", "core-2", "petal-216-0", "petal-216-1", "petal-216-2", "petal-216-3"],
+          ["core-0", "core-1", "core-2", "petal-217-0", "petal-217-1", "petal-217-2", "petal-217-3"],
+          ["core-0", "core-1", "core-2", "petal-218-0", "petal-218-1", "petal-218-2", "petal-218-3"],
+          ["core-0", "core-1", "core-2", "petal-219-0", "petal-219-1", "petal-219-2", "petal-219-3"],
+          ["core-0", "core-1", "core-2", "petal-220-0", "petal-220-1", "petal-220-2", "petal-220-3"],
+          ["core-0", "core-1", "core-2", "petal-221-0", "petal-221-1", "petal-221-2", "petal-221-3"],
+          ["core-0", "core-1", "core-2", "petal-222-0", "petal-222-1", "petal-222-2", "petal-222-3"],
+          ["core-0", "core-1", "core-2", "petal-223-0", "petal-223-1", "petal-223-2", "petal-223-3"],
+          ["core-0", "core-1", "core-2", "petal-224-0", "petal-224-1", "petal-224-2", "petal-224-3"],
+          ["core-0", "core-1", "core-2", "petal-225-0", "petal-225-1", "petal-225-2", "petal-225-3"],
+          ["core-0", "core-1", "core-2", "petal-226-0", "petal-226-1", "petal-226-2", "petal-226-3"],
+          ["core-0", "core-1", "core-2", "petal-227-0", "petal-227-1", "petal-227-2", "petal-227-3"],
+          ["core-0", "core-1", "core-2", "petal-228-0", "petal-228-1", "petal-228-2", "petal-228-3"],
+          ["core-0", "core-1", "core-2", "petal-229-0", "petal-229-1", "petal-229-2", "petal-229-3"],
+          ["core-0", "core-1", "core-2", "petal-230-0", "petal-230-1", "petal-230-2", "petal-230-3"],
+          ["core-0", "core-1", "core-2", "petal-231-0", "petal-231-1", "petal-231-2", "petal-231-3"],
+          ["core-0", "core-1", "core-2", "petal-232-0", "petal-232-1", "petal-232-2", "petal-232-3"],
+          ["core-0", "core-1", "core-2", "petal-233-0", "petal-233-1", "petal-233-2", "petal-233-3"],
+          ["core-0", "core-1", "core-2", "petal-234-0", "petal-234-1", "petal-234-2", "petal-234-3"],
+          ["core-0", "core-1", "core-2", "petal-235-0", "petal-235-1", "petal-235-2", "petal-235-3"],
+          ["core-0", "core-1", "core-2", "petal-236-0", "petal-236-1", "petal-236-2", "petal-236-3"],
+          ["core-0", "core-1", "core-2", "petal-237-0", "petal-237-1", "petal-237-2", "petal-237-3"],
+          ["core-0", "core-1", "core-2", "petal-238-0", "petal-238-1", "petal-238-2", "petal-238-3"],
+          ["core-0", "core-1", "core-2", "petal-239-0", "petal-239-1", "petal-239-2", "petal-239-3"],
+          ["core-0", "core-1", "core-2", "petal-240-0", "petal-240-1", "petal-240-2", "petal-240-3"],
+          ["core-0", "core-1", "core-2", "petal-241-0", "petal-241-1", "petal-241-2", "petal-241-3"],
+          ["core-0", "core-1", "core-2", "petal-242-0", "petal-242-1", "petal-242-2", "petal-242-3"],
+          ["core-0", "core-1", "core-2", "petal-243-0", "petal-243-1", "petal-243-2", "petal-243-3"],
+          ["core-0", "core-1", "core-2", "petal-244-0", "petal-244-1", "petal-244-2", "petal-244-3"],
+          ["core-0", "core-1", "core-2", "petal-245-0", "petal-245-1", "petal-245-2", "petal-245-3"],
+          ["core-0", "core-1", "core-2", "petal-246-0", "petal-246-1", "petal-246-2", "petal-246-3"],
+          ["core-0", "core-1", "core-2", "petal-247-0", "petal-247-1", "petal-247-2", "petal-247-3"],
+          ["core-0", "core-1", "core-2", "petal-248-0", "petal-248-1", "petal-248-2", "petal-248-3"],
+          ["core-0", "core-1", "core-2", "petal-249-0", "petal-249-1", "petal-249-2", "petal-249-3"],
+          ["core-0", "core-1", "core-2", "petal-250-0", "petal-250-1", "petal-250-2", "petal-250-3"],
+          ["core-0", "core-1", "core-2", "petal-251-0", "petal-251-1", "petal-251-2", "petal-251-3"],
+          ["core-0", "core-1", "core-2", "petal-252-0", "petal-252-1", "petal-252-2", "petal-252-3"],
+          ["core-0", "core-1", "core-2", "petal-253-0", "petal-253-1", "petal-253-2", "petal-253-3"],
+          ["core-0", "core-1", "core-2", "petal-254-0", "petal-254-1", "petal-254-2", "petal-254-3"],
+          ["core-0", "core-1", "core-2", "petal-255-0", "petal-255-1", "petal-255-2", "petal-255-3"],
+          ["core-0", "core-1", "core-2", "petal-256-0", "petal-256-1", "petal-256-2", "petal-256-3"],
+          ["core-0", "core-1", "core-2", "petal-257-0", "petal-257-1", "petal-257-2", "petal-257-3"],
+          ["core-0", "core-1", "core-2", "petal-258-0", "petal-258-1", "petal-258-2", "petal-258-3"],
+          ["core-0", "core-1", "core-2", "petal-259-0", "petal-259-1", "petal-259-2", "petal-259-3"],
+          ["core-0", "core-1", "core-2", "petal-260-0", "petal-260-1", "petal-260-2", "petal-260-3"],
+          ["core-0", "core-1", "core-2", "petal-261-0", "petal-261-1", "petal-261-2", "petal-261-3"],
+          ["core-0", "core-1", "core-2", "petal-262-0", "petal-262-1", "petal-262-2", "petal-262-3"],
+          ["core-0", "core-1", "core-2", "petal-263-0", "petal-263-1", "petal-263-2", "petal-263-3"],
+          ["core-0", "core-1", "core-2", "petal-264-0", "petal-264-1", "petal-264-2", "petal-264-3"],
+          ["core-0", "core-1", "core-2", "petal-265-0", "petal-265-1", "petal-265-2", "petal-265-3"],
+          ["core-0", "core-1", "core-2", "petal-266-0", "petal-266-1", "petal-266-2", "petal-266-3"],
+          ["core-0", "core-1", "core-2", "petal-267-0", "petal-267-1", "petal-267-2", "petal-267-3"],
+          ["core-0", "core-1", "core-2", "petal-268-0", "petal-268-1", "petal-268-2", "petal-268-3"],
+          ["core-0", "core-1", "core-2", "petal-269-0", "petal-269-1", "petal-269-2", "petal-269-3"],
+          ["core-0", "core-1", "core-2", "petal-270-0", "petal-270-1", "petal-270-2", "petal-270-3"],
+          ["core-0", "core-1", "core-2", "petal-271-0", "petal-271-1", "petal-271-2", "petal-271-3"],
+          ["core-0", "core-1", "core-2", "petal-272-0", "petal-272-1", "petal-272-2", "petal-272-3"],
+          ["core-0", "core-1", "core-2", "petal-273-0", "petal-273-1", "petal-273-2", "petal-273-3"],
+          ["core-0", "core-1", "core-2", "petal-274-0", "petal-274-1", "petal-274-2", "petal-274-3"],
+          ["core-0", "core-1", "core-2", "petal-275-0", "petal-275-1", "petal-275-2", "petal-275-3"],
+          ["core-0", "core-1", "core-2", "petal-276-0", "petal-276-1", "petal-276-2", "petal-276-3"],
+          ["core-0", "core-1", "core-2", "petal-277-0", "petal-277-1", "petal-277-2", "petal-277-3"],
+          ["core-0", "core-1", "core-2", "petal-278-0", "petal-278-1", "petal-278-2", "petal-278-3"],
+          ["core-0", "core-1", "core-2", "petal-279-0", "petal-279-1", "petal-279-2", "petal-279-3"],
+          ["core-0", "core-1", "core-2", "petal-280-0", "petal-280-1", "petal-280-2", "petal-280-3"],
+          ["core-0", "core-1", "core-2", "petal-281-0", "petal-281-1", "petal-281-2", "petal-281-3"],
+          ["core-0", "core-1", "core-2", "petal-282-0", "petal-282-1", "petal-282-2", "petal-282-3"],
+          ["core-0", "core-1", "core-2", "petal-283-0", "petal-283-1", "petal-283-2", "petal-283-3"],
+          ["core-0", "core-1", "core-2", "petal-284-0", "petal-284-1", "petal-284-2", "petal-284-3"],
+          ["core-0", "core-1", "core-2", "petal-285-0", "petal-285-1", "petal-285-2", "petal-285-3"],
+          ["core-0", "core-1", "core-2", "petal-286-0", "petal-286-1", "petal-286-2", "petal-286-3"],
+          ["core-0", "core-1", "core-2", "petal-287-0", "petal-287-1", "petal-287-2", "petal-287-3"],
+          ["core-0", "core-1", "core-2", "petal-288-0", "petal-288-1", "petal-288-2", "petal-288-3"],
+          ["core-0", "core-1", "core-2", "petal-289-0", "petal-289-1", "petal-289-2", "petal-289-3"],
+          ["core-0", "core-1", "core-2", "petal-290-0", "petal-290-1", "petal-290-2", "petal-290-3"],
+          ["core-0", "core-1", "core-2", "petal-291-0", "petal-291-1", "petal-291-2", "petal-291-3"],
+          ["core-0", "core-1", "core-2", "petal-292-0", "petal-292-1", "petal-292-2", "petal-292-3"],
+          ["core-0", "core-1", "core-2", "petal-293-0", "petal-293-1", "petal-293-2", "petal-293-3"],
+          ["core-0", "core-1", "core-2", "petal-294-0", "petal-294-1", "petal-294-2", "petal-294-3"],
+          ["core-0", "core-1", "core-2", "petal-295-0", "petal-295-1", "petal-295-2", "petal-295-3"],
+          ["core-0", "core-1", "core-2", "petal-296-0", "petal-296-1", "petal-296-2", "petal-296-3"],
+          ["core-0", "core-1", "core-2", "petal-297-0", "petal-297-1", "petal-297-2", "petal-297-3"],
+          ["core-0", "core-1", "core-2", "petal-298-0", "petal-298-1", "petal-298-2", "petal-298-3"],
+          ["core-0", "core-1", "core-2", "petal-299-0", "petal-299-1", "petal-299-2", "petal-299-3"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": true,
+        "core": ["core-0", "core-1", "core-2"],
+        "reason": "SUNFLOWER",
+        "petal_sizes": [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4],
+        "sets": 300
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A family of 300 sets: a 3-element core and 4 private elements each. Checked in linear time."
+    },
+    {
+      "id": "sf-large-negative",
+      "measure": "sunflower",
+      "lab_function": "is_sunflower",
+      "input": {
+        "sets": [
+          ["core-0", "core-1", "core-2", "petal-0-0", "petal-0-1", "petal-0-2", "petal-0-3"],
+          ["core-0", "core-1", "core-2", "petal-1-0", "petal-1-1", "petal-1-2", "petal-1-3"],
+          ["core-0", "core-1", "core-2", "petal-2-0", "petal-2-1", "petal-2-2", "petal-2-3"],
+          ["core-0", "core-1", "core-2", "petal-3-0", "petal-3-1", "petal-3-2", "petal-3-3"],
+          ["core-0", "core-1", "core-2", "petal-4-0", "petal-4-1", "petal-4-2", "petal-4-3"],
+          ["core-0", "core-1", "core-2", "petal-5-0", "petal-5-1", "petal-5-2", "petal-5-3"],
+          ["core-0", "core-1", "core-2", "petal-6-0", "petal-6-1", "petal-6-2", "petal-6-3"],
+          ["core-0", "core-1", "core-2", "petal-7-0", "petal-7-1", "petal-7-2", "petal-7-3"],
+          ["core-0", "core-1", "core-2", "petal-8-0", "petal-8-1", "petal-8-2", "petal-8-3"],
+          ["core-0", "core-1", "core-2", "petal-9-0", "petal-9-1", "petal-9-2", "petal-9-3"],
+          ["core-0", "core-1", "core-2", "petal-10-0", "petal-10-1", "petal-10-2", "petal-10-3"],
+          ["core-0", "core-1", "core-2", "petal-11-0", "petal-11-1", "petal-11-2", "petal-11-3"],
+          ["core-0", "core-1", "core-2", "petal-12-0", "petal-12-1", "petal-12-2", "petal-12-3"],
+          ["core-0", "core-1", "core-2", "petal-13-0", "petal-13-1", "petal-13-2", "petal-13-3"],
+          ["core-0", "core-1", "core-2", "petal-14-0", "petal-14-1", "petal-14-2", "petal-14-3"],
+          ["core-0", "core-1", "core-2", "petal-15-0", "petal-15-1", "petal-15-2", "petal-15-3"],
+          ["core-0", "core-1", "core-2", "petal-16-0", "petal-16-1", "petal-16-2", "petal-16-3"],
+          ["core-0", "core-1", "core-2", "petal-17-0", "petal-17-1", "petal-17-2", "petal-17-3"],
+          ["core-0", "core-1", "core-2", "petal-18-0", "petal-18-1", "petal-18-2", "petal-18-3"],
+          ["core-0", "core-1", "core-2", "petal-19-0", "petal-19-1", "petal-19-2", "petal-19-3"],
+          ["core-0", "core-1", "core-2", "petal-20-0", "petal-20-1", "petal-20-2", "petal-20-3"],
+          ["core-0", "core-1", "core-2", "petal-21-0", "petal-21-1", "petal-21-2", "petal-21-3"],
+          ["core-0", "core-1", "core-2", "petal-22-0", "petal-22-1", "petal-22-2", "petal-22-3"],
+          ["core-0", "core-1", "core-2", "petal-23-0", "petal-23-1", "petal-23-2", "petal-23-3"],
+          ["core-0", "core-1", "core-2", "petal-24-0", "petal-24-1", "petal-24-2", "petal-24-3"],
+          ["core-0", "core-1", "core-2", "petal-25-0", "petal-25-1", "petal-25-2", "petal-25-3"],
+          ["core-0", "core-1", "core-2", "petal-26-0", "petal-26-1", "petal-26-2", "petal-26-3"],
+          ["core-0", "core-1", "core-2", "petal-27-0", "petal-27-1", "petal-27-2", "petal-27-3"],
+          ["core-0", "core-1", "core-2", "petal-28-0", "petal-28-1", "petal-28-2", "petal-28-3"],
+          ["core-0", "core-1", "core-2", "petal-29-0", "petal-29-1", "petal-29-2", "petal-29-3"],
+          ["core-0", "core-1", "core-2", "petal-30-0", "petal-30-1", "petal-30-2", "petal-30-3"],
+          ["core-0", "core-1", "core-2", "petal-31-0", "petal-31-1", "petal-31-2", "petal-31-3"],
+          ["core-0", "core-1", "core-2", "petal-32-0", "petal-32-1", "petal-32-2", "petal-32-3"],
+          ["core-0", "core-1", "core-2", "petal-33-0", "petal-33-1", "petal-33-2", "petal-33-3"],
+          ["core-0", "core-1", "core-2", "petal-34-0", "petal-34-1", "petal-34-2", "petal-34-3"],
+          ["core-0", "core-1", "core-2", "petal-35-0", "petal-35-1", "petal-35-2", "petal-35-3"],
+          ["core-0", "core-1", "core-2", "petal-36-0", "petal-36-1", "petal-36-2", "petal-36-3"],
+          ["core-0", "core-1", "core-2", "petal-37-0", "petal-37-1", "petal-37-2", "petal-37-3"],
+          ["core-0", "core-1", "core-2", "petal-38-0", "petal-38-1", "petal-38-2", "petal-38-3"],
+          ["core-0", "core-1", "core-2", "petal-39-0", "petal-39-1", "petal-39-2", "petal-39-3"],
+          ["core-0", "core-1", "core-2", "petal-40-0", "petal-40-1", "petal-40-2", "petal-40-3"],
+          ["core-0", "core-1", "core-2", "petal-41-0", "petal-41-1", "petal-41-2", "petal-41-3"],
+          ["core-0", "core-1", "core-2", "petal-42-0", "petal-42-1", "petal-42-2", "petal-42-3"],
+          ["core-0", "core-1", "core-2", "petal-43-0", "petal-43-1", "petal-43-2", "petal-43-3"],
+          ["core-0", "core-1", "core-2", "petal-44-0", "petal-44-1", "petal-44-2", "petal-44-3"],
+          ["core-0", "core-1", "core-2", "petal-45-0", "petal-45-1", "petal-45-2", "petal-45-3"],
+          ["core-0", "core-1", "core-2", "petal-46-0", "petal-46-1", "petal-46-2", "petal-46-3"],
+          ["core-0", "core-1", "core-2", "petal-47-0", "petal-47-1", "petal-47-2", "petal-47-3"],
+          ["core-0", "core-1", "core-2", "petal-48-0", "petal-48-1", "petal-48-2", "petal-48-3"],
+          ["core-0", "core-1", "core-2", "petal-49-0", "petal-49-1", "petal-49-2", "petal-49-3"],
+          ["core-0", "core-1", "core-2", "petal-50-0", "petal-50-1", "petal-50-2", "petal-50-3"],
+          ["core-0", "core-1", "core-2", "petal-51-0", "petal-51-1", "petal-51-2", "petal-51-3"],
+          ["core-0", "core-1", "core-2", "petal-52-0", "petal-52-1", "petal-52-2", "petal-52-3"],
+          ["core-0", "core-1", "core-2", "petal-53-0", "petal-53-1", "petal-53-2", "petal-53-3"],
+          ["core-0", "core-1", "core-2", "petal-54-0", "petal-54-1", "petal-54-2", "petal-54-3"],
+          ["core-0", "core-1", "core-2", "petal-55-0", "petal-55-1", "petal-55-2", "petal-55-3"],
+          ["core-0", "core-1", "core-2", "petal-56-0", "petal-56-1", "petal-56-2", "petal-56-3"],
+          ["core-0", "core-1", "core-2", "petal-57-0", "petal-57-1", "petal-57-2", "petal-57-3"],
+          ["core-0", "core-1", "core-2", "petal-58-0", "petal-58-1", "petal-58-2", "petal-58-3"],
+          ["core-0", "core-1", "core-2", "petal-59-0", "petal-59-1", "petal-59-2", "petal-59-3"],
+          ["core-0", "core-1", "core-2", "petal-60-0", "petal-60-1", "petal-60-2", "petal-60-3"],
+          ["core-0", "core-1", "core-2", "petal-61-0", "petal-61-1", "petal-61-2", "petal-61-3"],
+          ["core-0", "core-1", "core-2", "petal-62-0", "petal-62-1", "petal-62-2", "petal-62-3"],
+          ["core-0", "core-1", "core-2", "petal-63-0", "petal-63-1", "petal-63-2", "petal-63-3"],
+          ["core-0", "core-1", "core-2", "petal-64-0", "petal-64-1", "petal-64-2", "petal-64-3"],
+          ["core-0", "core-1", "core-2", "petal-65-0", "petal-65-1", "petal-65-2", "petal-65-3"],
+          ["core-0", "core-1", "core-2", "petal-66-0", "petal-66-1", "petal-66-2", "petal-66-3"],
+          ["core-0", "core-1", "core-2", "petal-67-0", "petal-67-1", "petal-67-2", "petal-67-3"],
+          ["core-0", "core-1", "core-2", "petal-68-0", "petal-68-1", "petal-68-2", "petal-68-3"],
+          ["core-0", "core-1", "core-2", "petal-69-0", "petal-69-1", "petal-69-2", "petal-69-3"],
+          ["core-0", "core-1", "core-2", "petal-70-0", "petal-70-1", "petal-70-2", "petal-70-3"],
+          ["core-0", "core-1", "core-2", "petal-71-0", "petal-71-1", "petal-71-2", "petal-71-3"],
+          ["core-0", "core-1", "core-2", "petal-72-0", "petal-72-1", "petal-72-2", "petal-72-3"],
+          ["core-0", "core-1", "core-2", "petal-73-0", "petal-73-1", "petal-73-2", "petal-73-3"],
+          ["core-0", "core-1", "core-2", "petal-74-0", "petal-74-1", "petal-74-2", "petal-74-3"],
+          ["core-0", "core-1", "core-2", "petal-75-0", "petal-75-1", "petal-75-2", "petal-75-3"],
+          ["core-0", "core-1", "core-2", "petal-76-0", "petal-76-1", "petal-76-2", "petal-76-3"],
+          ["core-0", "core-1", "core-2", "petal-77-0", "petal-77-1", "petal-77-2", "petal-77-3"],
+          ["core-0", "core-1", "core-2", "petal-78-0", "petal-78-1", "petal-78-2", "petal-78-3"],
+          ["core-0", "core-1", "core-2", "petal-79-0", "petal-79-1", "petal-79-2", "petal-79-3"],
+          ["core-0", "core-1", "core-2", "petal-80-0", "petal-80-1", "petal-80-2", "petal-80-3"],
+          ["core-0", "core-1", "core-2", "petal-81-0", "petal-81-1", "petal-81-2", "petal-81-3"],
+          ["core-0", "core-1", "core-2", "petal-82-0", "petal-82-1", "petal-82-2", "petal-82-3"],
+          ["core-0", "core-1", "core-2", "petal-83-0", "petal-83-1", "petal-83-2", "petal-83-3"],
+          ["core-0", "core-1", "core-2", "petal-84-0", "petal-84-1", "petal-84-2", "petal-84-3"],
+          ["core-0", "core-1", "core-2", "petal-85-0", "petal-85-1", "petal-85-2", "petal-85-3"],
+          ["core-0", "core-1", "core-2", "petal-86-0", "petal-86-1", "petal-86-2", "petal-86-3"],
+          ["core-0", "core-1", "core-2", "petal-87-0", "petal-87-1", "petal-87-2", "petal-87-3"],
+          ["core-0", "core-1", "core-2", "petal-88-0", "petal-88-1", "petal-88-2", "petal-88-3"],
+          ["core-0", "core-1", "core-2", "petal-89-0", "petal-89-1", "petal-89-2", "petal-89-3"],
+          ["core-0", "core-1", "core-2", "petal-90-0", "petal-90-1", "petal-90-2", "petal-90-3"],
+          ["core-0", "core-1", "core-2", "petal-91-0", "petal-91-1", "petal-91-2", "petal-91-3"],
+          ["core-0", "core-1", "core-2", "petal-92-0", "petal-92-1", "petal-92-2", "petal-92-3"],
+          ["core-0", "core-1", "core-2", "petal-93-0", "petal-93-1", "petal-93-2", "petal-93-3"],
+          ["core-0", "core-1", "core-2", "petal-94-0", "petal-94-1", "petal-94-2", "petal-94-3"],
+          ["core-0", "core-1", "core-2", "petal-95-0", "petal-95-1", "petal-95-2", "petal-95-3"],
+          ["core-0", "core-1", "core-2", "petal-96-0", "petal-96-1", "petal-96-2", "petal-96-3"],
+          ["core-0", "core-1", "core-2", "petal-97-0", "petal-97-1", "petal-97-2", "petal-97-3"],
+          ["core-0", "core-1", "core-2", "petal-98-0", "petal-98-1", "petal-98-2", "petal-98-3"],
+          ["core-0", "core-1", "core-2", "petal-99-0", "petal-99-1", "petal-99-2", "petal-99-3"],
+          ["core-0", "core-1", "core-2", "petal-100-0", "petal-100-1", "petal-100-2", "petal-100-3"],
+          ["core-0", "core-1", "core-2", "petal-101-0", "petal-101-1", "petal-101-2", "petal-101-3"],
+          ["core-0", "core-1", "core-2", "petal-102-0", "petal-102-1", "petal-102-2", "petal-102-3"],
+          ["core-0", "core-1", "core-2", "petal-103-0", "petal-103-1", "petal-103-2", "petal-103-3"],
+          ["core-0", "core-1", "core-2", "petal-104-0", "petal-104-1", "petal-104-2", "petal-104-3"],
+          ["core-0", "core-1", "core-2", "petal-105-0", "petal-105-1", "petal-105-2", "petal-105-3"],
+          ["core-0", "core-1", "core-2", "petal-106-0", "petal-106-1", "petal-106-2", "petal-106-3"],
+          ["core-0", "core-1", "core-2", "petal-107-0", "petal-107-1", "petal-107-2", "petal-107-3"],
+          ["core-0", "core-1", "core-2", "petal-108-0", "petal-108-1", "petal-108-2", "petal-108-3"],
+          ["core-0", "core-1", "core-2", "petal-109-0", "petal-109-1", "petal-109-2", "petal-109-3"],
+          ["core-0", "core-1", "core-2", "petal-110-0", "petal-110-1", "petal-110-2", "petal-110-3"],
+          ["core-0", "core-1", "core-2", "petal-111-0", "petal-111-1", "petal-111-2", "petal-111-3"],
+          ["core-0", "core-1", "core-2", "petal-112-0", "petal-112-1", "petal-112-2", "petal-112-3"],
+          ["core-0", "core-1", "core-2", "petal-113-0", "petal-113-1", "petal-113-2", "petal-113-3"],
+          ["core-0", "core-1", "core-2", "petal-114-0", "petal-114-1", "petal-114-2", "petal-114-3"],
+          ["core-0", "core-1", "core-2", "petal-115-0", "petal-115-1", "petal-115-2", "petal-115-3"],
+          ["core-0", "core-1", "core-2", "petal-116-0", "petal-116-1", "petal-116-2", "petal-116-3"],
+          ["core-0", "core-1", "core-2", "petal-117-0", "petal-117-1", "petal-117-2", "petal-117-3"],
+          ["core-0", "core-1", "core-2", "petal-118-0", "petal-118-1", "petal-118-2", "petal-118-3"],
+          ["core-0", "core-1", "core-2", "petal-119-0", "petal-119-1", "petal-119-2", "petal-119-3"],
+          ["core-0", "core-1", "core-2", "petal-120-0", "petal-120-1", "petal-120-2", "petal-120-3"],
+          ["core-0", "core-1", "core-2", "petal-121-0", "petal-121-1", "petal-121-2", "petal-121-3"],
+          ["core-0", "core-1", "core-2", "petal-122-0", "petal-122-1", "petal-122-2", "petal-122-3"],
+          ["core-0", "core-1", "core-2", "petal-123-0", "petal-123-1", "petal-123-2", "petal-123-3"],
+          ["core-0", "core-1", "core-2", "petal-124-0", "petal-124-1", "petal-124-2", "petal-124-3"],
+          ["core-0", "core-1", "core-2", "petal-125-0", "petal-125-1", "petal-125-2", "petal-125-3"],
+          ["core-0", "core-1", "core-2", "petal-126-0", "petal-126-1", "petal-126-2", "petal-126-3"],
+          ["core-0", "core-1", "core-2", "petal-127-0", "petal-127-1", "petal-127-2", "petal-127-3"],
+          ["core-0", "core-1", "core-2", "petal-128-0", "petal-128-1", "petal-128-2", "petal-128-3"],
+          ["core-0", "core-1", "core-2", "petal-129-0", "petal-129-1", "petal-129-2", "petal-129-3"],
+          ["core-0", "core-1", "core-2", "petal-130-0", "petal-130-1", "petal-130-2", "petal-130-3"],
+          ["core-0", "core-1", "core-2", "petal-131-0", "petal-131-1", "petal-131-2", "petal-131-3"],
+          ["core-0", "core-1", "core-2", "petal-132-0", "petal-132-1", "petal-132-2", "petal-132-3"],
+          ["core-0", "core-1", "core-2", "petal-133-0", "petal-133-1", "petal-133-2", "petal-133-3"],
+          ["core-0", "core-1", "core-2", "petal-134-0", "petal-134-1", "petal-134-2", "petal-134-3"],
+          ["core-0", "core-1", "core-2", "petal-135-0", "petal-135-1", "petal-135-2", "petal-135-3"],
+          ["core-0", "core-1", "core-2", "petal-136-0", "petal-136-1", "petal-136-2", "petal-136-3"],
+          ["core-0", "core-1", "core-2", "petal-137-0", "petal-137-1", "petal-137-2", "petal-137-3"],
+          ["core-0", "core-1", "core-2", "petal-138-0", "petal-138-1", "petal-138-2", "petal-138-3"],
+          ["core-0", "core-1", "core-2", "petal-139-0", "petal-139-1", "petal-139-2", "petal-139-3"],
+          ["core-0", "core-1", "core-2", "petal-140-0", "petal-140-1", "petal-140-2", "petal-140-3"],
+          ["core-0", "core-1", "core-2", "petal-141-0", "petal-141-1", "petal-141-2", "petal-141-3"],
+          ["core-0", "core-1", "core-2", "petal-142-0", "petal-142-1", "petal-142-2", "petal-142-3"],
+          ["core-0", "core-1", "core-2", "petal-143-0", "petal-143-1", "petal-143-2", "petal-143-3"],
+          ["core-0", "core-1", "core-2", "petal-144-0", "petal-144-1", "petal-144-2", "petal-144-3"],
+          ["core-0", "core-1", "core-2", "petal-145-0", "petal-145-1", "petal-145-2", "petal-145-3"],
+          ["core-0", "core-1", "core-2", "petal-146-0", "petal-146-1", "petal-146-2", "petal-146-3"],
+          ["core-0", "core-1", "core-2", "petal-147-0", "petal-147-1", "petal-147-2", "petal-147-3"],
+          ["core-0", "core-1", "core-2", "petal-148-0", "petal-148-1", "petal-148-2", "petal-148-3"],
+          ["core-0", "core-1", "core-2", "petal-149-0", "petal-149-1", "petal-149-2", "petal-149-3"],
+          ["core-0", "core-1", "core-2", "petal-150-0", "petal-150-1", "petal-150-2", "petal-150-3"],
+          ["core-0", "core-1", "core-2", "petal-151-0", "petal-151-1", "petal-151-2", "petal-151-3"],
+          ["core-0", "core-1", "core-2", "petal-152-0", "petal-152-1", "petal-152-2", "petal-152-3"],
+          ["core-0", "core-1", "core-2", "petal-153-0", "petal-153-1", "petal-153-2", "petal-153-3"],
+          ["core-0", "core-1", "core-2", "petal-154-0", "petal-154-1", "petal-154-2", "petal-154-3"],
+          ["core-0", "core-1", "core-2", "petal-155-0", "petal-155-1", "petal-155-2", "petal-155-3"],
+          ["core-0", "core-1", "core-2", "petal-156-0", "petal-156-1", "petal-156-2", "petal-156-3"],
+          ["core-0", "core-1", "core-2", "petal-157-0", "petal-157-1", "petal-157-2", "petal-157-3"],
+          ["core-0", "core-1", "core-2", "petal-158-0", "petal-158-1", "petal-158-2", "petal-158-3"],
+          ["core-0", "core-1", "core-2", "petal-159-0", "petal-159-1", "petal-159-2", "petal-159-3"],
+          ["core-0", "core-1", "core-2", "petal-160-0", "petal-160-1", "petal-160-2", "petal-160-3"],
+          ["core-0", "core-1", "core-2", "petal-161-0", "petal-161-1", "petal-161-2", "petal-161-3"],
+          ["core-0", "core-1", "core-2", "petal-162-0", "petal-162-1", "petal-162-2", "petal-162-3"],
+          ["core-0", "core-1", "core-2", "petal-163-0", "petal-163-1", "petal-163-2", "petal-163-3"],
+          ["core-0", "core-1", "core-2", "petal-164-0", "petal-164-1", "petal-164-2", "petal-164-3"],
+          ["core-0", "core-1", "core-2", "petal-165-0", "petal-165-1", "petal-165-2", "petal-165-3"],
+          ["core-0", "core-1", "core-2", "petal-166-0", "petal-166-1", "petal-166-2", "petal-166-3"],
+          ["core-0", "core-1", "core-2", "petal-167-0", "petal-167-1", "petal-167-2", "petal-167-3"],
+          ["core-0", "core-1", "core-2", "petal-168-0", "petal-168-1", "petal-168-2", "petal-168-3"],
+          ["core-0", "core-1", "core-2", "petal-169-0", "petal-169-1", "petal-169-2", "petal-169-3"],
+          ["core-0", "core-1", "core-2", "petal-170-0", "petal-170-1", "petal-170-2", "petal-170-3"],
+          ["core-0", "core-1", "core-2", "petal-171-0", "petal-171-1", "petal-171-2", "petal-171-3"],
+          ["core-0", "core-1", "core-2", "petal-172-0", "petal-172-1", "petal-172-2", "petal-172-3"],
+          ["core-0", "core-1", "core-2", "petal-173-0", "petal-173-1", "petal-173-2", "petal-173-3"],
+          ["core-0", "core-1", "core-2", "petal-174-0", "petal-174-1", "petal-174-2", "petal-174-3"],
+          ["core-0", "core-1", "core-2", "petal-175-0", "petal-175-1", "petal-175-2", "petal-175-3"],
+          ["core-0", "core-1", "core-2", "petal-176-0", "petal-176-1", "petal-176-2", "petal-176-3"],
+          ["core-0", "core-1", "core-2", "petal-177-0", "petal-177-1", "petal-177-2", "petal-177-3"],
+          ["core-0", "core-1", "core-2", "petal-178-0", "petal-178-1", "petal-178-2", "petal-178-3"],
+          ["core-0", "core-1", "core-2", "petal-179-0", "petal-179-1", "petal-179-2", "petal-179-3"],
+          ["core-0", "core-1", "core-2", "petal-180-0", "petal-180-1", "petal-180-2", "petal-180-3"],
+          ["core-0", "core-1", "core-2", "petal-181-0", "petal-181-1", "petal-181-2", "petal-181-3"],
+          ["core-0", "core-1", "core-2", "petal-182-0", "petal-182-1", "petal-182-2", "petal-182-3"],
+          ["core-0", "core-1", "core-2", "petal-183-0", "petal-183-1", "petal-183-2", "petal-183-3"],
+          ["core-0", "core-1", "core-2", "petal-184-0", "petal-184-1", "petal-184-2", "petal-184-3"],
+          ["core-0", "core-1", "core-2", "petal-185-0", "petal-185-1", "petal-185-2", "petal-185-3"],
+          ["core-0", "core-1", "core-2", "petal-186-0", "petal-186-1", "petal-186-2", "petal-186-3"],
+          ["core-0", "core-1", "core-2", "petal-187-0", "petal-187-1", "petal-187-2", "petal-187-3"],
+          ["core-0", "core-1", "core-2", "petal-188-0", "petal-188-1", "petal-188-2", "petal-188-3"],
+          ["core-0", "core-1", "core-2", "petal-189-0", "petal-189-1", "petal-189-2", "petal-189-3"],
+          ["core-0", "core-1", "core-2", "petal-190-0", "petal-190-1", "petal-190-2", "petal-190-3"],
+          ["core-0", "core-1", "core-2", "petal-191-0", "petal-191-1", "petal-191-2", "petal-191-3"],
+          ["core-0", "core-1", "core-2", "petal-192-0", "petal-192-1", "petal-192-2", "petal-192-3"],
+          ["core-0", "core-1", "core-2", "petal-193-0", "petal-193-1", "petal-193-2", "petal-193-3"],
+          ["core-0", "core-1", "core-2", "petal-194-0", "petal-194-1", "petal-194-2", "petal-194-3"],
+          ["core-0", "core-1", "core-2", "petal-195-0", "petal-195-1", "petal-195-2", "petal-195-3"],
+          ["core-0", "core-1", "core-2", "petal-196-0", "petal-196-1", "petal-196-2", "petal-196-3"],
+          ["core-0", "core-1", "core-2", "petal-197-0", "petal-197-1", "petal-197-2", "petal-197-3"],
+          ["core-0", "core-1", "core-2", "petal-198-0", "petal-198-1", "petal-198-2", "petal-198-3"],
+          ["core-0", "core-1", "core-2", "petal-199-0", "petal-199-1", "petal-199-2", "petal-199-3"],
+          ["core-0", "core-1", "core-2", "petal-200-0", "petal-200-1", "petal-200-2", "petal-200-3"],
+          ["core-0", "core-1", "core-2", "petal-201-0", "petal-201-1", "petal-201-2", "petal-201-3"],
+          ["core-0", "core-1", "core-2", "petal-202-0", "petal-202-1", "petal-202-2", "petal-202-3"],
+          ["core-0", "core-1", "core-2", "petal-203-0", "petal-203-1", "petal-203-2", "petal-203-3"],
+          ["core-0", "core-1", "core-2", "petal-204-0", "petal-204-1", "petal-204-2", "petal-204-3"],
+          ["core-0", "core-1", "core-2", "petal-205-0", "petal-205-1", "petal-205-2", "petal-205-3"],
+          ["core-0", "core-1", "core-2", "petal-206-0", "petal-206-1", "petal-206-2", "petal-206-3"],
+          ["core-0", "core-1", "core-2", "petal-207-0", "petal-207-1", "petal-207-2", "petal-207-3"],
+          ["core-0", "core-1", "core-2", "petal-208-0", "petal-208-1", "petal-208-2", "petal-208-3"],
+          ["core-0", "core-1", "core-2", "petal-209-0", "petal-209-1", "petal-209-2", "petal-209-3"],
+          ["core-0", "core-1", "core-2", "petal-210-0", "petal-210-1", "petal-210-2", "petal-210-3"],
+          ["core-0", "core-1", "core-2", "petal-211-0", "petal-211-1", "petal-211-2", "petal-211-3"],
+          ["core-0", "core-1", "core-2", "petal-212-0", "petal-212-1", "petal-212-2", "petal-212-3"],
+          ["core-0", "core-1", "core-2", "petal-213-0", "petal-213-1", "petal-213-2", "petal-213-3"],
+          ["core-0", "core-1", "core-2", "petal-214-0", "petal-214-1", "petal-214-2", "petal-214-3"],
+          ["core-0", "core-1", "core-2", "petal-215-0", "petal-215-1", "petal-215-2", "petal-215-3"],
+          ["core-0", "core-1", "core-2", "petal-216-0", "petal-216-1", "petal-216-2", "petal-216-3"],
+          ["core-0", "core-1", "core-2", "petal-217-0", "petal-217-1", "petal-217-2", "petal-217-3"],
+          ["core-0", "core-1", "core-2", "petal-218-0", "petal-218-1", "petal-218-2", "petal-218-3"],
+          ["core-0", "core-1", "core-2", "petal-219-0", "petal-219-1", "petal-219-2", "petal-219-3"],
+          ["core-0", "core-1", "core-2", "petal-220-0", "petal-220-1", "petal-220-2", "petal-220-3"],
+          ["core-0", "core-1", "core-2", "petal-221-0", "petal-221-1", "petal-221-2", "petal-221-3"],
+          ["core-0", "core-1", "core-2", "petal-222-0", "petal-222-1", "petal-222-2", "petal-222-3"],
+          ["core-0", "core-1", "core-2", "petal-223-0", "petal-223-1", "petal-223-2", "petal-223-3"],
+          ["core-0", "core-1", "core-2", "petal-224-0", "petal-224-1", "petal-224-2", "petal-224-3"],
+          ["core-0", "core-1", "core-2", "petal-225-0", "petal-225-1", "petal-225-2", "petal-225-3"],
+          ["core-0", "core-1", "core-2", "petal-226-0", "petal-226-1", "petal-226-2", "petal-226-3"],
+          ["core-0", "core-1", "core-2", "petal-227-0", "petal-227-1", "petal-227-2", "petal-227-3"],
+          ["core-0", "core-1", "core-2", "petal-228-0", "petal-228-1", "petal-228-2", "petal-228-3"],
+          ["core-0", "core-1", "core-2", "petal-229-0", "petal-229-1", "petal-229-2", "petal-229-3"],
+          ["core-0", "core-1", "core-2", "petal-230-0", "petal-230-1", "petal-230-2", "petal-230-3"],
+          ["core-0", "core-1", "core-2", "petal-231-0", "petal-231-1", "petal-231-2", "petal-231-3"],
+          ["core-0", "core-1", "core-2", "petal-232-0", "petal-232-1", "petal-232-2", "petal-232-3"],
+          ["core-0", "core-1", "core-2", "petal-233-0", "petal-233-1", "petal-233-2", "petal-233-3"],
+          ["core-0", "core-1", "core-2", "petal-234-0", "petal-234-1", "petal-234-2", "petal-234-3"],
+          ["core-0", "core-1", "core-2", "petal-235-0", "petal-235-1", "petal-235-2", "petal-235-3"],
+          ["core-0", "core-1", "core-2", "petal-236-0", "petal-236-1", "petal-236-2", "petal-236-3"],
+          ["core-0", "core-1", "core-2", "petal-237-0", "petal-237-1", "petal-237-2", "petal-237-3"],
+          ["core-0", "core-1", "core-2", "petal-238-0", "petal-238-1", "petal-238-2", "petal-238-3"],
+          ["core-0", "core-1", "core-2", "petal-239-0", "petal-239-1", "petal-239-2", "petal-239-3"],
+          ["core-0", "core-1", "core-2", "petal-240-0", "petal-240-1", "petal-240-2", "petal-240-3"],
+          ["core-0", "core-1", "core-2", "petal-241-0", "petal-241-1", "petal-241-2", "petal-241-3"],
+          ["core-0", "core-1", "core-2", "petal-242-0", "petal-242-1", "petal-242-2", "petal-242-3"],
+          ["core-0", "core-1", "core-2", "petal-243-0", "petal-243-1", "petal-243-2", "petal-243-3"],
+          ["core-0", "core-1", "core-2", "petal-244-0", "petal-244-1", "petal-244-2", "petal-244-3"],
+          ["core-0", "core-1", "core-2", "petal-245-0", "petal-245-1", "petal-245-2", "petal-245-3"],
+          ["core-0", "core-1", "core-2", "petal-246-0", "petal-246-1", "petal-246-2", "petal-246-3"],
+          ["core-0", "core-1", "core-2", "petal-247-0", "petal-247-1", "petal-247-2", "petal-247-3"],
+          ["core-0", "core-1", "core-2", "petal-248-0", "petal-248-1", "petal-248-2", "petal-248-3"],
+          ["core-0", "core-1", "core-2", "petal-249-0", "petal-249-1", "petal-249-2", "petal-249-3"],
+          ["core-0", "core-1", "core-2", "petal-250-0", "petal-250-1", "petal-250-2", "petal-250-3"],
+          ["core-0", "core-1", "core-2", "petal-251-0", "petal-251-1", "petal-251-2", "petal-251-3"],
+          ["core-0", "core-1", "core-2", "petal-252-0", "petal-252-1", "petal-252-2", "petal-252-3"],
+          ["core-0", "core-1", "core-2", "petal-253-0", "petal-253-1", "petal-253-2", "petal-253-3"],
+          ["core-0", "core-1", "core-2", "petal-254-0", "petal-254-1", "petal-254-2", "petal-254-3"],
+          ["core-0", "core-1", "core-2", "petal-255-0", "petal-255-1", "petal-255-2", "petal-255-3"],
+          ["core-0", "core-1", "core-2", "petal-256-0", "petal-256-1", "petal-256-2", "petal-256-3"],
+          ["core-0", "core-1", "core-2", "petal-257-0", "petal-257-1", "petal-257-2", "petal-257-3"],
+          ["core-0", "core-1", "core-2", "petal-258-0", "petal-258-1", "petal-258-2", "petal-258-3"],
+          ["core-0", "core-1", "core-2", "petal-259-0", "petal-259-1", "petal-259-2", "petal-259-3"],
+          ["core-0", "core-1", "core-2", "petal-260-0", "petal-260-1", "petal-260-2", "petal-260-3"],
+          ["core-0", "core-1", "core-2", "petal-261-0", "petal-261-1", "petal-261-2", "petal-261-3"],
+          ["core-0", "core-1", "core-2", "petal-262-0", "petal-262-1", "petal-262-2", "petal-262-3"],
+          ["core-0", "core-1", "core-2", "petal-263-0", "petal-263-1", "petal-263-2", "petal-263-3"],
+          ["core-0", "core-1", "core-2", "petal-264-0", "petal-264-1", "petal-264-2", "petal-264-3"],
+          ["core-0", "core-1", "core-2", "petal-265-0", "petal-265-1", "petal-265-2", "petal-265-3"],
+          ["core-0", "core-1", "core-2", "petal-266-0", "petal-266-1", "petal-266-2", "petal-266-3"],
+          ["core-0", "core-1", "core-2", "petal-267-0", "petal-267-1", "petal-267-2", "petal-267-3"],
+          ["core-0", "core-1", "core-2", "petal-268-0", "petal-268-1", "petal-268-2", "petal-268-3"],
+          ["core-0", "core-1", "core-2", "petal-269-0", "petal-269-1", "petal-269-2", "petal-269-3"],
+          ["core-0", "core-1", "core-2", "petal-270-0", "petal-270-1", "petal-270-2", "petal-270-3"],
+          ["core-0", "core-1", "core-2", "petal-271-0", "petal-271-1", "petal-271-2", "petal-271-3"],
+          ["core-0", "core-1", "core-2", "petal-272-0", "petal-272-1", "petal-272-2", "petal-272-3"],
+          ["core-0", "core-1", "core-2", "petal-273-0", "petal-273-1", "petal-273-2", "petal-273-3"],
+          ["core-0", "core-1", "core-2", "petal-274-0", "petal-274-1", "petal-274-2", "petal-274-3"],
+          ["core-0", "core-1", "core-2", "petal-275-0", "petal-275-1", "petal-275-2", "petal-275-3"],
+          ["core-0", "core-1", "core-2", "petal-276-0", "petal-276-1", "petal-276-2", "petal-276-3"],
+          ["core-0", "core-1", "core-2", "petal-277-0", "petal-277-1", "petal-277-2", "petal-277-3"],
+          ["core-0", "core-1", "core-2", "petal-278-0", "petal-278-1", "petal-278-2", "petal-278-3"],
+          ["core-0", "core-1", "core-2", "petal-279-0", "petal-279-1", "petal-279-2", "petal-279-3"],
+          ["core-0", "core-1", "core-2", "petal-280-0", "petal-280-1", "petal-280-2", "petal-280-3"],
+          ["core-0", "core-1", "core-2", "petal-281-0", "petal-281-1", "petal-281-2", "petal-281-3"],
+          ["core-0", "core-1", "core-2", "petal-282-0", "petal-282-1", "petal-282-2", "petal-282-3"],
+          ["core-0", "core-1", "core-2", "petal-283-0", "petal-283-1", "petal-283-2", "petal-283-3"],
+          ["core-0", "core-1", "core-2", "petal-284-0", "petal-284-1", "petal-284-2", "petal-284-3"],
+          ["core-0", "core-1", "core-2", "petal-285-0", "petal-285-1", "petal-285-2", "petal-285-3"],
+          ["core-0", "core-1", "core-2", "petal-286-0", "petal-286-1", "petal-286-2", "petal-286-3"],
+          ["core-0", "core-1", "core-2", "petal-287-0", "petal-287-1", "petal-287-2", "petal-287-3"],
+          ["core-0", "core-1", "core-2", "petal-288-0", "petal-288-1", "petal-288-2", "petal-288-3"],
+          ["core-0", "core-1", "core-2", "petal-289-0", "petal-289-1", "petal-289-2", "petal-289-3"],
+          ["core-0", "core-1", "core-2", "petal-290-0", "petal-290-1", "petal-290-2", "petal-290-3"],
+          ["core-0", "core-1", "core-2", "petal-291-0", "petal-291-1", "petal-291-2", "petal-291-3"],
+          ["core-0", "core-1", "core-2", "petal-292-0", "petal-292-1", "petal-292-2", "petal-292-3"],
+          ["core-0", "core-1", "core-2", "petal-293-0", "petal-293-1", "petal-293-2", "petal-293-3"],
+          ["core-0", "core-1", "core-2", "petal-294-0", "petal-294-1", "petal-294-2", "petal-294-3"],
+          ["core-0", "core-1", "core-2", "petal-295-0", "petal-295-1", "petal-295-2", "petal-295-3"],
+          ["core-0", "core-1", "core-2", "petal-296-0", "petal-296-1", "petal-296-2", "petal-296-3"],
+          ["core-0", "core-1", "core-2", "petal-297-0", "petal-297-1", "petal-297-2", "petal-297-3"],
+          ["core-0", "core-1", "core-2", "petal-298-0", "petal-298-1", "petal-298-2", "petal-298-3"],
+          ["core-0", "core-1", "core-2", "petal-299-0", "petal-299-1", "petal-299-2", "petal-299-3", "petal-7-2"]
+        ]
+      },
+      "expected": {
+        "is_sunflower": false,
+        "core": ["core-0", "core-1", "core-2"],
+        "reason": "PETALS_OVERLAP",
+        "witness": {
+          "element": "petal-7-2",
+          "sets": [7, 299]
+        },
+        "sets": 300
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The same family with one element of petal 7 repeated in the last set: the shared element is the witness."
+    },
+    {
+      "id": "aff-origin",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "location": [0, 0],
+        "gravity": 1,
+        "magnetism": 1
+      },
+      "expected": {
+        "score": 2.0
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Item at actor and agent: 1/1 + 1/1 = 2."
+    },
+    {
+      "id": "aff-unit",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [10, 0],
+        "location": [3, 4],
+        "gravity": 1,
+        "magnetism": 0.5
+      },
+      "expected": {
+        "score": 0.221840555325
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "d_actor 5, d_agent sqrt(65)."
+    },
+    {
+      "id": "aff-weights-zero",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [1, 1],
+        "agent": [2, 2],
+        "location": [3, 3],
+        "gravity": 0,
+        "magnetism": 0
+      },
+      "expected": {
+        "score": 0.0
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Both weights zero: score 0."
+    },
+    {
+      "id": "aff-weights-max",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "location": [100, 100],
+        "gravity": 100,
+        "magnetism": 100
+      },
+      "expected": {
+        "score": 1.404283776562
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Largest weights at the far corner."
+    },
+    {
+      "id": "aff-negative-positions",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [-50.5, 20.25],
+        "agent": [30, -99.75],
+        "location": [-100, 100],
+        "gravity": 7.5,
+        "magnetism": 0.125
+      },
+      "expected": {
+        "score": 0.079583459027
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Negative positions, fractional weights."
+    },
+    {
+      "id": "aff-rounding-12",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [1, 1],
+        "location": [0.1, 0.2],
+        "gravity": 1,
+        "magnetism": 1
+      },
+      "expected": {
+        "score": 1.270943686545
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The score is rounded to 12 places."
+    },
+    {
+      "id": "aff-ranking",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [10, 0],
+        "items": [
+          {
+            "id": "r1",
+            "position": [3, 4],
+            "gravity": 1,
+            "magnetism": 0.5
+          },
+          {
+            "id": "r2",
+            "position": [0, 0],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "r3",
+            "gravity": 5,
+            "magnetism": 5
+          },
+          {
+            "id": "r4",
+            "position": [1, 1],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "r5",
+            "position": [-1, -1],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "r6",
+            "position": [10, 10],
+            "gravity": 0,
+            "magnetism": 0
+          }
+        ]
+      },
+      "expected": {
+        "ranking": {
+          "ranked": [
+            {
+              "id": "r2",
+              "rank": 1,
+              "score": 1.090909090909
+            },
+            {
+              "id": "r4",
+              "rank": 2,
+              "score": 0.513662761609
+            },
+            {
+              "id": "r5",
+              "rank": 3,
+              "score": 0.497233074912
+            },
+            {
+              "id": "r1",
+              "rank": 4,
+              "score": 0.221840555325
+            },
+            {
+              "id": "r6",
+              "rank": 5,
+              "score": 0.0
+            }
+          ],
+          "unlocated": ["r3"]
+        }
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Located items by descending score; r6 scores 0 and r3 has no position (listed after)."
+    },
+    {
+      "id": "aff-ranking-ties",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "items": [
+          {
+            "id": "t1",
+            "position": [1, 0],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "t2",
+            "position": [-1, 0],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "t3",
+            "position": [0, 1],
+            "gravity": 1,
+            "magnetism": 1
+          },
+          {
+            "id": "t4",
+            "position": [0, 0],
+            "gravity": 1,
+            "magnetism": 1
+          }
+        ]
+      },
+      "expected": {
+        "ranking": {
+          "ranked": [
+            {
+              "id": "t4",
+              "rank": 1,
+              "score": 2.0
+            },
+            {
+              "id": "t1",
+              "rank": 2,
+              "score": 1.0
+            },
+            {
+              "id": "t2",
+              "rank": 3,
+              "score": 1.0
+            },
+            {
+              "id": "t3",
+              "rank": 4,
+              "score": 1.0
+            }
+          ],
+          "unlocated": []
+        }
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "Equal scores keep the input order (stable tie-break): t1, t2, t3 tie after t4."
+    },
+    {
+      "id": "aff-error-position-range",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "location": [100.5, 0],
+        "gravity": 1,
+        "magnetism": 1
+      },
+      "expected": {
+        "error": "FIELD_POSITION_RANGE"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A position beyond 100 (lab: ValueError).",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "aff-error-weight-range",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "location": [1, 0],
+        "gravity": 101,
+        "magnetism": 1
+      },
+      "expected": {
+        "error": "FIELD_WEIGHT_RANGE"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "A weight beyond 100 (lab: ValueError).",
+      "lab_raises": "ValueError"
+    },
+    {
+      "id": "aff-error-weight-missing",
+      "measure": "affinity",
+      "lab_function": "historical_spatial_affinity",
+      "input": {
+        "actor": [0, 0],
+        "agent": [0, 0],
+        "location": [1, 0],
+        "gravity": 1
+      },
+      "expected": {
+        "error": "FIELD_WEIGHT_RANGE"
+      },
+      "tolerance": {
+        "exact": true
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "exact"
+      },
+      "note": "The weights are explicit: this profile applies no default (the historical engine defaults to 1, the langchain-seif selector to 0)."
+    },
+    {
+      "id": "mc-segment-d3",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0],
+          [3.0, 0.0, 0.0]
+        ],
+        "samples": 200000,
+        "seed": 271828
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Segment of length 3 in 3D: mean width equals the length.",
+      "reference": {
+        "analytic_value": 3.0,
+        "laboratory_estimate": 3.017720803748659,
+        "laboratory_standard_error": 0.009831787137525189,
+        "samples": 200000,
+        "seed": 271828,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-segment-d8",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.5]
+        ],
+        "samples": 200000,
+        "seed": 314159
+      },
+      "expected": {
+        "mean_width": 2.5,
+        "dimension": 8
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Segment of length 2.5 in 8D.",
+      "reference": {
+        "analytic_value": 2.5,
+        "laboratory_estimate": 2.5034555571429125,
+        "laboratory_standard_error": 0.008175281197003689,
+        "samples": 200000,
+        "seed": 314159,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-unit-cube-d3",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0],
+          [1.0, 0.0, 0.0],
+          [0.0, 1.0, 0.0],
+          [1.0, 1.0, 0.0],
+          [0.0, 0.0, 1.0],
+          [1.0, 0.0, 1.0],
+          [0.0, 1.0, 1.0],
+          [1.0, 1.0, 1.0]
+        ],
+        "samples": 200000,
+        "seed": 20261205
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Unit cube [0,1]^3: sqrt(2π)·E[sum g_i^+] = d, so 3.",
+      "reference": {
+        "analytic_value": 3.0,
+        "laboratory_estimate": 2.998547674041426,
+        "laboratory_standard_error": 0.005661710910062559,
+        "samples": 200000,
+        "seed": 20261205,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-unit-cube-d5",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0, 0.0, 0.0],
+          [1.0, 0.0, 0.0, 0.0, 0.0],
+          [0.0, 1.0, 0.0, 0.0, 0.0],
+          [1.0, 1.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 1.0, 0.0, 0.0],
+          [1.0, 0.0, 1.0, 0.0, 0.0],
+          [0.0, 1.0, 1.0, 0.0, 0.0],
+          [1.0, 1.0, 1.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 1.0, 0.0],
+          [1.0, 0.0, 0.0, 1.0, 0.0],
+          [0.0, 1.0, 0.0, 1.0, 0.0],
+          [1.0, 1.0, 0.0, 1.0, 0.0],
+          [0.0, 0.0, 1.0, 1.0, 0.0],
+          [1.0, 0.0, 1.0, 1.0, 0.0],
+          [0.0, 1.0, 1.0, 1.0, 0.0],
+          [1.0, 1.0, 1.0, 1.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0, 1.0],
+          [1.0, 0.0, 0.0, 0.0, 1.0],
+          [0.0, 1.0, 0.0, 0.0, 1.0],
+          [1.0, 1.0, 0.0, 0.0, 1.0],
+          [0.0, 0.0, 1.0, 0.0, 1.0],
+          [1.0, 0.0, 1.0, 0.0, 1.0],
+          [0.0, 1.0, 1.0, 0.0, 1.0],
+          [1.0, 1.0, 1.0, 0.0, 1.0],
+          [0.0, 0.0, 0.0, 1.0, 1.0],
+          [1.0, 0.0, 0.0, 1.0, 1.0],
+          [0.0, 1.0, 0.0, 1.0, 1.0],
+          [1.0, 1.0, 0.0, 1.0, 1.0],
+          [0.0, 0.0, 1.0, 1.0, 1.0],
+          [1.0, 0.0, 1.0, 1.0, 1.0],
+          [0.0, 1.0, 1.0, 1.0, 1.0],
+          [1.0, 1.0, 1.0, 1.0, 1.0]
+        ],
+        "samples": 200000,
+        "seed": 5
+      },
+      "expected": {
+        "mean_width": 5.0,
+        "dimension": 5
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Unit cube [0,1]^5: 5.",
+      "reference": {
+        "analytic_value": 5.0,
+        "laboratory_estimate": 5.013603159132072,
+        "laboratory_standard_error": 0.007309298258138831,
+        "samples": 200000,
+        "seed": 5,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-translated-cube-d3",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [40.0, -25.0, 7.5],
+          [41.0, -25.0, 7.5],
+          [40.0, -24.0, 7.5],
+          [41.0, -24.0, 7.5],
+          [40.0, -25.0, 8.5],
+          [41.0, -25.0, 8.5],
+          [40.0, -24.0, 8.5],
+          [41.0, -24.0, 8.5]
+        ],
+        "samples": 200000,
+        "seed": 77
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "The unit cube translated far from the origin: the expectation is unchanged, the standard error grows.",
+      "relation": {
+        "kind": "invariant",
+        "to": "mc-unit-cube-d3"
+      },
+      "reference": {
+        "analytic_value": 3.0,
+        "laboratory_estimate": 2.9822559408996,
+        "laboratory_standard_error": 0.26955961009362783,
+        "samples": 200000,
+        "seed": 77,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-scaled-cube-d3",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0],
+          [3.0, 0.0, 0.0],
+          [0.0, 3.0, 0.0],
+          [3.0, 3.0, 0.0],
+          [0.0, 0.0, 3.0],
+          [3.0, 0.0, 3.0],
+          [0.0, 3.0, 3.0],
+          [3.0, 3.0, 3.0]
+        ],
+        "samples": 200000,
+        "seed": 99
+      },
+      "expected": {
+        "mean_width": 9.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "The unit cube scaled by 3: mean width 9.",
+      "relation": {
+        "kind": "scaled",
+        "factor": 3,
+        "of": "mc-unit-cube-d3"
+      },
+      "reference": {
+        "analytic_value": 9.0,
+        "laboratory_estimate": 9.00037014178397,
+        "laboratory_standard_error": 0.016953698305943427,
+        "samples": 200000,
+        "seed": 99,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-simplex-d4",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [1.0, 0.0, 0.0, 0.0],
+          [0.0, 1.0, 0.0, 0.0],
+          [0.0, 0.0, 1.0, 0.0],
+          [0.0, 0.0, 0.0, 1.0]
+        ],
+        "samples": 200000,
+        "seed": 4242
+      },
+      "expected": {
+        "mean_width": 2.5802614151805687,
+        "dimension": 4
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Standard 3-simplex e1..e4 in 4D: sqrt(2π)·E[max of 4 standard normals].",
+      "reference": {
+        "analytic_value": 2.5802614151805687,
+        "laboratory_estimate": 2.585933088246033,
+        "laboratory_standard_error": 0.003928516643937916,
+        "samples": 200000,
+        "seed": 4242,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-cloud-d4",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [-2.913, -0.553, -2.864, 0.819],
+          [-0.639, 2.497, -1.893, 0.146],
+          [1.933, 0.936, -2.545, 0.752],
+          [1.125, -2.152, -2.844, -0.38],
+          [2.406, -1.001, -1.627, -2.422],
+          [2.885, 1.978, 1.436, 0.157],
+          [2.261, -1.855, 0.945, 1.036],
+          [2.775, -0.113, -2.455, 0.388],
+          [0.006, -1.048, 1.566, 0.611],
+          [0.676, 1.588, -0.272, -2.579],
+          [-0.887, -0.551, -1.817, -2.318],
+          [1.536, 2.406, 2.17, 0.54]
+        ],
+        "samples": 200000,
+        "seed": 8675309
+      },
+      "expected": {
+        "mean_width": null,
+        "dimension": 4
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Twelve fixed points in 4D with no closed form: compared to the laboratory estimate only.",
+      "reference": {
+        "analytic_value": null,
+        "laboratory_estimate": 12.355740972641769,
+        "laboratory_standard_error": 0.012790754744116796,
+        "samples": 200000,
+        "seed": 8675309,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    },
+    {
+      "id": "mc-segment-d3-few-samples",
+      "measure": "mean_width",
+      "lab_function": "mean_width_mc",
+      "input": {
+        "points": [
+          [0.0, 0.0, 0.0],
+          [3.0, 0.0, 0.0]
+        ],
+        "samples": 2000,
+        "seed": 1
+      },
+      "expected": {
+        "mean_width": 3.0,
+        "dimension": 3
+      },
+      "tolerance": {
+        "standard_errors": 5,
+        "rule": "|estimate - analytic_value| <= 5 * standard_error of the estimate; against the laboratory estimate, |a - b| <= 5 * sqrt(se_a^2 + se_b^2). Descriptive tolerance, not a stochastic confidence gate."
+      },
+      "source": {
+        "laboratory_commit": "1581d8f32df7394168efbcf945ac43d0bc21b8b3",
+        "geometry_py_sha256": "1f7a5214cace9f304d38b76095746e1263c81eb7c7e58bde61635cb2bde4f048",
+        "exactness": "statistical"
+      },
+      "note": "Fewer samples: a larger standard error; the same 5-SE contract.",
+      "reference": {
+        "analytic_value": 3.0,
+        "laboratory_estimate": 3.094255623147695,
+        "laboratory_standard_error": 0.09816527169828408,
+        "samples": 2000,
+        "seed": 1,
+        "dependencies": {
+          "numpy": "2.5.5",
+          "scipy": "1.18.1"
+        }
+      }
+    }
+  ]
+}

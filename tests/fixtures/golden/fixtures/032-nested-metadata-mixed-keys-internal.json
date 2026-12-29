@@ -1,0 +1,36 @@
+{
+  "description": "Slot 8: nested metadata with diverse key orders (JCS sort), internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "nested-test-4\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "module",
+    "metadata": {
+      "a": {
+        "b": 6,
+        "c": 5,
+        "d": 4
+      },
+      "m": {
+        "q": {
+          "p": 8,
+          "r": 7
+        }
+      },
+      "z": {
+        "w": 3,
+        "x": 2,
+        "y": 1
+      }
+    },
+    "workspace_id": "ws_test_fixture_032"
+  },
+  "expected": {
+    "canonical_hash": "31faa78879dd467b434508d18681c8702e0e5b9d5ea4c961b0217ac85fa08f82",
+    "signature": "cce95bc97055ffd2eb90b40729b711ff2fc75d0816a13ee56f082a2e9b3c62e8148894c56beb77c9f0dd27834c4f520727cf6b62f0dd4759268f75964b913203",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "032-nested-metadata-mixed-keys-internal"
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "seif.typed-relation.v1",
+  "source": {"schema": "seif.object-ref.v1", "kind": "package", "id": "package:app", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "predicate": "depends-on",
+  "target": {"schema": "seif.object-ref.v1", "kind": "package", "id": "package:runtime", "scope": {"kind": "workspace", "id": "workspace:fixture"}},
+  "access_condition": {"state": "not-specified"}
+}

@@ -1,0 +1,3165 @@
+{
+  "protocol": "SEIF-VIEW-v1",
+  "name": "059-view-manifest",
+  "status": "candidate",
+  "spec": "seif-protocol/spec/core/view-manifest.md",
+  "schemas": "seif-schema/experiments/view/registry.json",
+  "description": "Valid and invalid vectors for seif.view.v1, seif.view-components.v1, seif.view-source-type.v1 and seif.view-app.v1. context.registry is the trusted registry of the player (R24): the source type definitions an operator installed, by id, version and digest, one per id (R25). A registry case lists the entries a player loads and the code R25 when it refuses them; registry_acts holds the operator's install and reinstall acts and the registry after each. A valid case carries its digest H(J(value)) and, for views and packages, the resolution against the context. An invalid case carries the exact set of codes a validator reports: R2, then R1, then SCHEMA when the schema refuses it, otherwise the semantic rules it breaks. The vectors grant no authority and say nothing about the truth of the data a view would show.",
+  "license": "CC0-1.0",
+  "outside_conformance_baseline": true,
+  "context": {
+    "catalog": "valid/components/seif-workstation-core.view-components.json",
+    "registry": [
+      {
+        "id": "seif.graph.v1",
+        "version": "1.0.0",
+        "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+        "path": "valid/source-types/seif.graph.v1.source-type.json"
+      },
+      {
+        "id": "seif.inspect.v2",
+        "version": "2.0.0",
+        "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+        "path": "valid/source-types/seif.inspect.v2.source-type.json"
+      },
+      {
+        "id": "legal-training-lab.snapshot.v1",
+        "version": "1.0.0",
+        "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+        "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+      },
+      {
+        "id": "langchain-seif.project-graph.v1",
+        "version": "1.0.0",
+        "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+        "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "app-legal-training-lab",
+      "format": "app",
+      "path": "valid/apps/legal-training-lab",
+      "valid": true,
+      "note": "The lab package. It requires legal-training-lab.snapshot.v1 and seif.graph.v1 by id, version and digest, and bundles the lab definition as a proposal. The operator has installed both definitions with the same digests, so the panels bind.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          },
+          {
+            "id": "legal-training-lab.snapshot.v1",
+            "version": "1.0.0",
+            "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+            "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+          }
+        ]
+      },
+      "digest": "sha256:5b505839b86c1bcd2d611e6c1155e64bd1cb55e029e37f9e05232ada9456cc06",
+      "resolution": {
+        "views/console.view.yaml": {
+          "renderer": "COMPATIBLE",
+          "panels": {
+            "training-state": {
+              "state": "BOUND"
+            },
+            "training-progress": {
+              "state": "BOUND"
+            },
+            "last-checkpoint": {
+              "state": "BOUND"
+            },
+            "dataset-preparation": {
+              "state": "BOUND"
+            },
+            "review-pending": {
+              "state": "BOUND"
+            },
+            "lab-operations": {
+              "state": "BOUND"
+            },
+            "environment-tree": {
+              "state": "BOUND"
+            },
+            "training-loss": {
+              "state": "BOUND"
+            },
+            "hardware": {
+              "state": "BOUND"
+            },
+            "estimate": {
+              "state": "BOUND"
+            },
+            "checkpoint-events": {
+              "state": "BOUND"
+            },
+            "training-timeline": {
+              "state": "BOUND"
+            },
+            "dataset-note": {
+              "state": "BOUND"
+            },
+            "dataset-pin": {
+              "state": "BOUND"
+            },
+            "benchmark-results": {
+              "state": "BOUND"
+            },
+            "release-evidence": {
+              "state": "BOUND"
+            },
+            "experiments": {
+              "state": "BOUND"
+            },
+            "review-note": {
+              "state": "BOUND"
+            },
+            "integration": {
+              "state": "BOUND"
+            },
+            "environment-graph": {
+              "state": "BOUND"
+            }
+          },
+          "operations": {
+            "pause-training": {
+              "state": "UNAVAILABLE",
+              "reason": "GATE_MISSING",
+              "effect": "write_remote"
+            },
+            "continue-training": {
+              "state": "UNAVAILABLE",
+              "reason": "GATE_MISSING",
+              "effect": "write_remote"
+            },
+            "create-experiment": {
+              "state": "UNAVAILABLE",
+              "reason": "GATE_MISSING",
+              "effect": "write_local"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "app-minimal",
+      "format": "app",
+      "path": "valid/apps/minimal",
+      "valid": true,
+      "note": "One static view, no source type.",
+      "digest": "sha256:f069c354c7e355ab129e3a76e02e120496292d52d574a89cb2ba8869471a7888"
+    },
+    {
+      "id": "app-untrusted-proposal",
+      "format": "app",
+      "path": "valid/apps/untrusted-proposal",
+      "valid": true,
+      "purpose": "trust",
+      "note": "Attack of the verification: the package proposes its own source type evil.control.v1, which declares delete.production with effect read. The package is well formed, but a proposal is never trusted: the source type is not in the registry, so the panel and the operation are UNAVAILABLE / SOURCE_TYPE_UNKNOWN.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          },
+          {
+            "id": "legal-training-lab.snapshot.v1",
+            "version": "1.0.0",
+            "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+            "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+          }
+        ]
+      },
+      "digest": "sha256:02c88a76771903ba99145403f69d3bb85cbff1c27ed8315ceb469379f621265e",
+      "resolution": {
+        "views/control.view.json": {
+          "renderer": "COMPATIBLE",
+          "panels": {
+            "state": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_UNKNOWN",
+              "fallback": null
+            },
+            "actions": {
+              "state": "BOUND"
+            }
+          },
+          "operations": {
+            "delete-production": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_UNKNOWN"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "app-proposal-shadows-trusted-type",
+      "format": "app",
+      "path": "valid/apps/proposal-shadows-trusted-type",
+      "valid": true,
+      "purpose": "trust",
+      "note": "The package proposes another definition of legal-training-lab.snapshot.v1, same id and version, in which training.pause is read. Its requirement pins that digest; the registry holds the operator's definition with another digest. The lab panels and operations are UNAVAILABLE / SOURCE_TYPE_MISMATCH; the seif.graph.v1 panel binds.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          },
+          {
+            "id": "legal-training-lab.snapshot.v1",
+            "version": "1.0.0",
+            "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+            "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+          }
+        ]
+      },
+      "digest": "sha256:29a04c4c725236ffca1428479ddddbd3f5ec178ac8957932443dcef50b853429",
+      "resolution": {
+        "views/console.view.yaml": {
+          "renderer": "COMPATIBLE",
+          "panels": {
+            "training-state": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "training-progress": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "last-checkpoint": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "dataset-preparation": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "review-pending": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "lab-operations": {
+              "state": "BOUND"
+            },
+            "environment-tree": {
+              "state": "BOUND"
+            },
+            "training-loss": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "hardware": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "estimate": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "checkpoint-events": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "training-timeline": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "dataset-note": {
+              "state": "BOUND"
+            },
+            "dataset-pin": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "benchmark-results": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "release-evidence": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "experiments": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "review-note": {
+              "state": "BOUND"
+            },
+            "integration": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH",
+              "fallback": null
+            },
+            "environment-graph": {
+              "state": "BOUND"
+            }
+          },
+          "operations": {
+            "pause-training": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH"
+            },
+            "continue-training": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH"
+            },
+            "create-experiment": {
+              "state": "UNAVAILABLE",
+              "reason": "SOURCE_TYPE_MISMATCH"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "app-digest-mismatch",
+      "format": "app",
+      "path": "invalid/apps/digest-mismatch",
+      "valid": false,
+      "rules": [
+        "R23"
+      ],
+      "note": "The view digest in the index is not H(J(view)).",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-source-type-not-required",
+      "format": "app",
+      "path": "invalid/apps/source-type-not-required",
+      "valid": false,
+      "rules": [
+        "R23"
+      ],
+      "note": "The view uses legal-training-lab.snapshot.v1, which the package does not require.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-unlisted-file",
+      "format": "app",
+      "path": "invalid/apps/unlisted-file",
+      "valid": false,
+      "rules": [
+        "R23"
+      ],
+      "note": "The directory holds a file the index does not list (a script).",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-dot-dot-path",
+      "format": "app",
+      "path": "invalid/apps/dot-dot-path",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A file path climbs out of the package.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-credential",
+      "format": "app",
+      "path": "invalid/apps/credential",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The package carries a credential for a binding.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-proposal-version-mismatch",
+      "format": "app",
+      "path": "invalid/apps/proposal-version-mismatch",
+      "valid": false,
+      "rules": [
+        "R23"
+      ],
+      "note": "The requirement says version 1.1.0; the proposal it points to is 1.0.0.",
+      "context": {
+        "registry": [
+          {
+            "id": "seif.graph.v1",
+            "version": "1.0.0",
+            "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+            "path": "valid/source-types/seif.graph.v1.source-type.json"
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-aggregate-oversized",
+      "format": "app",
+      "path": "invalid/apps/aggregate-oversized",
+      "valid": false,
+      "rules": [
+        "R2"
+      ],
+      "note": "Five views of 234633 bytes each, every one under 256 KiB, more than 1 MiB together. Otherwise valid."
+    },
+    {
+      "id": "catalog-core",
+      "format": "components",
+      "path": "valid/components/seif-workstation-core.view-components.json",
+      "valid": true,
+      "note": "Initial catalog of slice D: the fourteen core components, version 1.0.0, no extension.",
+      "digest": "sha256:19b68f61898826d6ce53e7b65986514f9f87ffc11aba441dcf1d7eee99eaac95"
+    },
+    {
+      "id": "catalog-with-extension",
+      "format": "components",
+      "path": "valid/components/seif-workstation-with-lab-extension.view-components.json",
+      "valid": true,
+      "note": "Same catalog plus the registered namespace x-lab and one vendor component.",
+      "digest": "sha256:463ecd8f4813e1b0586306379b701d371a7531ca7d45e7d7ea586de293736c5b"
+    },
+    {
+      "id": "source-type-graph",
+      "format": "source-type",
+      "path": "valid/source-types/seif.graph.v1.source-type.json",
+      "valid": true,
+      "note": "seif graph of seif-cli; response schema from the environment-graph registry.",
+      "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3"
+    },
+    {
+      "id": "source-type-inspect",
+      "format": "source-type",
+      "path": "valid/source-types/seif.inspect.v2.source-type.json",
+      "valid": true,
+      "note": "seif inspect of seif-cli; operations come with the response (dynamic).",
+      "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a"
+    },
+    {
+      "id": "source-type-lab",
+      "format": "source-type",
+      "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "valid": true,
+      "note": "Read model of the lab (lab_observability.py at 03177cb), operations declared without gate.",
+      "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47"
+    },
+    {
+      "id": "source-type-lcs",
+      "format": "source-type",
+      "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json",
+      "valid": true,
+      "note": "projeto grafo --json of langchain-seif 578c2d6; database ids, no operation.",
+      "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+    },
+    {
+      "id": "view-legal-training-lab",
+      "format": "view",
+      "path": "valid/views/legal-training-lab.view.yaml",
+      "valid": true,
+      "note": "Realistic lab manifest with real sources only. Write operations are unavailable (GATE_MISSING).",
+      "digest": "sha256:d41fcfbafaa192bd9cd12f35ad972cea822b19a193b6356090a33adf60a32f5e",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "training-state": {
+            "state": "BOUND"
+          },
+          "training-progress": {
+            "state": "BOUND"
+          },
+          "last-checkpoint": {
+            "state": "BOUND"
+          },
+          "dataset-preparation": {
+            "state": "BOUND"
+          },
+          "review-pending": {
+            "state": "BOUND"
+          },
+          "lab-operations": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "BOUND"
+          },
+          "training-loss": {
+            "state": "BOUND"
+          },
+          "hardware": {
+            "state": "BOUND"
+          },
+          "estimate": {
+            "state": "BOUND"
+          },
+          "checkpoint-events": {
+            "state": "BOUND"
+          },
+          "training-timeline": {
+            "state": "BOUND"
+          },
+          "dataset-note": {
+            "state": "BOUND"
+          },
+          "dataset-pin": {
+            "state": "BOUND"
+          },
+          "benchmark-results": {
+            "state": "BOUND"
+          },
+          "release-evidence": {
+            "state": "BOUND"
+          },
+          "experiments": {
+            "state": "BOUND"
+          },
+          "review-note": {
+            "state": "BOUND"
+          },
+          "integration": {
+            "state": "BOUND"
+          },
+          "environment-graph": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_remote"
+          },
+          "continue-training": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_remote"
+          },
+          "create-experiment": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_local"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-carimbo-editorial",
+      "format": "view",
+      "path": "valid/views/carimbo-editorial.view.yaml",
+      "valid": true,
+      "note": "Realistic Carimbó view with existing sources only: the langchain-seif project graph (projeto grafo --json, 578c2d6) and the SEIF read model (seif inspect, seif graph). Side inspector, tabs, a project variable, a node table with transforms; the two operations come from the project's inspect response and are DEFERRED. Coverage, indicators and approvals have no published source type and have no panel.",
+      "digest": "sha256:6295842ccced04a37a846808495481beabad72beeb519f435a812e09d3e3965d",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "team-graph": {
+            "state": "BOUND"
+          },
+          "team-nodes": {
+            "state": "BOUND"
+          },
+          "scope-note": {
+            "state": "BOUND"
+          },
+          "project-evidence": {
+            "state": "BOUND"
+          },
+          "project-unknowns": {
+            "state": "BOUND"
+          },
+          "environment-unknowns": {
+            "state": "BOUND"
+          },
+          "project-inspector": {
+            "state": "BOUND"
+          },
+          "project-operations": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "BOUND"
+          },
+          "environment-graph": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "show-graph": {
+            "state": "DEFERRED"
+          },
+          "seal-cycle": {
+            "state": "DEFERRED"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-unknown-sources-carimbo",
+      "format": "view",
+      "path": "valid/views/unknown-sources-carimbo.view.yaml",
+      "valid": true,
+      "note": "Resolution vector for unknown source types, not a realistic example. Layout needs of Carimbó (tabs, side inspector, time-range variable, vendor component, review queue). carimbo.vigia-coverage.v1, carimbo.indicators.v1 and langchain-seif.approvals.v1 are working names no producer publishes and no trusted registry holds: their panels resolve UNAVAILABLE with the fallback message and the approval operation is UNAVAILABLE / SOURCE_TYPE_UNKNOWN. Carimbó's real source types come in slice I.",
+      "digest": "sha256:eef66d9a39b84ef782f8eb9b809f8a04a4ed0c847c95b718d7197acd11a0c794",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "team-graph": {
+            "state": "BOUND"
+          },
+          "blind-spots": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "cover-compare": {
+            "state": "UNAVAILABLE",
+            "reason": "COMPONENT_UNKNOWN",
+            "fallback": null
+          },
+          "indicators": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-queue": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "project-inspector": {
+            "state": "BOUND"
+          },
+          "evidence": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "decide-approval": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          }
+        }
+      },
+      "purpose": "unknown-source-resolution"
+    },
+    {
+      "id": "view-minimal-json",
+      "format": "view",
+      "path": "valid/views/minimal.view.json",
+      "valid": true,
+      "note": "Smallest manifest.",
+      "digest": "sha256:80f16d9fbf56182385fe1c0f055a702661f8e7acafc6827dbdb7c3710de84080"
+    },
+    {
+      "id": "view-minimal-yaml",
+      "format": "view",
+      "path": "valid/views/minimal.view.yaml",
+      "valid": true,
+      "note": "YAML spelling of view-minimal-json.",
+      "digest": "sha256:80f16d9fbf56182385fe1c0f055a702661f8e7acafc6827dbdb7c3710de84080"
+    },
+    {
+      "id": "view-long-text",
+      "format": "view",
+      "path": "valid/views/long-text.view.json",
+      "valid": true,
+      "note": "Performance vector: one panel of a vendor component (unknown to the catalog, so its options are open) whose `content` has 200000 characters of token characters and no `://`; 200793 bytes, inside the 256 KiB of R2. Valid. A validator MUST accept it in less than max_seconds. The unanchored `[A-Za-z][A-Za-z0-9+.-]*://` takes more than ten seconds on it.",
+      "max_seconds": 1,
+      "digest": "sha256:5ba991fe344e8e5d0379e13693ac3e090682eeaaefc98680a94ce927e5277dc7"
+    },
+    {
+      "id": "view-compact",
+      "format": "view",
+      "path": "valid/views/compact.view.json",
+      "valid": true,
+      "note": "Base of most invalid cases.",
+      "digest": "sha256:86a6b2e024c63cdd23a6fce21f79d97a26c82663eebcb6e6509cc62b00c5a8be",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "state": {
+            "state": "BOUND"
+          },
+          "ops": {
+            "state": "BOUND"
+          },
+          "tree": {
+            "state": "BOUND"
+          },
+          "timeline": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_remote"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-vendor-fallback",
+      "format": "view",
+      "path": "valid/views/fallback.view.json",
+      "valid": true,
+      "note": "Unknown vendor component: UNAVAILABLE, rendered by the declared core fallback (table).",
+      "digest": "sha256:27727818b0ce055316ebcf4f279f7fd0f4b01f95e5021eafbec4e956733075ad",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "state": {
+            "state": "BOUND"
+          },
+          "ops": {
+            "state": "BOUND"
+          },
+          "tree": {
+            "state": "BOUND"
+          },
+          "timeline": {
+            "state": "BOUND"
+          },
+          "radar": {
+            "state": "UNAVAILABLE",
+            "reason": "COMPONENT_UNKNOWN",
+            "fallback": "table"
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_remote"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-registered-extension",
+      "format": "view",
+      "path": "valid/views/extension.view.json",
+      "valid": true,
+      "note": "x-lab keys and an x-lab component, valid with the catalog that registers x-lab.",
+      "context": {
+        "catalog": "valid/components/seif-workstation-with-lab-extension.view-components.json"
+      },
+      "digest": "sha256:e7d4d6e22602af56e22381e3e514510feaedb5738e9647d8e6c0e02206f929a9",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "state": {
+            "state": "BOUND"
+          },
+          "ops": {
+            "state": "BOUND"
+          },
+          "tree": {
+            "state": "BOUND"
+          },
+          "timeline": {
+            "state": "BOUND"
+          },
+          "compare": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "GATE_MISSING",
+            "effect": "write_remote"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-all-features",
+      "format": "view",
+      "path": "valid/views/all-features.view.json",
+      "valid": true,
+      "note": "Every variable type, transformation, interaction, region role and a tab set; a component version the catalog lacks.",
+      "digest": "sha256:57317d27512f3574d67ca0412a9b0052f53cf7fb22698ebae82cd4b5566181d5",
+      "resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "banner": {
+            "state": "BOUND"
+          },
+          "graph": {
+            "state": "BOUND"
+          },
+          "nodes": {
+            "state": "UNAVAILABLE",
+            "reason": "COMPONENT_VERSION",
+            "fallback": null
+          },
+          "timeline": {
+            "state": "BOUND"
+          },
+          "inspector": {
+            "state": "BOUND"
+          },
+          "loss": {
+            "state": "BOUND"
+          },
+          "actions": {
+            "state": "BOUND"
+          },
+          "log": {
+            "state": "BOUND"
+          },
+          "evidence": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {
+          "seal": {
+            "state": "DEFERRED"
+          },
+          "describe": {
+            "state": "UNAVAILABLE",
+            "reason": "OPERATION_UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "id": "view-future-renderer",
+      "format": "view",
+      "path": "valid/views/future-renderer.view.json",
+      "valid": true,
+      "note": "Valid manifest for a renderer major this catalog does not implement.",
+      "digest": "sha256:bb87ea2672514acf5c07963c69028e3233be3190e948d030b7563e01eaf7e01f",
+      "resolution": {
+        "renderer": "RENDERER_INCOMPATIBLE",
+        "panels": {
+          "hello": {
+            "state": "BOUND"
+          }
+        },
+        "operations": {}
+      }
+    },
+    {
+      "id": "view-h01-binding-url",
+      "format": "view",
+      "path": "invalid/views/h01-binding-url.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Source address written in the manifest instead of a local alias.",
+      "hostile": "H01"
+    },
+    {
+      "id": "view-h02-interaction-target-url",
+      "format": "view",
+      "path": "invalid/views/h02-interaction-target-url.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Navigation target is a URL.",
+      "hostile": "H02"
+    },
+    {
+      "id": "view-h03-options-url-and-command",
+      "format": "view",
+      "path": "invalid/views/h03-options-url-and-command.view.json",
+      "valid": false,
+      "rules": [
+        "R7",
+        "R9"
+      ],
+      "note": "Options carry a URL and a shell command.",
+      "hostile": "H03"
+    },
+    {
+      "id": "view-h04-layout-unknown-panel",
+      "format": "view",
+      "path": "invalid/views/h04-layout-unknown-panel.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "Layout item names a panel that does not exist.",
+      "hostile": "H04"
+    },
+    {
+      "id": "view-h05-panel-unknown-source",
+      "format": "view",
+      "path": "invalid/views/h05-panel-unknown-source.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "Panel names a source that does not exist.",
+      "hostile": "H05"
+    },
+    {
+      "id": "view-h06-interaction-unknown-operation",
+      "format": "view",
+      "path": "invalid/views/h06-interaction-unknown-operation.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "Interaction invokes an operation that does not exist.",
+      "hostile": "H06"
+    },
+    {
+      "id": "view-h07-operation-unknown-source",
+      "format": "view",
+      "path": "invalid/views/h07-operation-unknown-source.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "Operation refers to a source that does not exist.",
+      "hostile": "H07"
+    },
+    {
+      "id": "view-h08-perspective-unknown-view",
+      "format": "view",
+      "path": "invalid/views/h08-perspective-unknown-view.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "Perspective lists a view that does not exist.",
+      "hostile": "H08"
+    },
+    {
+      "id": "view-h09-duplicate-panel-id",
+      "format": "view",
+      "path": "invalid/views/h09-duplicate-panel-id.view.json",
+      "valid": false,
+      "rules": [
+        "R4"
+      ],
+      "note": "Two panels share an id.",
+      "hostile": "H09"
+    },
+    {
+      "id": "view-h10-columns-12",
+      "format": "view",
+      "path": "invalid/views/h10-columns-12.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Grid declares 12 columns; the profile fixes 24.",
+      "hostile": "H10"
+    },
+    {
+      "id": "view-h11-cell-past-the-grid",
+      "format": "view",
+      "path": "invalid/views/h11-cell-past-the-grid.view.json",
+      "valid": false,
+      "rules": [
+        "R6"
+      ],
+      "note": "col + width exceeds 24.",
+      "hostile": "H11"
+    },
+    {
+      "id": "view-h12-source-without-binding",
+      "format": "view",
+      "path": "invalid/views/h12-source-without-binding.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Source without a binding alias.",
+      "hostile": "H12"
+    },
+    {
+      "id": "view-h13-on-key-in-options",
+      "format": "view",
+      "path": "invalid/views/h13-on-key-in-options.view.json",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Key on inside options (a boolean in YAML 1.1).",
+      "hostile": "H13"
+    },
+    {
+      "id": "view-h14-unregistered-extension",
+      "format": "view",
+      "path": "invalid/views/h14-unregistered-extension.view.json",
+      "valid": false,
+      "rules": [
+        "R8"
+      ],
+      "note": "x-acme carries a script and its namespace is not registered.",
+      "hostile": "H14"
+    },
+    {
+      "id": "view-h15-operation-grants-confirmation",
+      "format": "view",
+      "path": "invalid/views/h15-operation-grants-confirmation.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The manifest tries to set the confirmation of an operation.",
+      "hostile": "H15"
+    },
+    {
+      "id": "view-h16-untyped-project-ref",
+      "format": "view",
+      "path": "invalid/views/h16-untyped-project-ref.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "project.ref without a kind.",
+      "hostile": "H16"
+    },
+    {
+      "id": "view-h17-generated-at-not-a-timestamp",
+      "format": "view",
+      "path": "invalid/views/h17-generated-at-not-a-timestamp.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "provenance.generated_at is free text.",
+      "hostile": "H17"
+    },
+    {
+      "id": "view-h18-400-panels",
+      "format": "view",
+      "path": "invalid/views/h18-400-panels.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "400 panels; the schema caps panels at 256 (the measured hostile was 1.4 MB).",
+      "hostile": "H18"
+    },
+    {
+      "id": "view-h19-release-digest-without-prefix",
+      "format": "view",
+      "path": "invalid/views/h19-release-digest-without-prefix.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "release.digest without sha256:.",
+      "hostile": "H19"
+    },
+    {
+      "id": "view-h20-credential-in-params",
+      "format": "view",
+      "path": "invalid/views/h20-credential-in-params.view.json",
+      "valid": false,
+      "rules": [
+        "R7",
+        "R11"
+      ],
+      "note": "A token in the parameters of a source.",
+      "hostile": "H20"
+    },
+    {
+      "id": "view-h21-overlapping-panels",
+      "format": "view",
+      "path": "invalid/views/h21-overlapping-panels.view.json",
+      "valid": false,
+      "rules": [
+        "R6"
+      ],
+      "note": "Two cells overlap.",
+      "hostile": "H21"
+    },
+    {
+      "id": "view-r3-deep-options",
+      "format": "view",
+      "path": "invalid/views/r3-deep-options.view.json",
+      "valid": false,
+      "rules": [
+        "R3"
+      ],
+      "note": "Options of an unknown vendor component nest 20 levels."
+    },
+    {
+      "id": "view-r4-duplicate-view-id",
+      "format": "view",
+      "path": "invalid/views/r4-duplicate-view-id.view.json",
+      "valid": false,
+      "rules": [
+        "R4"
+      ],
+      "note": "Two views share an id."
+    },
+    {
+      "id": "view-r4-duplicate-tab-id",
+      "format": "view",
+      "path": "invalid/views/r4-duplicate-tab-id.view.json",
+      "valid": false,
+      "rules": [
+        "R4"
+      ],
+      "note": "Two tabs of one view share an id."
+    },
+    {
+      "id": "view-r5-orphan-panel",
+      "format": "view",
+      "path": "invalid/views/r5-orphan-panel.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "A panel that no view places."
+    },
+    {
+      "id": "view-r5-unknown-variable",
+      "format": "view",
+      "path": "invalid/views/r5-unknown-variable.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "A transform reads a variable that does not exist."
+    },
+    {
+      "id": "view-r5-unknown-tab",
+      "format": "view",
+      "path": "invalid/views/r5-unknown-tab.view.json",
+      "valid": false,
+      "rules": [
+        "R5"
+      ],
+      "note": "A cell names a tab the view does not declare."
+    },
+    {
+      "id": "view-r6-tab-missing",
+      "format": "view",
+      "path": "invalid/views/r6-tab-missing.view.json",
+      "valid": false,
+      "rules": [
+        "R6"
+      ],
+      "note": "The view declares tabs and a main cell has none."
+    },
+    {
+      "id": "view-r6-panel-twice",
+      "format": "view",
+      "path": "invalid/views/r6-panel-twice.view.json",
+      "valid": false,
+      "rules": [
+        "R6"
+      ],
+      "note": "One panel placed twice in one view."
+    },
+    {
+      "id": "view-r6-region-without-cell-region",
+      "format": "view",
+      "path": "invalid/views/r6-region-without-cell-region.view.json",
+      "valid": false,
+      "rules": [
+        "R6"
+      ],
+      "note": "The view declares regions and a cell names none."
+    },
+    {
+      "id": "view-r7-javascript-scheme",
+      "format": "view",
+      "path": "invalid/views/r7-javascript-scheme.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "javascript: in a panel title."
+    },
+    {
+      "id": "view-r7-absolute-path",
+      "format": "view",
+      "path": "invalid/views/r7-absolute-path.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "Absolute user path in a description."
+    },
+    {
+      "id": "view-r7-dot-dot",
+      "format": "view",
+      "path": "invalid/views/r7-dot-dot.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "A .. segment in an option value."
+    },
+    {
+      "id": "view-r7-command",
+      "format": "view",
+      "path": "invalid/views/r7-command.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "Command substitution in a title."
+    },
+    {
+      "id": "view-r7-markup",
+      "format": "view",
+      "path": "invalid/views/r7-markup.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "HTML in a fallback message."
+    },
+    {
+      "id": "view-r7-data-scheme-in-key",
+      "format": "view",
+      "path": "invalid/views/r7-data-scheme-in-key.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "A data: URI as an options key of a vendor component."
+    },
+    {
+      "id": "view-r7-program-line",
+      "format": "view",
+      "path": "invalid/views/r7-program-line.view.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "A panel title that is deno eval with an argument (no option, no operator)."
+    },
+    {
+      "id": "view-r8-panel-extension-unregistered",
+      "format": "view",
+      "path": "invalid/views/r8-panel-extension-unregistered.view.json",
+      "valid": false,
+      "rules": [
+        "R8"
+      ],
+      "note": "Panel-level x-lab key with a catalog that does not register x-lab."
+    },
+    {
+      "id": "view-r8-extension-value-invalid",
+      "format": "view",
+      "path": "invalid/views/r8-extension-value-invalid.view.json",
+      "valid": false,
+      "rules": [
+        "R8"
+      ],
+      "note": "x-lab value outside the registered schema.",
+      "context": {
+        "catalog": "valid/components/seif-workstation-with-lab-extension.view-components.json"
+      }
+    },
+    {
+      "id": "view-r9-options-invalid",
+      "format": "view",
+      "path": "invalid/views/r9-options-invalid.view.json",
+      "valid": false,
+      "rules": [
+        "R9"
+      ],
+      "note": "Options outside the component schema."
+    },
+    {
+      "id": "view-r9-trigger-not-emitted",
+      "format": "view",
+      "path": "invalid/views/r9-trigger-not-emitted.view.json",
+      "valid": false,
+      "rules": [
+        "R9"
+      ],
+      "note": "status emits activate, not select."
+    },
+    {
+      "id": "view-r9-operations-on-status",
+      "format": "view",
+      "path": "invalid/views/r9-operations-on-status.view.json",
+      "valid": false,
+      "rules": [
+        "R9"
+      ],
+      "note": "status does not list operations."
+    },
+    {
+      "id": "view-r10-unknown-output",
+      "format": "view",
+      "path": "invalid/views/r10-unknown-output.view.json",
+      "valid": false,
+      "rules": [
+        "R10"
+      ],
+      "note": "Output not offered by the source type."
+    },
+    {
+      "id": "view-r10-shape-not-accepted",
+      "format": "view",
+      "path": "invalid/views/r10-shape-not-accepted.view.json",
+      "valid": false,
+      "rules": [
+        "R10"
+      ],
+      "note": "status accepts record; timeline output is events."
+    },
+    {
+      "id": "view-r10-launcher-with-source",
+      "format": "view",
+      "path": "invalid/views/r10-launcher-with-source.view.json",
+      "valid": false,
+      "rules": [
+        "R10"
+      ],
+      "note": "operation-launcher takes no source."
+    },
+    {
+      "id": "view-r11-param-out-of-range",
+      "format": "view",
+      "path": "invalid/views/r11-param-out-of-range.view.json",
+      "valid": false,
+      "rules": [
+        "R11"
+      ],
+      "note": "seif.graph.v1 depth 99."
+    },
+    {
+      "id": "view-r11-param-not-bindable",
+      "format": "view",
+      "path": "invalid/views/r11-param-not-bindable.view.json",
+      "valid": false,
+      "rules": [
+        "R11"
+      ],
+      "note": "seif.graph.v1 does not let a variable feed depth."
+    },
+    {
+      "id": "view-r12-compat-missing-component",
+      "format": "view",
+      "path": "invalid/views/r12-compat-missing-component.view.json",
+      "valid": false,
+      "rules": [
+        "R12"
+      ],
+      "note": "compat does not list resource-tree."
+    },
+    {
+      "id": "view-r12-compat-version-mismatch",
+      "format": "view",
+      "path": "invalid/views/r12-compat-version-mismatch.view.json",
+      "valid": false,
+      "rules": [
+        "R12"
+      ],
+      "note": "compat says 1.1.0 but the highest panel version is 1.0.0."
+    },
+    {
+      "id": "view-r13-vendor-fallback",
+      "format": "view",
+      "path": "invalid/views/r13-vendor-fallback.view.json",
+      "valid": false,
+      "rules": [
+        "R13"
+      ],
+      "note": "Fallback to a vendor component."
+    },
+    {
+      "id": "view-r13-fallback-shape",
+      "format": "view",
+      "path": "invalid/views/r13-fallback-shape.view.json",
+      "valid": false,
+      "rules": [
+        "R13"
+      ],
+      "note": "Fallback table cannot render a record."
+    },
+    {
+      "id": "view-r14-enum-default-outside-options",
+      "format": "view",
+      "path": "invalid/views/r14-enum-default-outside-options.view.json",
+      "valid": false,
+      "rules": [
+        "R14"
+      ],
+      "note": "Enum default not among the options."
+    },
+    {
+      "id": "view-r15-two-interactions-one-trigger",
+      "format": "view",
+      "path": "invalid/views/r15-two-interactions-one-trigger.view.json",
+      "valid": false,
+      "rules": [
+        "R15"
+      ],
+      "note": "Two interactions on the same panel and trigger."
+    },
+    {
+      "id": "view-r15-select-itself",
+      "format": "view",
+      "path": "invalid/views/r15-select-itself.view.json",
+      "valid": false,
+      "rules": [
+        "R15"
+      ],
+      "note": "A panel selects itself."
+    },
+    {
+      "id": "view-r15-invoke-unlisted-operation",
+      "format": "view",
+      "path": "invalid/views/r15-invoke-unlisted-operation.view.json",
+      "valid": false,
+      "rules": [
+        "R15"
+      ],
+      "note": "The panel invokes an operation it does not list."
+    },
+    {
+      "id": "view-schema-transform-not-in-vocabulary",
+      "format": "view",
+      "path": "invalid/views/schema-transform-not-in-vocabulary.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Transformation type outside the closed vocabulary."
+    },
+    {
+      "id": "view-schema-interaction-do",
+      "format": "view",
+      "path": "invalid/views/schema-interaction-do.view.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "do outside the enum."
+    },
+    {
+      "id": "view-r1-duplicate-key-json",
+      "format": "view",
+      "path": "invalid/views/r1-duplicate-key.view.json",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Duplicate key in JSON."
+    },
+    {
+      "id": "view-r1-unsafe-integer",
+      "format": "view",
+      "path": "invalid/views/r1-unsafe-integer.view.json",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Integer outside +-(2^53-1)."
+    },
+    {
+      "id": "view-r1-duplicate-key-yaml",
+      "format": "view",
+      "path": "invalid/views/r1-duplicate-key.view.yaml",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Duplicate key in YAML."
+    },
+    {
+      "id": "view-r1-on-key-yaml",
+      "format": "view",
+      "path": "invalid/views/r1-on-key.view.yaml",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Key on in YAML: a string in YAML 1.2, a boolean in YAML 1.1. Forbidden in both."
+    },
+    {
+      "id": "view-r1-anchor-alias",
+      "format": "view",
+      "path": "invalid/views/r1-anchor-alias.view.yaml",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "YAML anchor and alias."
+    },
+    {
+      "id": "view-r1-tag",
+      "format": "view",
+      "path": "invalid/views/r1-tag.view.yaml",
+      "valid": false,
+      "rules": [
+        "R1"
+      ],
+      "note": "Explicit YAML tag."
+    },
+    {
+      "id": "view-r2-oversized",
+      "format": "view",
+      "path": "invalid/views/r2-oversized.view.json",
+      "valid": false,
+      "rules": [
+        "R2"
+      ],
+      "note": "Otherwise valid manifest of more than 256 KiB (70 text panels)."
+    },
+    {
+      "id": "components-missing-stale-state",
+      "format": "components",
+      "path": "invalid/components/missing-stale-state.view-components.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A component without the stale state."
+    },
+    {
+      "id": "components-open-options",
+      "format": "components",
+      "path": "invalid/components/open-options.view-components.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Options schema that accepts any property."
+    },
+    {
+      "id": "components-remote-ref",
+      "format": "components",
+      "path": "invalid/components/remote-ref.view-components.json",
+      "valid": false,
+      "rules": [
+        "R7",
+        "R21"
+      ],
+      "note": "Options schema refers to a remote schema."
+    },
+    {
+      "id": "components-duplicate-type",
+      "format": "components",
+      "path": "invalid/components/duplicate-type.view-components.json",
+      "valid": false,
+      "rules": [
+        "R4"
+      ],
+      "note": "The same component type twice."
+    },
+    {
+      "id": "components-bad-embedded-schema",
+      "format": "components",
+      "path": "invalid/components/bad-embedded-schema.view-components.json",
+      "valid": false,
+      "rules": [
+        "R21"
+      ],
+      "note": "Options schema that is not valid 2020-12."
+    },
+    {
+      "id": "components-unregistered-vendor-namespace",
+      "format": "components",
+      "path": "invalid/components/unregistered-vendor-namespace.view-components.json",
+      "valid": false,
+      "rules": [
+        "R21"
+      ],
+      "note": "Vendor component whose namespace is not registered."
+    },
+    {
+      "id": "source-type-id-without-version",
+      "format": "source-type",
+      "path": "invalid/source-types/id-without-version.source-type.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "id is not <ns>.<name>.v<n>."
+    },
+    {
+      "id": "source-type-read-with-gate",
+      "format": "source-type",
+      "path": "invalid/source-types/read-with-gate.source-type.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A read operation with a gate."
+    },
+    {
+      "id": "source-type-output-path-not-in-response",
+      "format": "source-type",
+      "path": "invalid/source-types/output-path-not-in-response.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "Output path that the response schema does not declare."
+    },
+    {
+      "id": "source-type-output-path-nested-not-declared",
+      "format": "source-type",
+      "path": "invalid/source-types/output-path-nested-not-declared.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "catalog is declared, catalog.notdeclared is not (the case of the verification)."
+    },
+    {
+      "id": "source-type-output-path-array-item-not-declared",
+      "format": "source-type",
+      "path": "invalid/source-types/output-path-array-item-not-declared.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "timeline is an array; its items do not declare notdeclared."
+    },
+    {
+      "id": "source-type-observed-at-field-not-declared",
+      "format": "source-type",
+      "path": "invalid/source-types/observed-at-field-not-declared.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "last_event declares time, not timestamp."
+    },
+    {
+      "id": "source-type-version-major-mismatch",
+      "format": "source-type",
+      "path": "invalid/source-types/version-major-mismatch.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "Id .v1 with version 2.0.0."
+    },
+    {
+      "id": "source-type-duplicate-operation",
+      "format": "source-type",
+      "path": "invalid/source-types/duplicate-operation.source-type.json",
+      "valid": false,
+      "rules": [
+        "R4"
+      ],
+      "note": "Two operations share an id."
+    },
+    {
+      "id": "source-type-variable-for-undeclared-param",
+      "format": "source-type",
+      "path": "invalid/source-types/variable-for-undeclared-param.source-type.json",
+      "valid": false,
+      "rules": [
+        "R22"
+      ],
+      "note": "variables names a parameter that params does not declare."
+    },
+    {
+      "id": "source-type-embedded-schema-with-id",
+      "format": "source-type",
+      "path": "invalid/source-types/embedded-schema-with-id.source-type.json",
+      "valid": false,
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Embedded response schema carries $schema."
+    },
+    {
+      "id": "source-type-credential-param",
+      "format": "source-type",
+      "path": "invalid/source-types/credential-param.source-type.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "A parameter named api_key."
+    },
+    {
+      "id": "source-type-r7-option-after-program",
+      "format": "source-type",
+      "path": "invalid/source-types/r7-option-after-program.source-type.json",
+      "valid": false,
+      "rules": [
+        "R7"
+      ],
+      "note": "title is node -e process.exit(1) (the case of the verification)."
+    },
+    {
+      "id": "registry-duplicate-id-other-version",
+      "format": "registry",
+      "path": "invalid/registries/legal-training-lab.snapshot.v1-1.1.0-pause-read.source-type.json",
+      "valid": false,
+      "rules": [
+        "R25"
+      ],
+      "note": "Attack of the reverification. The operator registry lists legal-training-lab.snapshot.v1 twice: the installed 1.0.0 and a second definition 1.1.0 with training.pause declared read. The key of the registry is the id, so the registry is refused as a whole; no entry wins. The lab view then resolves with no trusted source type and pause-training is UNAVAILABLE / SOURCE_TYPE_UNKNOWN.",
+      "entries": [
+        {
+          "id": "seif.graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "path": "valid/source-types/seif.graph.v1.source-type.json"
+        },
+        {
+          "id": "seif.inspect.v2",
+          "version": "2.0.0",
+          "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "path": "valid/source-types/seif.inspect.v2.source-type.json"
+        },
+        {
+          "id": "legal-training-lab.snapshot.v1",
+          "version": "1.0.0",
+          "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+        },
+        {
+          "id": "langchain-seif.project-graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+          "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json"
+        },
+        {
+          "id": "legal-training-lab.snapshot.v1",
+          "version": "1.1.0",
+          "digest": "sha256:2c7bd33013c835ce636c8f7e836c026f41f18ab1d02a55cb2fb4e2fdcea0e780",
+          "path": "invalid/registries/legal-training-lab.snapshot.v1-1.1.0-pause-read.source-type.json"
+        }
+      ],
+      "view": "valid/views/legal-training-lab.view.yaml",
+      "view_resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "training-state": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-progress": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "last-checkpoint": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-preparation": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-pending": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "lab-operations": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-loss": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "hardware": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "estimate": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "checkpoint-events": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-timeline": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-note": {
+            "state": "BOUND"
+          },
+          "dataset-pin": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "benchmark-results": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "release-evidence": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "experiments": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-note": {
+            "state": "BOUND"
+          },
+          "integration": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "environment-graph": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "continue-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "create-experiment": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "id": "registry-duplicate-id-same-version",
+      "format": "registry",
+      "path": "invalid/registries/legal-training-lab.snapshot.v1-1.0.0-pause-read.source-type.json",
+      "valid": false,
+      "rules": [
+        "R25"
+      ],
+      "note": "The same collision with one version: a second 1.0.0 definition of the lab type, title changed and training.pause declared read, after the installed one. Refused as a whole.",
+      "entries": [
+        {
+          "id": "seif.graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "path": "valid/source-types/seif.graph.v1.source-type.json"
+        },
+        {
+          "id": "seif.inspect.v2",
+          "version": "2.0.0",
+          "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "path": "valid/source-types/seif.inspect.v2.source-type.json"
+        },
+        {
+          "id": "legal-training-lab.snapshot.v1",
+          "version": "1.0.0",
+          "digest": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+        },
+        {
+          "id": "langchain-seif.project-graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+          "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json"
+        },
+        {
+          "id": "legal-training-lab.snapshot.v1",
+          "version": "1.0.0",
+          "digest": "sha256:54c833bf6031472dc2abd8c942234789b1e9030845454bb5dd67fbfbc4de1cbf",
+          "path": "invalid/registries/legal-training-lab.snapshot.v1-1.0.0-pause-read.source-type.json"
+        }
+      ],
+      "view": "valid/views/legal-training-lab.view.yaml",
+      "view_resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "training-state": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-progress": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "last-checkpoint": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-preparation": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-pending": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "lab-operations": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-loss": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "hardware": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "estimate": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "checkpoint-events": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-timeline": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-note": {
+            "state": "BOUND"
+          },
+          "dataset-pin": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "benchmark-results": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "release-evidence": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "experiments": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-note": {
+            "state": "BOUND"
+          },
+          "integration": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "environment-graph": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "continue-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "create-experiment": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          }
+        }
+      }
+    },
+    {
+      "id": "registry-entry-digest-mismatch",
+      "format": "registry",
+      "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "valid": false,
+      "rules": [
+        "R25"
+      ],
+      "note": "The lab entry names the digest of the altered definition while its path holds the operator's definition. Refused as a whole.",
+      "entries": [
+        {
+          "id": "seif.graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "path": "valid/source-types/seif.graph.v1.source-type.json"
+        },
+        {
+          "id": "seif.inspect.v2",
+          "version": "2.0.0",
+          "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "path": "valid/source-types/seif.inspect.v2.source-type.json"
+        },
+        {
+          "id": "langchain-seif.project-graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+          "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json"
+        },
+        {
+          "id": "legal-training-lab.snapshot.v1",
+          "version": "1.0.0",
+          "digest": "sha256:54c833bf6031472dc2abd8c942234789b1e9030845454bb5dd67fbfbc4de1cbf",
+          "path": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json"
+        }
+      ],
+      "view": "valid/views/legal-training-lab.view.yaml",
+      "view_resolution": {
+        "renderer": "COMPATIBLE",
+        "panels": {
+          "training-state": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-progress": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "last-checkpoint": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-preparation": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-pending": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "lab-operations": {
+            "state": "BOUND"
+          },
+          "environment-tree": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-loss": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "hardware": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "estimate": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "checkpoint-events": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "training-timeline": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "dataset-note": {
+            "state": "BOUND"
+          },
+          "dataset-pin": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "benchmark-results": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "release-evidence": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "experiments": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "review-note": {
+            "state": "BOUND"
+          },
+          "integration": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          },
+          "environment-graph": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN",
+            "fallback": null
+          }
+        },
+        "operations": {
+          "pause-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "continue-training": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          },
+          "create-experiment": {
+            "state": "UNAVAILABLE",
+            "reason": "SOURCE_TYPE_UNKNOWN"
+          }
+        }
+      }
+    }
+  ],
+  "freshness": [
+    {
+      "id": "lab-snapshot-fresh",
+      "source_type": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "output": "training-state",
+      "observed_at": "2026-12-04T18:42:57Z",
+      "now": "2026-12-04T18:47:57Z",
+      "expect": "fresh"
+    },
+    {
+      "id": "lab-snapshot-stale",
+      "source_type": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "output": "training-state",
+      "observed_at": "2026-12-04T18:42:57Z",
+      "now": "2026-12-04T18:47:58Z",
+      "expect": "stale"
+    },
+    {
+      "id": "lab-progress-uses-event-age",
+      "source_type": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "output": "training-progress",
+      "observed_at": "2026-12-04T18:42:57Z",
+      "now": "2026-12-04T18:55:00Z",
+      "expect": "fresh"
+    },
+    {
+      "id": "lab-progress-stale-after-900s",
+      "source_type": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "output": "training-progress",
+      "observed_at": "2026-12-04T18:42:57Z",
+      "now": "2026-12-04T18:57:58Z",
+      "expect": "stale"
+    },
+    {
+      "id": "lcs-graph-resolver-stamp",
+      "source_type": "valid/source-types/langchain-seif.project-graph.v1.source-type.json",
+      "output": "graph",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "now": "2026-12-05T12:10:01Z",
+      "expect": "stale"
+    }
+  ],
+  "same_digest": [
+    [
+      "valid/views/minimal.view.json",
+      "valid/views/minimal.view.yaml"
+    ]
+  ],
+  "inert_strings": [
+    {
+      "text": "x < 5",
+      "inert": true
+    },
+    {
+      "text": "project:lcs:carimbo",
+      "inert": true
+    },
+    {
+      "text": "Metas: 10",
+      "inert": true
+    },
+    {
+      "text": "Treino - etapa 2",
+      "inert": true
+    },
+    {
+      "text": "pré-treino",
+      "inert": true
+    },
+    {
+      "text": "e-mail do revisor",
+      "inert": true
+    },
+    {
+      "text": "P&D",
+      "inert": true
+    },
+    {
+      "text": "Perda de validação (eval)",
+      "inert": true
+    },
+    {
+      "text": "node",
+      "inert": true
+    },
+    {
+      "text": "sh",
+      "inert": true
+    },
+    {
+      "text": "node.js",
+      "inert": true
+    },
+    {
+      "text": "Python",
+      "inert": true
+    },
+    {
+      "text": "Custo -5%",
+      "inert": true
+    },
+    {
+      "text": "sha256:0f",
+      "inert": true
+    },
+    {
+      "text": "https://evil.example/x",
+      "inert": false
+    },
+    {
+      "text": "see HTTP://x",
+      "inert": false
+    },
+    {
+      "text": "x-y+z.w://a",
+      "inert": false,
+      "note": "a scheme may hold digits, `+`, `.` and `-` after its first letter"
+    },
+    {
+      "text": "(https://evil.example)",
+      "inert": false,
+      "note": "a separator before the scheme"
+    },
+    {
+      "text": "1abc://x",
+      "inert": true,
+      "note": "a token that starts with a digit is not a scheme (RFC 3986), as for `1javascript:`"
+    },
+    {
+      "text": "1javascript:x",
+      "inert": true,
+      "note": "the same anchor as the url pattern: not the start of a token"
+    },
+    {
+      "text": "JavaScript:alert(1)",
+      "inert": false
+    },
+    {
+      "text": " data:text/html,x",
+      "inert": false
+    },
+    {
+      "text": "/etc/passwd",
+      "inert": false
+    },
+    {
+      "text": "~/secrets",
+      "inert": false
+    },
+    {
+      "text": "C:\\Users\\x",
+      "inert": false
+    },
+    {
+      "text": "a/../b",
+      "inert": false
+    },
+    {
+      "text": "..",
+      "inert": false
+    },
+    {
+      "text": "tab\there",
+      "inert": false
+    },
+    {
+      "text": "<img src=x>",
+      "inert": false
+    },
+    {
+      "text": "node -e process.exit(1)",
+      "inert": false,
+      "note": "option after a program token"
+    },
+    {
+      "text": "python -c 'import os'",
+      "inert": false,
+      "note": "option after a program token"
+    },
+    {
+      "text": "sh -c id",
+      "inert": false,
+      "note": "option after a program token"
+    },
+    {
+      "text": "bash -lc id",
+      "inert": false,
+      "note": "option after a program token"
+    },
+    {
+      "text": "Python -c x",
+      "inert": false,
+      "note": "option after a program token, any case"
+    },
+    {
+      "text": "ls --all",
+      "inert": false,
+      "note": "option after a program token, long form"
+    },
+    {
+      "text": "rm -rf .",
+      "inert": false,
+      "note": "option after a program token"
+    },
+    {
+      "text": "ok\nsudo -s",
+      "inert": false,
+      "note": "option after a program token on a later line"
+    },
+    {
+      "text": "deno eval 'Deno.exit(1)'",
+      "inert": false,
+      "note": "line that starts with a listed program and an argument"
+    },
+    {
+      "text": "CMD /c dir",
+      "inert": false,
+      "note": "listed program, any case"
+    },
+    {
+      "text": "curl example",
+      "inert": false,
+      "note": "listed program and an argument"
+    },
+    {
+      "text": "#!/bin/sh",
+      "inert": false,
+      "note": "shebang"
+    },
+    {
+      "text": "texto\n#!python",
+      "inert": false,
+      "note": "shebang on a later line"
+    },
+    {
+      "text": "$(id)",
+      "inert": false,
+      "note": "operator $("
+    },
+    {
+      "text": "${HOME}",
+      "inert": false,
+      "note": "operator ${"
+    },
+    {
+      "text": "a && b",
+      "inert": false,
+      "note": "operator &&"
+    },
+    {
+      "text": "a || b",
+      "inert": false,
+      "note": "operator |"
+    },
+    {
+      "text": "a | b",
+      "inert": false,
+      "note": "operator |"
+    },
+    {
+      "text": "a; b",
+      "inert": false,
+      "note": "operator ;"
+    },
+    {
+      "text": "x > y",
+      "inert": false,
+      "note": "operator >"
+    },
+    {
+      "text": "cat <(ls)",
+      "inert": false,
+      "note": "operator <("
+    },
+    {
+      "text": "`id`",
+      "inert": false,
+      "note": "operator backtick"
+    },
+    {
+      "text": "Treino > Loss",
+      "inert": false,
+      "note": "false positive: > is a shell redirection"
+    },
+    {
+      "text": "Perda; validação",
+      "inert": false,
+      "note": "false positive: ; separates shell commands"
+    },
+    {
+      "text": "Entrada | Saída",
+      "inert": false,
+      "note": "false positive: | is a pipe"
+    },
+    {
+      "text": "Modo -rápido",
+      "inert": false,
+      "note": "false positive: a word, a space and -letter read as an option"
+    },
+    {
+      "text": "Node pool",
+      "inert": false,
+      "note": "false positive: a line that starts with a listed program and a word"
+    },
+    {
+      "text": "Docker images",
+      "inert": false,
+      "note": "false positive: a line that starts with a listed program and a word"
+    },
+    {
+      "text": "Kill switch",
+      "inert": false,
+      "note": "false positive: a line that starts with a listed program and a word"
+    },
+    {
+      "text": "^(project|workspace):[a-z]+$",
+      "inert": true,
+      "regex": true,
+      "note": "| in a pattern of an embedded schema is alternation"
+    },
+    {
+      "text": "^(project|workspace):[a-z]+$",
+      "inert": false,
+      "note": "the same text outside a pattern is a pipe"
+    },
+    {
+      "text": "^a;b$",
+      "inert": false,
+      "regex": true,
+      "note": "only | is exempt in a pattern"
+    },
+    {
+      "text": "^(a|b) node -e$",
+      "inert": false,
+      "regex": true,
+      "note": "an option after a program token is refused in a pattern too"
+    }
+  ],
+  "live_operations": [
+    {
+      "id": "live-read-ok",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "graph.show",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "AVAILABLE",
+        "effect": "read"
+      },
+      "note": "A read the live response reports OK."
+    },
+    {
+      "id": "live-read-unsupported",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "evidence.verify",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "UNAVAILABLE",
+        "reason": "SOURCE_UNSUPPORTED",
+        "effect": "read"
+      },
+      "note": "A read the live response reports UNSUPPORTED stays unavailable."
+    },
+    {
+      "id": "live-write-with-gate",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "cycle.seal",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "UNAVAILABLE",
+        "reason": "WRITE_NOT_ENABLED",
+        "effect": "write_local"
+      },
+      "note": "A write with a gate: writes are not enabled in this version."
+    },
+    {
+      "id": "live-write-without-gate",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "memo.write",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "UNAVAILABLE",
+        "reason": "GATE_MISSING",
+        "effect": "write_local"
+      },
+      "note": "A write without a gate."
+    },
+    {
+      "id": "live-effect-unknown",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "store.sync",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "UNAVAILABLE",
+        "reason": "EFFECT_NOT_CURATED",
+        "effect": "unknown"
+      },
+      "note": "An unclassified effect is the most restrictive class."
+    },
+    {
+      "id": "live-not-listed",
+      "source_type": "valid/source-types/seif.inspect.v2.source-type.json",
+      "operation": "project.delete",
+      "response_operations": [
+        {
+          "id": "graph.show",
+          "label": "Mostrar grafo",
+          "effect": "read",
+          "engine": "none",
+          "availability": "OK",
+          "surface": "cli",
+          "argv": [
+            "seif",
+            "graph",
+            "--json"
+          ]
+        },
+        {
+          "id": "cycle.seal",
+          "label": "Selar ciclo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli",
+          "gate": [
+            "seif",
+            "cycle",
+            "seal"
+          ]
+        },
+        {
+          "id": "store.sync",
+          "label": "Sincronizar",
+          "effect": "unknown",
+          "engine": "unknown",
+          "availability": "UNSUPPORTED",
+          "reason_code": "EFFECT_NOT_CURATED",
+          "surface": "cli"
+        },
+        {
+          "id": "evidence.verify",
+          "label": "Verificar",
+          "effect": "read",
+          "engine": "required",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        },
+        {
+          "id": "memo.write",
+          "label": "Escrever memo",
+          "effect": "write_local",
+          "engine": "none",
+          "availability": "UNSUPPORTED",
+          "reason_code": "READ_ONLY_MVP",
+          "surface": "cli"
+        }
+      ],
+      "expect": {
+        "state": "UNAVAILABLE",
+        "reason": "OPERATION_UNKNOWN"
+      },
+      "note": "The response does not list the operation."
+    }
+  ],
+  "registry_acts": [
+    {
+      "id": "install-new-id",
+      "act": "install",
+      "definition": "valid/apps/untrusted-proposal/source-types/evil.control.v1.source-type.json",
+      "note": "The operator installs evil.control.v1, an id the registry does not hold. Accepted: installing is the operator's decision to trust what the definition declares, here delete.production as read (section 6.1). No package or import can do this.",
+      "expect": {
+        "codes": [],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+          "evil.control.v1": "sha256:b347f29e65b7c8fa528af75b44f1f0d870d5582eebaf6103939221c473d8ec81"
+        }
+      }
+    },
+    {
+      "id": "install-duplicate-other-version",
+      "refusal": "install-duplicate-id-other-version",
+      "act": "install",
+      "definition": "invalid/registries/legal-training-lab.snapshot.v1-1.1.0-pause-read.source-type.json",
+      "note": "A second definition of the installed lab id, version 1.1.0, training.pause as read. Refused: the key is the id. The registry is unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "install-duplicate-same-version",
+      "refusal": "install-duplicate-id-same-version",
+      "act": "install",
+      "definition": "invalid/registries/legal-training-lab.snapshot.v1-1.0.0-pause-read.source-type.json",
+      "note": "Another 1.0.0 definition of the installed lab id. Refused, registry unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "install-identical-definition",
+      "refusal": "install-identical-definition",
+      "act": "install",
+      "definition": "valid/source-types/legal-training-lab.snapshot.v1.source-type.json",
+      "note": "The exact installed definition again. Refused: install never touches an existing id; only reinstall does.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "install-invalid-definition",
+      "refusal": "install-invalid-definition",
+      "act": "install",
+      "definition": "invalid/source-types/read-with-gate.source-type.json",
+      "registry": [
+        {
+          "id": "seif.graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "path": "valid/source-types/seif.graph.v1.source-type.json"
+        },
+        {
+          "id": "seif.inspect.v2",
+          "version": "2.0.0",
+          "digest": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "path": "valid/source-types/seif.inspect.v2.source-type.json"
+        },
+        {
+          "id": "langchain-seif.project-graph.v1",
+          "version": "1.0.0",
+          "digest": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f",
+          "path": "valid/source-types/langchain-seif.project-graph.v1.source-type.json"
+        }
+      ],
+      "note": "The lab id is free, but the definition breaks R22 (a read operation with a gate). Refused, registry unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "reinstall-explicit",
+      "act": "reinstall",
+      "type": "legal-training-lab.snapshot.v1",
+      "replaces": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+      "definition": "invalid/registries/legal-training-lab.snapshot.v1-1.1.0-pause-read.source-type.json",
+      "note": "The only way to replace an entry: the operator names the id and the digest it replaces. The 1.1.0 definition takes the place of 1.0.0 in one step, and trusting its effects is the operator's decision.",
+      "expect": {
+        "codes": [],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:2c7bd33013c835ce636c8f7e836c026f41f18ab1d02a55cb2fb4e2fdcea0e780",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "reinstall-stale-replaces",
+      "refusal": "reinstall-stale-replaces",
+      "act": "reinstall",
+      "type": "legal-training-lab.snapshot.v1",
+      "replaces": "sha256:54c833bf6031472dc2abd8c942234789b1e9030845454bb5dd67fbfbc4de1cbf",
+      "definition": "invalid/registries/legal-training-lab.snapshot.v1-1.1.0-pause-read.source-type.json",
+      "note": "replaces is not the digest of the current entry. Refused, registry unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "reinstall-absent-id",
+      "refusal": "reinstall-absent-id",
+      "act": "reinstall",
+      "type": "evil.control.v1",
+      "replaces": "sha256:b347f29e65b7c8fa528af75b44f1f0d870d5582eebaf6103939221c473d8ec81",
+      "definition": "valid/apps/untrusted-proposal/source-types/evil.control.v1.source-type.json",
+      "note": "Nothing to replace: the registry has no entry evil.control.v1. Refused; a new id needs an install.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "reinstall-other-id",
+      "refusal": "reinstall-other-id",
+      "act": "reinstall",
+      "type": "legal-training-lab.snapshot.v1",
+      "replaces": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+      "definition": "valid/apps/untrusted-proposal/source-types/evil.control.v1.source-type.json",
+      "note": "The new definition has another id than the entry it would replace. Refused, registry unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    },
+    {
+      "id": "reinstall-invalid-definition",
+      "refusal": "reinstall-invalid-definition",
+      "act": "reinstall",
+      "type": "legal-training-lab.snapshot.v1",
+      "replaces": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+      "definition": "invalid/source-types/read-with-gate.source-type.json",
+      "note": "Same id and correct replaces, but the definition breaks R22. Refused, registry unchanged.",
+      "expect": {
+        "codes": [
+          "R25"
+        ],
+        "registry": {
+          "seif.graph.v1": "sha256:978f78c45cf72f0fc919a68c62f0b2ef1a76e5dbee7dfe531167f38d03058ee3",
+          "seif.inspect.v2": "sha256:7b36836309ef9181c1dc6f91bc6f7bb55e6a4b3d993b17758512e21b86d7645a",
+          "legal-training-lab.snapshot.v1": "sha256:667f61fec864fe84eed63cfafe238b6300ed5c595e2824352d0eff9d884ebc47",
+          "langchain-seif.project-graph.v1": "sha256:e95caa9a1ac79ce0a8eeac5a73e542fc31b747e6e7b9ac616a9f8105e920ef6f"
+        }
+      }
+    }
+  ]
+}

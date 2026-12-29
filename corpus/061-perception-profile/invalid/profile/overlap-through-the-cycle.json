@@ -1,0 +1,31 @@
+{
+  "schema": "seif.perception-profile.v1",
+  "profiles": [
+    {
+      "id": "agent-c15",
+      "consumer": {
+        "kind": "agent",
+        "client": null,
+        "role": null
+      },
+      "task": {
+        "cycle_id": "c15"
+      },
+      "signals": [],
+      "events": []
+    },
+    {
+      "id": "agent-claude",
+      "consumer": {
+        "kind": "agent",
+        "client": "claude-code",
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [],
+      "events": []
+    }
+  ]
+}

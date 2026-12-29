@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/sync-manifest-v0.6.json",
+  "title": "SEIF sync push manifest v0.6 (incremental delta)",
+  "description": "Minimum cross-implementation wire schema for the sync manifest format used by seif-cli and seif-engine (c20-decision-2026-12-28-sweep-lote-2#7). Extends v0.5 with optional base_manifest_sha256 and removed_paths for incremental pushes.",
+  "type": "object",
+  "required": ["entries"],
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "size"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "size": { "type": "integer", "minimum": 0 },
+          "classification": {
+            "type": "string",
+            "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"]
+          }
+        }
+      }
+    },
+    "base_manifest_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "removed_paths": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "nucleus": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "parent": { "type": ["string", "null"] },
+        "root": { "type": ["string", "null"] },
+        "signature": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

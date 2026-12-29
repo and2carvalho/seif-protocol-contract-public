@@ -1,0 +1,86 @@
+{
+  "schema": "seif.spatial-profile.v1",
+  "anchor": {
+    "ref": "workspace:plain-b",
+    "coord": {
+      "path": [
+        [
+          "server",
+          "self"
+        ],
+        [
+          "nexus",
+          "host"
+        ],
+        [
+          "workspace",
+          "plain-b"
+        ]
+      ],
+      "key": "seif:/server=self/nexus=host/workspace=plain-b",
+      "digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "anchored": false
+    }
+  },
+  "scope": {
+    "mode": "subtree",
+    "rule": "anchor-and-descendants"
+  },
+  "grants": [],
+  "inventory": {
+    "agents": [
+      {
+        "ref": {
+          "kind": "agent",
+          "id": "plain-b/coordinator"
+        },
+        "kind": "agent",
+        "declared": true,
+        "observed": false,
+        "running": "UNKNOWN"
+      }
+    ],
+    "teams": [
+      {
+        "ref": {
+          "kind": "team",
+          "id": "plain-b/core"
+        },
+        "kind": "team",
+        "declared": true,
+        "observed": false,
+        "running": "UNKNOWN"
+      }
+    ],
+    "routines": [],
+    "skills": [
+      {
+        "ref": {
+          "kind": "skill",
+          "id": "lcs:plain-b/review"
+        },
+        "kind": "skill",
+        "declared": true,
+        "observed": false,
+        "running": "UNKNOWN"
+      }
+    ],
+    "tools": [
+      {
+        "ref": {
+          "kind": "tool",
+          "id": "lcs:plain-b/inspect"
+        },
+        "kind": "tool",
+        "declared": true,
+        "observed": false,
+        "running": "UNKNOWN"
+      }
+    ]
+  },
+  "trust_basis": {
+    "kind": "workspace-store",
+    "residual_risk": "The workspace store is the local source of truth."
+  },
+  "unknowns": []
+}

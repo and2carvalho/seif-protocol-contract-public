@@ -1,0 +1,21 @@
+{
+  "description": "Slot 3: CJK (zh + ja + ko), internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "中文 日本語 한국어\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "lang": "mixed"
+    },
+    "workspace_id": "ws_test_fixture_010"
+  },
+  "expected": {
+    "canonical_hash": "9275a8eeab274a1f0361d0be0d07802f419745c41b2510d9bdfb79a6dd088642",
+    "signature": "1475df743206b704ac908e8fefa929f71c2f6f8476b01643ae9039e838433b0a2ab16f9f4c6db127dbd5cc2cbf47d43ed7f961db1a5859601af958ffd8438803",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "010-utf8-cjk-internal"
+}

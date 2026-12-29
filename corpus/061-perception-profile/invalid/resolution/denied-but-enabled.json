@@ -1,0 +1,55 @@
+{
+  "schema": "seif.perception-resolution.v1",
+  "profile": {
+    "id": "agent-c15"
+  },
+  "reason": null,
+  "scope": {
+    "workspace": "ws_0123456789abcdef",
+    "task": "c15"
+  },
+  "daemon": "reachable",
+  "observed_at": "2026-12-05T12:00:00Z",
+  "items": [
+    {
+      "id": "claim-keepalive",
+      "type": "signal",
+      "name": "claim_renewal",
+      "requested": {
+        "interval_seconds": 120,
+        "validity_seconds": 600,
+        "scope": {
+          "task": "c99",
+          "workspace": "own"
+        },
+        "stop": {
+          "when": [
+            "claim-released"
+          ],
+          "at": null
+        },
+        "on_failure": {
+          "action": "report",
+          "after": 3
+        }
+      },
+      "allowed": {
+        "allowed": false,
+        "reason": "SCOPE_OTHER_TASK",
+        "granted": null
+      },
+      "enabled": {
+        "enabled": true,
+        "reason": null
+      },
+      "effective": {
+        "state": "unknown",
+        "source": null,
+        "observed_at": null,
+        "validity_from": null,
+        "valid_until": null,
+        "reason": "NOT_ALLOWED"
+      }
+    }
+  ]
+}

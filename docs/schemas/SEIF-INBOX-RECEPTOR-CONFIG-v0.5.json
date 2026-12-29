@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-INBOX-RECEPTOR-CONFIG-v0.5.json",
+  "title": "SEIF inbox receptor config v0.5",
+  "description": "Request body for PUT /v1/inbox/<workspace_id> (enroll/update receptor) and the 'config' subobject of GET /v1/inbox/<workspace_id> per protocol-spec-v0.md §12.2 (DRAFT v0.5, s263).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["enable"],
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "description": "Receptor switch. PUT with enable=false is equivalent to DELETE (soft disable, preserves history)."
+    },
+    "retention_days": {
+      "type": "integer",
+      "description": "Per-receptor retention override. Default 7; range 1-90 (engine-side CHECK constraint).",
+      "minimum": 1,
+      "maximum": 90,
+      "default": 7
+    },
+    "accept_from": {
+      "type": "array",
+      "description": "Sender allowlist. ['*'] (default) accepts any valid bearer; otherwise each entry is a workspace_id that may push. Empty array rejects everything except the receptor's own owner-grade keys.",
+      "default": ["*"],
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

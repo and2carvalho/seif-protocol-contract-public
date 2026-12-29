@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "schema": "seif.application-build.v1",
+    "application_id": "example.echo",
+    "build_id": "echo-1",
+    "version": "1.0.0",
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "capability_profile": {
+      "schema": "seif.build-capability-profile.v1",
+      "digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "behavior_release": {
+      "schema": "seif.application.behavior-release.v1",
+      "id": "example.echo.behavior",
+      "version": "1.0.0",
+      "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "visual_package": {
+      "schema": "seif.view-app.v1",
+      "id": "example.echo.view",
+      "version": 1,
+      "digest": "sha256:5d696a8543e079b488a6291cffbe29a72cd15371b6ee7511437e7b3e845aeb53"
+    },
+    "context_builds": [],
+    "digest": "sha256:27e15232c0b583a37ef1d3e52eb6701b4ed48b8263be14e72cfb7a5b745af1da"
+  },
+  "profile": {
+    "schema": "seif.build-capability-profile.v1",
+    "build": {
+      "application_id": "example.echo",
+      "build_id": "echo-1",
+      "version": "1.0.0"
+    },
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "tools": [],
+    "skills": [],
+    "context_sources": [],
+    "digest": "sha256:a615b4380068ddeb2752d69b97987f6aa9c30e39eef867be5ca87e5bcb4d8468"
+  }
+}

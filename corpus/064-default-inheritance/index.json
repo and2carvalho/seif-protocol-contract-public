@@ -1,0 +1,25 @@
+{
+  "corpus": "SEIF-DEFAULT-INHERITANCE-v1",
+  "status": "candidate",
+  "vectors": [
+    "valid-inherit",
+    "valid-narrow",
+    "invalid-widen-verb",
+    "invalid-unavailable-policy",
+    "invalid-unknown-tool",
+    "invalid-digest-mismatch",
+    "invalid-malformed-policy",
+    "invalid-default-expansion",
+    "invalid-origin-mismatch",
+    "invalid-source-version",
+    "invalid-missing-base-policy",
+    "valid-host-policy",
+    "invalid-ref-id-mismatch",
+    "valid-jcs-whitespace",
+    "invalid-noop-descendant",
+    "valid-product-host-equal",
+    "invalid-noop-workspace",
+    "invalid-noop-session",
+    "invalid-noop-child"
+  ]
+}

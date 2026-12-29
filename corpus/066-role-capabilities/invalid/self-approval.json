@@ -1,0 +1,28 @@
+{
+  "id": "self-approval",
+  "kind": "request",
+  "expected": "invalid",
+  "rule": "Q4",
+  "document": {
+    "schema": "SEIF-CAPABILITY-REQUEST-v1",
+    "id": "request-42",
+    "agent": "plain-b/coordinator",
+    "role": "governance",
+    "session": "plain-b/session-7",
+    "action": "ext:github.issue.create",
+    "scope": {
+      "repos": [
+        "and2carvalho/seif-protocol"
+      ]
+    },
+    "reason": "Create the contract tracking issue",
+    "status": "approved",
+    "requested_at": "2026-12-06T12:00:00Z",
+    "decided_at": "2026-12-06T12:01:00Z",
+    "approval_evidence": {
+      "kind": "authenticated-approval",
+      "ref": "consent-evt-42",
+      "approver": "plain-b/coordinator"
+    }
+  }
+}

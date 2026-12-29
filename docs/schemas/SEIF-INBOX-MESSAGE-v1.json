@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-INBOX-MESSAGE-v1.json",
+  "title": "SEIF inbox message body v1",
+  "description": "Request body for POST /v1/inbox/<workspace_id>/messages per protocol-spec-v0.md §12.2 (v1, REQ-26 / c20-decision-2026-12-28-sweep-lote-2 #6). Supersedes SEIF-INBOX-MESSAGE-v0.5.json (frozen as history).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["channel", "priority", "envelope_seif", "watermark_hash", "sent_at"],
+  "properties": {
+    "channel": {
+      "type": "string",
+      "description": "Message channel. Reserved values cover known kernel surfaces; 'custom:*' is open for runtime channels.",
+      "pattern": "^(cycle|seed|decision|handoff|control|custom:[a-z0-9._-]+)$"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "envelope_seif": {
+      "type": "string",
+      "description": "Standard base64-encoded (RFC 4648 alphabet, padding required, no whitespace) SEIF-ENVELOPE-v1 signed by the sender (Ed25519). Decoded payload MUST be <= 1 MiB (1048576 bytes); enforced at HTTP layer (413 payload_too_large).",
+      "minLength": 1,
+      "contentEncoding": "base64"
+    },
+    "watermark_hash": {
+      "type": "string",
+      "description": "Canonical HTTP dedup key: lower_hex(sha256(utf8(sender_identity) || envelope_raw_bytes || utf8(sent_at))) where envelope_raw_bytes is the base64-decoded envelope_seif payload and sent_at is RFC 3339 UTC with Z and millisecond precision. Verified server-side (mismatch -> 400 watermark_mismatch).",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sent_at": {
+      "type": "string",
+      "description": "Sender wall-clock at message creation in strict RFC 3339 UTC with Z suffix and millisecond precision (YYYY-MM-DDTHH:MM:SS.mmmZ). Engine rejects any other form without silent normalization.",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "Optional explicit expiry, ISO-8601 UTC. Default = queued_at + receptor.retention_days. Must lie within the receptor's retention_days range (1-90 days from receipt).",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: INTERNAL
+instruction: "Golden corpus fixture: internal minimal."
+---
+{}

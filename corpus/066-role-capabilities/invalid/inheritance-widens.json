@@ -1,0 +1,46 @@
+{
+  "id": "inheritance-widens",
+  "kind": "inheritance",
+  "expected": "invalid",
+  "rule": "C3",
+  "parent_effective": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "a/b"
+        ]
+      }
+    }
+  ],
+  "child_role": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "a/b",
+          "c/d"
+        ]
+      }
+    },
+    {
+      "action": "tool:process.spawn",
+      "scope": {}
+    }
+  ],
+  "child_effective": [
+    {
+      "action": "tool:shell.read",
+      "scope": {
+        "repos": [
+          "a/b",
+          "c/d"
+        ]
+      }
+    },
+    {
+      "action": "tool:process.spawn",
+      "scope": {}
+    }
+  ]
+}

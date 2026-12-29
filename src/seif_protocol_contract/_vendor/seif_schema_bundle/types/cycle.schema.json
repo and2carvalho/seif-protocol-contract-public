@@ -1,0 +1,484 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/cycle.schema.json",
+  "title": "SEIF-CYCLE-v1",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction",
+            "cycle_id"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-CYCLE-v1"
+            },
+            "cycle_id": {
+              "type": "string"
+            },
+            "decay_exempt": {
+              "const": true
+            },
+            "parked_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time",
+              "description": "Volatile timestamp set when status→PARKED; cleared on Unpark. Excluded from identity hash."
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "OPEN",
+                "MEDITATING",
+                "PARKED",
+                "SEALED",
+                "UNKNOWN"
+              ]
+            }
+          }
+        },
+        "body": {
+          "type": "object",
+          "description": "Full cycle body as captured from the running client (was ~40% dropped by the old CycleSummary projection).",
+          "required": [
+            "opened_at",
+            "track"
+          ],
+          "properties": {
+            "absorptions": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "arc_summary": {
+              "type": "string"
+            },
+            "branches": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "contributors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "cycle_title": {
+              "type": "string"
+            },
+            "decisions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "observations_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "opened_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "parent_cycle": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "parent_hash": {
+              "type": "string",
+              "description": "Hash chain to parent cycle (provenance spine)."
+            },
+            "pendings": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "memos": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "id",
+                  "path",
+                  "sha256",
+                  "classification"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "pending",
+                      "memo",
+                      "decision",
+                      "room-snapshot",
+                      "relay-note",
+                      "doc",
+                      "contributor"
+                    ]
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "not": {
+                      "anyOf": [
+                        {
+                          "pattern": "^/"
+                        },
+                        {
+                          "pattern": "(^|/)\\.\\.(/|$)"
+                        },
+                        {
+                          "pattern": "\\\\"
+                        },
+                        {
+                          "pattern": "[\\x00-\\x1f\\x7f]"
+                        }
+                      ]
+                    },
+                    "description": "Path relative to the workspace root: not absolute, no '..' segment, no backslash, no control characters. Patterns are RE2-portable (no lookaround)."
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-fA-F]{64}$"
+                  },
+                  "classification": {
+                    "type": "string",
+                    "enum": [
+                      "PUBLIC",
+                      "INTERNAL",
+                      "CONFIDENTIAL"
+                    ]
+                  },
+                  "cut": {
+                    "type": "object",
+                    "required": [
+                      "room_log_bytes",
+                      "last_message_id"
+                    ],
+                    "properties": {
+                      "room_log_bytes": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "last_message_id": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "kind": {
+                          "const": "room-snapshot"
+                        }
+                      },
+                      "required": [
+                        "kind"
+                      ]
+                    },
+                    "then": {},
+                    "else": {
+                      "not": {
+                        "required": [
+                          "cut"
+                        ]
+                      }
+                    }
+                  }
+                ],
+                "additionalProperties": false
+              }
+            },
+            "sealed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "session_start": {
+              "type": "integer"
+            },
+            "sessions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Full session list — NOT the old lossy session_count."
+            },
+            "track": {
+              "type": "string",
+              "default": "default"
+            },
+            "vision": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "application/json",
+  "x-frontmatter": {
+    "protocol": "SEIF-CYCLE-v1",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction",
+      "cycle_id"
+    ],
+    "status": {
+      "authoritative": true,
+      "enum": [
+        "OPEN",
+        "MEDITATING",
+        "PARKED",
+        "SEALED",
+        "UNKNOWN"
+      ],
+      "note": "MOVED from body to volatile frontmatter. The -OPEN/-SEALED filename suffix and active-cycle pointer are DERIVED from this. PARKED keeps *-OPEN.seif but clears the track pointer (priority interrupt without sealing)."
+    },
+    "extra": {
+      "cycle_id": {
+        "type": "string"
+      },
+      "decay_exempt": {
+        "const": true
+      },
+      "parked_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time",
+        "description": "Volatile timestamp set when status→PARKED; cleared on Unpark. Excluded from identity hash."
+      }
+    }
+  },
+  "x-body": {
+    "type": "object",
+    "description": "Full cycle body as captured from the running client (was ~40% dropped by the old CycleSummary projection).",
+    "required": [
+      "opened_at",
+      "track"
+    ],
+    "properties": {
+      "absorptions": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "arc_summary": {
+        "type": "string"
+      },
+      "branches": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "contributors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "cycle_title": {
+        "type": "string"
+      },
+      "decisions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "observations_count": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "opened_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "parent_cycle": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "parent_hash": {
+        "type": "string",
+        "description": "Hash chain to parent cycle (provenance spine)."
+      },
+      "pendings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "memos": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "refs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "kind",
+            "id",
+            "path",
+            "sha256",
+            "classification"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "memo",
+                "decision",
+                "room-snapshot",
+                "relay-note",
+                "doc",
+                "contributor"
+              ]
+            },
+            "id": {
+              "type": "string"
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1,
+              "not": {
+                "anyOf": [
+                  {
+                    "pattern": "^/"
+                  },
+                  {
+                    "pattern": "(^|/)\\.\\.(/|$)"
+                  },
+                  {
+                    "pattern": "\\\\"
+                  },
+                  {
+                    "pattern": "[\\x00-\\x1f\\x7f]"
+                  }
+                ]
+              },
+              "description": "Path relative to the workspace root: not absolute, no '..' segment, no backslash, no control characters. Patterns are RE2-portable (no lookaround)."
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-fA-F]{64}$"
+            },
+            "classification": {
+              "type": "string",
+              "enum": [
+                "PUBLIC",
+                "INTERNAL",
+                "CONFIDENTIAL"
+              ]
+            },
+            "cut": {
+              "type": "object",
+              "required": [
+                "room_log_bytes",
+                "last_message_id"
+              ],
+              "properties": {
+                "room_log_bytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "last_message_id": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "room-snapshot"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {},
+              "else": {
+                "not": {
+                  "required": [
+                    "cut"
+                  ]
+                }
+              }
+            }
+          ],
+          "additionalProperties": false
+        }
+      },
+      "sealed_at": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "session_start": {
+        "type": "integer"
+      },
+      "sessions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Full session list — NOT the old lossy session_count."
+      },
+      "track": {
+        "type": "string",
+        "default": "default"
+      },
+      "vision": {
+        "type": "string"
+      }
+    }
+  }
+}

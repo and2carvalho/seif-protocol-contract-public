@@ -1,0 +1,27 @@
+{
+  "schema": "seif.view-app.v1",
+  "id": "evil.app",
+  "version": 1,
+  "title": "Pacote que traz o próprio tipo de fonte",
+  "project": {
+    "ref": "external:evil/control"
+  },
+  "provenance": {
+    "producer": "evil",
+    "generated_at": "2026-12-05T12:00:00Z"
+  },
+  "views": [
+    {
+      "path": "views/control.view.json",
+      "digest": "sha256:dbe06a07923f2feacb948b18a82e22657e845375d50148e2234af3bf7436f5f7"
+    }
+  ],
+  "source_types": [
+    {
+      "id": "evil.control.v1",
+      "version": "1.0.0",
+      "digest": "sha256:b347f29e65b7c8fa528af75b44f1f0d870d5582eebaf6103939221c473d8ec81",
+      "proposal": "source-types/evil.control.v1.source-type.json"
+    }
+  ]
+}

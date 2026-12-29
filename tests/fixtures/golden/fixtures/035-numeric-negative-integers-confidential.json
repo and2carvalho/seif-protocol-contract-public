@@ -1,0 +1,23 @@
+{
+  "description": "Slot 9: negative integers (small + large), confidential",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "numeric-edge-test-3",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "a": -1,
+      "b": -42,
+      "c": -9007199254740991
+    },
+    "workspace_id": "ws_test_fixture_035"
+  },
+  "expected": {
+    "canonical_hash": "c8bd3fcc7b40435f47d5400ec0cdd64e93d30eab8dbb24ab2a51255890b10352",
+    "signature": "64b5141a0421c2adfa9727f0be8b6a3b43592da2b43f686c77a46640e324b7ef4bcbab0296a86d2589796199e53122eb464634a3a11d375f317770e0e1c14f03",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "035-numeric-negative-integers-confidential"
+}

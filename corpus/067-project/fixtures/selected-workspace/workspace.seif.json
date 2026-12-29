@@ -1,0 +1,53 @@
+{
+  "_doc": "Synthetic selected SEIF-WORKSPACE-v2 registry fixture for workspace key resolution.",
+  "as_of": "2026-12-13",
+  "container": {
+    "name": "inner-outter-context",
+    "role": "outer sovereign container (workspace-first)"
+  },
+  "members": [
+    {
+      "git_url": "https://github.com/and2carvalho/seif-editor.git",
+      "name": "seif-editor",
+      "path": "sources/seif-editor",
+      "pin_commit": "9dbc169062f5eccf3ba0aac5e8d502a99e269617",
+      "pin_policy": "fail-closed-with-auditable-override"
+    },
+    {
+      "git_url": "https://github.com/and2carvalho/seif-test-context-project.git",
+      "name": "seif-test-context-project",
+      "path": "sources/seif-test-context-project",
+      "pin_commit": "4fb672332c1a50c22564cd7f982b4d27315e8396",
+      "pin_policy": "fail-closed-with-auditable-override"
+    }
+  ],
+  "pin_drift_policy": "fail-closed-with-auditable-override",
+  "protocol": "SEIF-WORKSPACE-v2",
+  "share_allowlist": {
+    "protocol": "SEIF-SHARE-ALLOWLIST-v1",
+    "allow": [
+      "memory",
+      "cycles",
+      "sessions",
+      "seeds",
+      "modules",
+      "evidence"
+    ],
+    "confidential": [
+      "private",
+      "personal",
+      "identities",
+      "keys"
+    ],
+    "layer5": [
+      ".env*",
+      "*.env*",
+      "auth.db",
+      "*.log",
+      "*.pid"
+    ]
+  },
+  "status": "initialized",
+  "workspace_id": "ws_corpus_selected_root",
+  "workspace_type": "umbrella"
+}

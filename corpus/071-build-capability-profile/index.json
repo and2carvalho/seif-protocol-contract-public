@@ -1,0 +1,32 @@
+{
+  "id": "071-build-capability-profile",
+  "status": "candidate",
+  "contract": [
+    "seif.application-build.v1",
+    "seif.build-capability-profile.v1"
+  ],
+  "schemas": [
+    "seif-schema/experiments/build-capability-profile/SEIF-APPLICATION-BUILD-v1.schema.json",
+    "seif-schema/experiments/build-capability-profile/SEIF-BUILD-CAPABILITY-PROFILE-v1.schema.json"
+  ],
+  "vectors": [
+    "valid/application-build.json",
+    "valid/minimal-profile.json",
+    "invalid/credential-in-profile.json",
+    "invalid/duplicate-tool-identity.json",
+    "invalid/host-policy-widens.json",
+    "invalid/manifest-profile-mismatch.json",
+    "invalid/policy-removed-tool-invocation.json",
+    "invalid/revoked-skill.json",
+    "invalid/stale-tool-descriptor.json",
+    "invalid/unavailable-context-source.json",
+    "invalid/undeclared-tool-invocation.json",
+    "invalid/oversized-profile.json"
+  ],
+  "fixtures": [
+    "fixtures/composition-lock.json",
+    "fixtures/context-build.json",
+    "fixtures/tool-descriptor.json",
+    "fixtures/view-app.json"
+  ]
+}

@@ -1,0 +1,10 @@
+---
+protocol: SEIF-SEED-v3
+module_id: seed-golden-002
+classification: INTERNAL
+instruction: Golden v1.1 seed handoff.
+status: primed
+consumed: false
+generated_at: 2026-07-20T12:00:00Z
+---
+{"expected_actions":["verify bundle","continue session"],"seed_id":"seed-golden-002","session_summary":"Canonical seed v3.","session_target":42}

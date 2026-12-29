@@ -1,0 +1,464 @@
+{
+  "schema": "seif.view.v1",
+  "id": "all-features",
+  "version": 7,
+  "title": "Every construct of seif.view.v1",
+  "description": "Synthetic. Exercises every variable type, transformation, interaction, region and tab.",
+  "compat": {
+    "renderer": "1.0.0",
+    "components": {
+      "table": "2.0.0",
+      "inspector": "1.0.0",
+      "timeline": "1.0.0",
+      "resource-graph": "1.0.0",
+      "timeseries": "1.0.0",
+      "evidence-viewer": "1.0.0",
+      "text": "1.0.0",
+      "event-log": "1.0.0",
+      "operation-launcher": "1.0.0"
+    }
+  },
+  "project": {
+    "ref": "project:lcs:demo"
+  },
+  "release": {
+    "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "provenance": {
+    "producer": "seif-protocol-contract",
+    "producer_version": "0.0.1",
+    "generated_at": "2026-12-05T12:00:00Z"
+  },
+  "perspectives": [
+    {
+      "id": "everything",
+      "title": "Tudo",
+      "views": [
+        "work",
+        "detail"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "id": "project",
+      "type": "project",
+      "default": "project:lcs:demo"
+    },
+    {
+      "id": "consumer",
+      "type": "consumer",
+      "default": "agent:lcs:demo/planner"
+    },
+    {
+      "id": "objective",
+      "type": "objective"
+    },
+    {
+      "id": "run",
+      "type": "run",
+      "default": "938882d176adb0aa"
+    },
+    {
+      "id": "window",
+      "type": "time-range",
+      "default": "7d"
+    },
+    {
+      "id": "kind",
+      "type": "enum",
+      "options": [
+        "agent",
+        "team",
+        "tool"
+      ],
+      "default": "agent"
+    }
+  ],
+  "sources": {
+    "resource": {
+      "type": "seif.inspect.v2",
+      "binding": "local-seif",
+      "params": {
+        "ref": {
+          "var": "consumer"
+        }
+      }
+    },
+    "graph": {
+      "type": "langchain-seif.project-graph.v1",
+      "binding": "demo-lcs",
+      "params": {
+        "max_nodes": 200
+      }
+    },
+    "lab": {
+      "type": "legal-training-lab.snapshot.v1",
+      "binding": "lab-snapshot"
+    }
+  },
+  "views": [
+    {
+      "id": "work",
+      "title": "Trabalho",
+      "layout": {
+        "columns": 24,
+        "regions": [
+          {
+            "id": "head",
+            "role": "header"
+          },
+          {
+            "id": "body",
+            "role": "main"
+          },
+          {
+            "id": "aside",
+            "role": "side"
+          },
+          {
+            "id": "foot",
+            "role": "footer"
+          }
+        ],
+        "tabs": [
+          {
+            "id": "graph",
+            "title": "Grafo"
+          },
+          {
+            "id": "events",
+            "title": "Eventos"
+          }
+        ],
+        "items": [
+          {
+            "panel": "banner",
+            "region": "head",
+            "col": 0,
+            "row": 0,
+            "width": 24,
+            "height": 1
+          },
+          {
+            "panel": "graph",
+            "region": "body",
+            "tab": "graph",
+            "col": 0,
+            "row": 0,
+            "width": 24,
+            "height": 8
+          },
+          {
+            "panel": "nodes",
+            "region": "body",
+            "tab": "events",
+            "col": 0,
+            "row": 0,
+            "width": 12,
+            "height": 8
+          },
+          {
+            "panel": "timeline",
+            "region": "body",
+            "tab": "events",
+            "col": 12,
+            "row": 0,
+            "width": 12,
+            "height": 8
+          },
+          {
+            "panel": "inspector",
+            "region": "aside",
+            "col": 0,
+            "row": 0,
+            "width": 24,
+            "height": 12
+          },
+          {
+            "panel": "loss",
+            "region": "foot",
+            "col": 0,
+            "row": 0,
+            "width": 12,
+            "height": 2
+          },
+          {
+            "panel": "log",
+            "region": "foot",
+            "col": 12,
+            "row": 0,
+            "width": 12,
+            "height": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "detail",
+      "title": "Detalhe",
+      "layout": {
+        "columns": 24,
+        "items": [
+          {
+            "panel": "evidence",
+            "col": 0,
+            "row": 0,
+            "width": 18,
+            "height": 6
+          },
+          {
+            "panel": "actions",
+            "col": 18,
+            "row": 0,
+            "width": 6,
+            "height": 6
+          }
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "id": "banner",
+      "component": "text",
+      "version": "1.0.0",
+      "options": {
+        "content": "Synthetic manifest for the corpus. Nothing here is a fact about a project.",
+        "tone": "warning"
+      }
+    },
+    {
+      "id": "graph",
+      "component": "resource-graph",
+      "version": "1.0.0",
+      "source": "graph",
+      "output": "graph",
+      "options": {
+        "layout": "force"
+      }
+    },
+    {
+      "id": "nodes",
+      "title": "Nós",
+      "component": "table",
+      "version": "2.0.0",
+      "source": "graph",
+      "output": "nodes",
+      "transform": [
+        {
+          "type": "filter",
+          "field": "tipo",
+          "op": "in",
+          "value": [
+            "agente",
+            "equipe"
+          ]
+        },
+        {
+          "type": "group",
+          "by": "tipo",
+          "aggregate": "count"
+        },
+        {
+          "type": "pick",
+          "fields": [
+            "tipo",
+            "count"
+          ]
+        },
+        {
+          "type": "sort",
+          "field": "count",
+          "order": "desc"
+        },
+        {
+          "type": "limit",
+          "count": 20
+        }
+      ],
+      "options": {
+        "columns": [
+          {
+            "field": "tipo",
+            "label": "Tipo"
+          },
+          {
+            "field": "count",
+            "label": "Nós",
+            "unit": "count"
+          }
+        ]
+      },
+      "fallback": {
+        "message": "Esta tabela pede a versão 2 do componente."
+      }
+    },
+    {
+      "id": "timeline",
+      "component": "timeline",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "timeline",
+      "options": {
+        "time_field": "time",
+        "label_field": "event"
+      }
+    },
+    {
+      "id": "inspector",
+      "component": "inspector",
+      "version": "1.0.0",
+      "source": "resource",
+      "output": "resource",
+      "operations": [
+        "seal",
+        "describe"
+      ],
+      "options": {
+        "sections": [
+          "identity",
+          "declared",
+          "operations",
+          "unknowns"
+        ]
+      }
+    },
+    {
+      "id": "loss",
+      "component": "timeseries",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "metrics",
+      "transform": [
+        {
+          "type": "sort",
+          "field": "step",
+          "order": "desc"
+        },
+        {
+          "type": "limit",
+          "count": 1
+        },
+        {
+          "type": "format-unit",
+          "field": "training_loss",
+          "unit": "none",
+          "decimals": 3
+        }
+      ],
+      "options": {
+        "x_field": "step",
+        "series": [
+          {
+            "field": "training_loss",
+            "label": "Loss"
+          }
+        ]
+      }
+    },
+    {
+      "id": "actions",
+      "component": "operation-launcher",
+      "version": "1.0.0",
+      "operations": [
+        "seal"
+      ],
+      "options": {
+        "layout": "buttons"
+      }
+    },
+    {
+      "id": "log",
+      "component": "event-log",
+      "version": "1.0.0",
+      "source": "lab",
+      "output": "timeline",
+      "transform": [
+        {
+          "type": "group",
+          "by": "event",
+          "aggregate": "last",
+          "field": "time"
+        }
+      ],
+      "options": {
+        "time_field": "time",
+        "message_field": "event",
+        "max_rows": 20
+      }
+    },
+    {
+      "id": "evidence",
+      "component": "evidence-viewer",
+      "version": "1.0.0",
+      "source": "resource",
+      "output": "evidence",
+      "options": {
+        "mode": "detail"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "graph-select",
+      "panel": "graph",
+      "trigger": "select",
+      "do": "select",
+      "target": "inspector"
+    },
+    {
+      "id": "graph-open",
+      "panel": "graph",
+      "trigger": "activate",
+      "do": "navigate",
+      "view": "detail"
+    },
+    {
+      "id": "nodes-filter",
+      "panel": "nodes",
+      "trigger": "select",
+      "do": "filter",
+      "variable": "kind",
+      "from": "tipo"
+    },
+    {
+      "id": "timeline-inspect",
+      "panel": "timeline",
+      "trigger": "select",
+      "do": "inspect"
+    },
+    {
+      "id": "actions-seal",
+      "panel": "actions",
+      "trigger": "activate",
+      "do": "invoke-operation",
+      "operation": "seal"
+    }
+  ],
+  "operations": [
+    {
+      "id": "seal",
+      "label": "Selar",
+      "ref": {
+        "source": "resource",
+        "id": "cycle.seal"
+      }
+    },
+    {
+      "id": "describe",
+      "label": "Descrever",
+      "ref": {
+        "source": "graph",
+        "id": "project.describe"
+      }
+    }
+  ],
+  "exposure": {
+    "evidence": "none",
+    "redact": [
+      "payload",
+      "declared.value"
+    ]
+  }
+}

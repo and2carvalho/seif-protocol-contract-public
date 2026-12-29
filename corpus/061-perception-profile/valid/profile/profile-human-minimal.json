@@ -1,0 +1,39 @@
+{
+  "schema": "seif.perception-profile.v1",
+  "profiles": [
+    {
+      "id": "human-terminal",
+      "consumer": {
+        "kind": "human",
+        "client": null,
+        "role": null
+      },
+      "task": {
+        "cycle_id": null
+      },
+      "signals": [
+        {
+          "id": "presence",
+          "signal": "session_presence",
+          "interval_seconds": 60,
+          "validity_seconds": 300,
+          "scope": {
+            "task": "own",
+            "workspace": "own"
+          },
+          "stop": {
+            "when": [
+              "session-ended"
+            ],
+            "at": null
+          },
+          "on_failure": {
+            "action": "report",
+            "after": 3
+          }
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "unknown-action-denied",
+  "kind": "profile",
+  "expected": "invalid",
+  "rule": "R2",
+  "document": {
+    "schema": "SEIF-ROLE-CAPABILITIES-v1",
+    "roles": [
+      {
+        "id": "governance",
+        "capabilities": [
+          {
+            "action": "ext:github.issue.delete-all",
+            "scope": {}
+          }
+        ]
+      }
+    ]
+  }
+}

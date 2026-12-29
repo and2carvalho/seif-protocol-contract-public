@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: INTERNAL
+instruction: "中文指令：模块说明。"
+---
+{"han":"漢字","summary":"日本語テスト"}

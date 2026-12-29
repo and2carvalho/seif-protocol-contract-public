@@ -1,0 +1,19 @@
+{
+  "description": "Slot 11: module + application/toml, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "[section]\nkey = \"value\"\n",
+    "content_encoding": "utf-8",
+    "content_type": "application/toml",
+    "kind": "module",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_048"
+  },
+  "expected": {
+    "canonical_hash": "8275a98b4bbe35d27f2d9bc4e0c41ba49a4b9c4fd97ff215dce09c02fcd1570e",
+    "signature": "5bc88f95904db05ae2b062affe62f1fcfd735bb1a0e5acc9367c3cfd20274b63dd55cb1738681c67ba574fc219efd6e179dfee8671c5d174a2c2f7caddfc070b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "048-round-module-public-toml"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Slot 10: metadata mixing Latin + Cyrillic + Arabic keys, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "unicode-metadata-test-3\n",
+    "content_encoding": "utf-8",
+    "content_type": "text/plain",
+    "kind": "file",
+    "metadata": {
+      "name": "Andre",
+      "имя": "Андрей",
+      "اسم": "أندري"
+    },
+    "workspace_id": "ws_test_fixture_039"
+  },
+  "expected": {
+    "canonical_hash": "0c265384c4d7be97a79fa8537e9edb7654c535707fa30f1bd401058a273d2b0f",
+    "signature": "55738d227beacfaeadeed8bd7f0a3e803e31c39986ab5083aaff9235e9b1c6b4e29ac43f1b6bb4d54d3514bfd2e5603b826a73fef18b031809c372d40e194e09",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "039-unicode-metadata-mixed-scripts-public"
+}

@@ -1,0 +1,14 @@
+{
+  "protocol": "SEIF-SCHEMA-VENDOR-LOCK-v1",
+  "source_repo": "https://github.com/and2carvalho/seif-schema",
+  "version": "0.3.1",
+  "release": "v0.3.1",
+  "commit": "1d19594f690c099291c7486bdd2cf8ce3fa041fa",
+  "tree_sha256": "544b0e42a0619305871f803da624614d6562b28908c3d170a6477abff2f4c97f",
+  "bundle_path": "seif_schema_bundle",
+  "repository": "and2carvalho/seif-schema",
+  "manifest_sha256": "66cffa0af5cb29b5b5c00e103e46b5759e19dd70e2c484c163a9ad86e76b655a",
+  "source": "https://github.com/and2carvalho/seif-schema",
+  "ref": "v0.3.1",
+  "bundle_version": "0.3.1"
+}

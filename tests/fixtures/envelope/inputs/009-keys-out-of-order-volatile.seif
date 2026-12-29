@@ -1,0 +1,10 @@
+---
+instruction: Scrambled key order input.
+integrity_hash: deadbeef
+classification: INTERNAL
+generated_at: 2026-05-23T00:00:00Z
+protocol: SEIF-MODULE-v2
+module_id: mod-golden-009
+signature: {"alg": "Ed25519", "value": "abc"}
+---
+{"payload": "stable"}

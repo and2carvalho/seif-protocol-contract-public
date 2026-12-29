@@ -1,0 +1,9 @@
+{
+  "name": "003-ascii-body",
+  "description": "ASCII-only strings in JSON body",
+  "input_file": "003-ascii-body.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "0fc2c39d16ec5af792678d3b616e7ca475a57770f4daf7445262c514834970e6"
+  }
+}

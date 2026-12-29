@@ -1,0 +1,9 @@
+{
+  "name": "002-minimal-internal",
+  "description": "Minimal envelope with INTERNAL classification",
+  "input_file": "002-minimal-internal.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "2995d8eee56bb879defd73c6fcc4b8e7863c68066790d21fd2418ecb088306c9"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "profile": {
+    "schema": "seif.build-capability-profile.v1",
+    "build": {
+      "application_id": "example.echo",
+      "build_id": "echo-1",
+      "version": "1.0.0"
+    },
+    "composition_lock": {
+      "schema": "seif.runtime.source-composition-lock.v1",
+      "digest": "sha256:3eb63728319dbc62e6f43d4120be07d44361ccda691038db49cf098e523e638b"
+    },
+    "tools": [],
+    "skills": [],
+    "context_sources": [
+      {
+        "id": "context:example.echo:instructions",
+        "version": "1",
+        "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "classification": "INTERNAL"
+      }
+    ],
+    "digest": "sha256:249722113a307fd4a24d4b2ba249e5a685f8a74424bc244eb451662be46c58be"
+  },
+  "resolution": {
+    "skills": [],
+    "context_sources": [
+      {
+        "id": "context:example.echo:instructions",
+        "version": "1",
+        "digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "status": "unavailable"
+      }
+    ]
+  }
+}

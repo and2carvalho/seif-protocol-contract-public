@@ -1,0 +1,9 @@
+{
+  "name": "004-volatile-status",
+  "description": "Lifecycle status and updated_at are excluded from identity",
+  "input_file": "004-volatile-status.seif",
+  "expected": {
+    "scope": "envelope_frontmatter_plus_body_excluding_volatile",
+    "canonical_hash": "3653f6f1073686489c6dd0b6adef164b9e97c11933c07f1f31e3b21c85b809d8"
+  }
+}

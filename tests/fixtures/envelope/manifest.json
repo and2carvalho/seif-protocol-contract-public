@@ -1,0 +1,20 @@
+{
+  "spec_version": "envelope-v1",
+  "scope": "SCOPE_V3",
+  "reference_module": "seif_protocol_contract.envelope_v1",
+  "generated_at": "2026-05-23T04:28:32Z",
+  "fixtures": [
+    "001-minimal-public.json",
+    "002-minimal-internal.json",
+    "003-ascii-body.json",
+    "004-unicode-emoji.json",
+    "005-unicode-cjk.json",
+    "006-unicode-diacritics-pt.json",
+    "007-multiline-instruction.json",
+    "008-nested-body.json",
+    "009-keys-out-of-order-volatile.json",
+    "010-classification-confidential.json",
+    "011-decay-exempt-true.json",
+    "012-decay-exempt-absent.json"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "valid-capabilities-optional-deny-all",
+  "kind": "profile",
+  "expected": "valid",
+  "document": {
+    "schema": "SEIF-ROLE-CAPABILITIES-v1",
+    "roles": [
+      {
+        "id": "unrestricted"
+      },
+      {
+        "id": "legacy-empty",
+        "capabilities": []
+      },
+      {
+        "id": "locked",
+        "capabilities": [],
+        "deny_all": true
+      },
+      {
+        "id": "writer",
+        "capabilities": [
+          {
+            "action": "tool:fs.write",
+            "scope": {
+              "worktree": "current"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

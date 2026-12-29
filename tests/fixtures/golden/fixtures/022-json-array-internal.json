@@ -1,0 +1,21 @@
+{
+  "description": "Slot 6: JSON array as content, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "[{\"id\": 0, \"name\": \"item-0\"}, {\"id\": 1, \"name\": \"item-1\"}, {\"id\": 2, \"name\": \"item-2\"}, {\"id\": 3, \"name\": \"item-3\"}, {\"id\": 4, \"name\": \"item-4\"}, {\"id\": 5, \"name\": \"item-5\"}, {\"id\": 6, \"name\": \"item-6\"}, {\"id\": 7, \"name\": \"item-7\"}, {\"id\": 8, \"name\": \"item-8\"}, {\"id\": 9, \"name\": \"item-9\"}]",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "count": 10
+    },
+    "workspace_id": "ws_test_fixture_022"
+  },
+  "expected": {
+    "canonical_hash": "a24548557ecc8e3bbff228b32b08cf18d7f58a5651472c63d846c0a166e7b4d1",
+    "signature": "a84d97f532e8b15b0a7f722d7408e35cb406e12974f231af1347d72fcd1b2b3617712f400efe30b30d4f3364b1e55b6eac7dd692e6580b5e191514718b99ea01",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "022-json-array-internal"
+}

@@ -1,0 +1,21 @@
+{
+  "description": "Slot 6: bare null JSON as content, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "null",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "value": null
+    },
+    "workspace_id": "ws_test_fixture_024"
+  },
+  "expected": {
+    "canonical_hash": "4c15124cd078536276e5f793824e73d6ec715a7bdd7182a8ec5493ff8fe69657",
+    "signature": "c7a1bcda637918307872def0e77ef72ae6d39ca4b2d244c71ba6622e5be5d483482787812181b9cf04bfcea4cbfff562a56bd5b7ae5a167caef2df323539810b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "024-json-null-internal"
+}

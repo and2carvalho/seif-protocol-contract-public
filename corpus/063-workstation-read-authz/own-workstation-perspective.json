@@ -1,0 +1,23 @@
+{
+  "resource": {
+    "kind": "workstation-session",
+    "id": "browser-1"
+  },
+  "action": "read.perspective.own",
+  "classification": "PUBLIC",
+  "evaluated_at": "2026-12-05T16:00:00Z",
+  "resource_owner": null,
+  "authority_available": true,
+  "grant_state": "absent",
+  "grant": null,
+  "expected": {
+    "outcome": "allowed",
+    "internal_reason": "OWN_WORKSTATION_PERSPECTIVE"
+  },
+  "requester": {
+    "kind": "workstation-session",
+    "id": "browser-1",
+    "issuer": "listener-local"
+  },
+  "registry_target": null
+}

@@ -1,0 +1,19 @@
+{
+  "description": "Slot 7: empty metadata {} with evidence_frame kind, public",
+  "evidence": {
+    "classification": "PUBLIC",
+    "content": "{\"k\":\"v\"}",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_028"
+  },
+  "expected": {
+    "canonical_hash": "a82f42c202c52195c9e4c5b87740a58b1d1e8dcb7afa4e30613e690ead3efc21",
+    "signature": "c7eabe2aff662c4350284448ce47fa64ffd3da88764235080aed00b920ddb66df78bfda8601310a35d7f8854bed4dde95f5a74067a9420fe738016ec2ec04009",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "028-empty-metadata-public-evidence-frame"
+}

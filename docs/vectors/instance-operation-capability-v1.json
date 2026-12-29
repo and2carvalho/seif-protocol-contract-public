@@ -1,0 +1,572 @@
+[
+  {
+    "id": "IO-001",
+    "description": "Exact ALLOW for materialize with active user session, active membership, and scoped live grant",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-1", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-1",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize", "render-compose"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/0"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-001",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+    },
+    "outcome": "ALLOW",
+    "receipt": {
+      "schema": "seif.instance.operation-receipt.v1",
+      "decision_id": "decision-IO-001",
+      "request_id": "req-io-001",
+      "principal_id": "user-1",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+      "effect_status": "succeeded",
+      "result_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "completed_at": "2026-12-25T12:00:00Z"
+    }
+  },
+  {
+    "id": "IO-002",
+    "description": "Exact ALLOW for render-compose with failed post-consume effect receipt",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-2", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-2",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["render-compose"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/1"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-002",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "render-compose",
+      "plan_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "outcome": "ALLOW",
+    "receipt": {
+      "schema": "seif.instance.operation-receipt.v1",
+      "decision_id": "decision-IO-002",
+      "request_id": "req-io-002",
+      "principal_id": "user-1",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "render-compose",
+      "plan_digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "effect_status": "failed",
+      "result_digest": null,
+      "completed_at": "2026-12-25T12:00:00Z"
+    }
+  },
+  {
+    "id": "IO-003",
+    "description": "DENY when no grant exists (role-only membership never authorizes)",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-3", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": null,
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-003",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-004",
+    "description": "DENY when grant is revoked",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-4", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": true
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-4",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/4"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-004",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:5555555555555555555555555555555555555555555555555555555555555555"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-005",
+    "description": "DENY for foreign workspace",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-5", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-5",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-other",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/5"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-005",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-006",
+    "description": "DENY for foreign instance target",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-6", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-6",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-other"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/6"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-006",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-007",
+    "description": "DENY when requested operation is outside grant operations",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-7", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-7",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/7"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-007",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "render-compose",
+      "plan_digest": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-008",
+    "description": "DENY at exact exclusive grant expiry boundary",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T14:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-8", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-8",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/8"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-008",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-009",
+    "description": "DENY when session is expired",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T13:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-9", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-9",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/9"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-009",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-010",
+    "description": "DENY when authority is unavailable (fail closed)",
+    "authority": {
+      "available": false,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-10", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T13:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-10",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/10"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-010",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-011",
+    "description": "Exact ALLOW for render-compose with succeeded receipt",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T13:59:59Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-11", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-11",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["render-compose"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/11"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-011",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "render-compose",
+      "plan_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "outcome": "ALLOW",
+    "receipt": {
+      "schema": "seif.instance.operation-receipt.v1",
+      "decision_id": "decision-IO-011",
+      "request_id": "req-io-011",
+      "principal_id": "user-1",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "render-compose",
+      "plan_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "effect_status": "succeeded",
+      "result_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "completed_at": "2026-12-25T13:59:59Z"
+    }
+  },
+  {
+    "id": "IO-012",
+    "description": "DENY when session is revoked",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-12", "principal_id": "user-1", "status": "revoked", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-12",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/12"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-012",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-013",
+    "description": "DENY when workspace membership is inactive",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-13", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "revoked",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-13",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/13"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-013",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-014",
+    "description": "DENY when grant principal differs from authenticated principal",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-14", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-14",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-other", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/14"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-014",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:0101010101010101010101010101010101010101010101010101010101010101"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-015",
+    "description": "DENY before grant issued_at",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T10:59:59Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-15", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.instance.operation-capability.v1",
+      "grant_id": "grant-io-15",
+      "capability": "instance.lifecycle.operate",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operations": ["materialize"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/15"}
+    },
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-015",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:0202020202020202020202020202020202020202020202020202020202020202"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  },
+  {
+    "id": "IO-016",
+    "description": "DENY when grant carries a different capability (workspace.file.write does not authorize instance ops)",
+    "authority": {
+      "available": true,
+      "now": "2026-12-25T12:00:00Z",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "session": {"session_id": "sess-16", "principal_id": "user-1", "status": "active", "expires_at": "2026-12-25T15:00:00Z"},
+      "membership_status": "active",
+      "grant_revoked": false
+    },
+    "grant": {
+      "schema": "seif.workspace.file-capability.v1",
+      "grant_id": "grant-io-16",
+      "capability": "workspace.file.write",
+      "principal": {"kind": "user", "id": "user-1", "issuer": "seif-engine"},
+      "workspace_id": "ws-1",
+      "target": {"type": "project", "id": "proj-1"},
+      "operations": ["update"],
+      "issued_at": "2026-12-25T11:00:00Z",
+      "expires_at": "2026-12-25T14:00:00Z",
+      "source": {"ref": "policy-1", "pointer": "/grants/16"}
+    },
+    "grant_schema_valid": false,
+    "request": {
+      "schema": "seif.instance.operation-decision-request.v1",
+      "request_id": "req-io-016",
+      "workspace_id": "ws-1",
+      "target": {"type": "instance", "id": "inst-1"},
+      "operation": "materialize",
+      "plan_digest": "sha256:0303030303030303030303030303030303030303030303030303030303030303"
+    },
+    "outcome": "DENY",
+    "receipt": null
+  }
+]

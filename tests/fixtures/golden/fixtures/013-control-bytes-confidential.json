@@ -1,0 +1,19 @@
+{
+  "description": "Slot 4: bytes 0x00..0x1F (32 control bytes), confidential, base64",
+  "evidence": {
+    "classification": "CONFIDENTIAL",
+    "content": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=",
+    "content_encoding": "base64",
+    "content_type": "application/octet-stream",
+    "kind": "file",
+    "metadata": {},
+    "workspace_id": "ws_test_fixture_013"
+  },
+  "expected": {
+    "canonical_hash": "89a856152f199fb23bb1dd2493ea811e8b91cc7ce842bd596c7e313a7b876c29",
+    "signature": "fdc7131b406791a8e53a33e4fcf472d2556d5d82ac584f5094d49e363d3114ea323c33329553272d73a1b30e15c0cff79e7a7af55afdf241e3003d09df441d0b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "013-control-bytes-confidential"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "valid-profile",
+  "kind": "profile",
+  "expected": "valid",
+  "document": {
+    "schema": "SEIF-ROLE-CAPABILITIES-v1",
+    "roles": [
+      {
+        "id": "governance",
+        "capabilities": [
+          {
+            "action": "seif:admin audit",
+            "scope": {
+              "repos": [
+                "and2carvalho/seif-protocol"
+              ]
+            }
+          },
+          {
+            "action": "tool:shell.read",
+            "scope": {
+              "worktree": "current"
+            }
+          },
+          {
+            "action": "ext:github.issue.create",
+            "scope": {
+              "repos": [
+                "and2carvalho/seif-protocol"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

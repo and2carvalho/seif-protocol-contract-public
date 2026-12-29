@@ -1,0 +1,20 @@
+{
+  "schema": "seif.package-lifecycle.v1",
+  "package_ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "package",
+    "id": "demo.widget",
+    "scope": {
+      "kind": "project",
+      "id": "demo"
+    },
+    "version": "1.0.0",
+    "digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5"
+  },
+  "package_digest": "sha256:df0389ea4575ec2043168c9b63a62afccf1953d804fd25365d46133cfbc54ee5",
+  "state": "validated",
+  "previous_state": "imported",
+  "observed_at": "2026-12-20T14:00:00Z",
+  "activation_decision": null,
+  "composition_ref": null
+}

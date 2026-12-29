@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "path": ".seif/compose/seif-compose.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+      "size": 42,
+      "classification": "INTERNAL"
+    }
+  ],
+  "nucleus": {
+    "parent": null
+  }
+}

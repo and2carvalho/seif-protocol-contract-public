@@ -1,0 +1,9 @@
+{
+  "operation": "approve",
+  "allowed_principals": [
+    "fixture-reviewer"
+  ],
+  "denied_principals": [
+    "fixture-implementer"
+  ]
+}

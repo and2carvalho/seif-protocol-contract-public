@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-WORKSPACE-CONFIG-v1.json",
+  "title": "SEIF-WORKSPACE-CONFIG-v1",
+  "description": "Container policy at umbrella root (sibling of workspace.seif.json). Plain JSON — not SEIF-ENVELOPE-v1.",
+  "type": "object",
+  "required": ["protocol", "canonical_writer"],
+  "properties": {
+    "protocol": {
+      "type": "string",
+      "const": "SEIF-WORKSPACE-CONFIG-v1"
+    },
+    "_doc": { "type": "string" },
+    "canonical_writer": {
+      "type": "object",
+      "required": ["host_label"],
+      "properties": {
+        "host_label": { "type": "string", "minLength": 1 },
+        "fingerprint": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "gate_policy": {
+      "type": "object",
+      "properties": {
+        "coherence": { "type": "string", "enum": ["soft", "hard"] },
+        "classification_ceiling": {
+          "type": "string",
+          "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL", "RESTRICTED"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "adapter_profile": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "routines": {
+      "type": "object",
+      "description": "Workspace-local routine configuration. Paths are relative to the directory containing this config.",
+      "properties": {
+        "composition": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!.*[\\x00-\\x1F\\x7F])(?!\\s)(?!.*\\s$)(?![A-Za-z]:)(?![/\\\\])(?!.*(?:^|[/\\\\])(?:\\.|\\.\\.|)(?:[/\\\\]|$))(?!.*(?:^|[/\\\\])[^/\\\\]*[ .](?:[/\\\\]|$)).+$",
+          "description": "Relative path from the umbrella root to the workspace composition file. POSIX and Windows separators are accepted. POSIX absolute paths, UNC paths, drive-prefixed paths, empty or dot path segments, parent traversal, control characters, surrounding whitespace, and path segments ending in spaces or dots are rejected."
+        }
+      },
+      "additionalProperties": false
+    },
+    "resonance_pin": {
+      "type": "object",
+      "properties": {
+        "sha256": { "type": "string" },
+        "source": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

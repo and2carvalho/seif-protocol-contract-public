@@ -1,0 +1,12 @@
+{
+  "spec_version": "envelope-v1.1",
+  "hash_scope": "envelope_frontmatter_plus_body_excluding_volatile",
+  "reference_module": "seif_protocol_contract.envelope_v1",
+  "schema_bundle_version": "0.1.2",
+  "fixtures": [
+    "001-markdown.json",
+    "002-seed-v3.json",
+    "003-memo.json",
+    "004-volatile-status.json"
+  ]
+}

@@ -1,0 +1,1012 @@
+{
+  "protocol": "SEIF-PERCEPTION-PROFILE-v1",
+  "name": "061-perception-profile",
+  "status": "candidate",
+  "spec": "seif-protocol/spec/core/perception-profile.md",
+  "schemas": "seif-schema/experiments/perception/registry.json",
+  "description": "Valid and invalid vectors for seif.perception-profile.v1, seif.perception-resolution.v1 and seif.perception-event.v1, and for a seif.perspective.v1 that carries a resolution. A case has a format (profile, resolution, event or perspective). A valid case carries its digest H(J(value)). An invalid case carries the exact set of codes a validator reports: Q1 for reading, then SCHEMA when the schema refuses the file, otherwise every semantic rule it breaks (Q2 to Q13, P2 to P8 for a perspective). A case that needs the identifiers of other parties (Q13) lists them in others. The vectors grant no authority, and an expired signal is stale, never stopped.",
+  "license": "CC0-1.0",
+  "outside_conformance_baseline": true,
+  "cases": [
+    {
+      "id": "profile-agent-full",
+      "path": "valid/profile/profile-agent-full.json",
+      "valid": true,
+      "format": "profile",
+      "digest": "sha256:409bde7e13ae9678b07935a052c0250067d9b5f7feef4993b66788812abe6523",
+      "note": "A profile for an agent of the cycle c15: three signals (a claim renewal, a daemon heartbeat, a session presence) and three events (graph, signals, task), each with interval, validity, scope, stop and failure policy. It asks. Nothing in it grants."
+    },
+    {
+      "id": "profile-another-task-is-a-request",
+      "path": "valid/profile/profile-another-task-is-a-request.json",
+      "valid": true,
+      "format": "profile",
+      "digest": "sha256:c0cd11ecff98ad940891c960aea94e1655018d98c056b3c0b2cb4af5461b24cb",
+      "note": "A request that names another task and another workspace is a valid request. A host refuses it (the resolution vectors show allowed false). The profile does not authorize and a validator does not decide what a host allows."
+    },
+    {
+      "id": "profile-empty",
+      "path": "valid/profile/profile-empty.json",
+      "valid": true,
+      "format": "profile",
+      "digest": "sha256:15df9db40695fd0c19358e3b77ba90ec68dbaa2fd90763dd4f6b28b347946244",
+      "note": "A project that declares no profile. The document is valid and asks nothing."
+    },
+    {
+      "id": "profile-human-minimal",
+      "path": "valid/profile/profile-human-minimal.json",
+      "valid": true,
+      "format": "profile",
+      "digest": "sha256:64f533071553292a80dc6ccdd3ea139a91b6f822d8863b7bbbf41f7860b70345",
+      "note": "A person at a terminal asks only for the presence of the session. No client, role or cycle: it applies to any human."
+    },
+    {
+      "id": "profile-two-without-overlap",
+      "path": "valid/profile/profile-two-without-overlap.json",
+      "valid": true,
+      "format": "profile",
+      "digest": "sha256:c266e3ca019356e1e8f19e9f7eeb257c18779e2942dfdfa92b20bac6fd708ea3",
+      "note": "Three profiles that cannot apply to the same subject: two clients and a human. The same item id in two profiles is fine, ids are unique inside a profile."
+    },
+    {
+      "id": "resolution-applied",
+      "path": "valid/resolution/resolution-applied.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:1470ceac50c9d48197b8a081fb92c262422c42a16e412beeef552c878219c2e8",
+      "note": "Four items, each requested, allowed, enabled and effective. The claim renewal is fresh by the expiry the claim record declares (source). The heartbeat, the presence and the graph channel are fresh by the validity that the host granted (profile)."
+    },
+    {
+      "id": "resolution-both-scopes-other",
+      "path": "valid/resolution/resolution-both-scopes-other.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:c83ab1e2a97afa2b71dfd7779b730f843d0d1087667f7890ea0e65aabc978067",
+      "note": "Another workspace and another task: the workspace is checked first."
+    },
+    {
+      "id": "resolution-boundary-is-stale",
+      "path": "valid/resolution/resolution-boundary-is-stale.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:08e8b5640411a6129809d03f8fea91a5bd1983d9aaaea9d8e10f74d778b25f6d",
+      "note": "The instant of the resolution equals valid_until: the boundary is exclusive, so the signal is stale."
+    },
+    {
+      "id": "resolution-capability-paused",
+      "path": "valid/resolution/resolution-capability-paused.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:64ee1e9fed662dc4084e06f52d4ec9ccb1f000454ae97c87b25f64f3564332eb",
+      "note": "Allowed, but the operator of the host keeps the capability paused: not enabled, and nobody renews the claim. What is effective is what the claim record says, whoever renewed it: it expired 10 minutes ago, so it is stale. Stale is not stopped."
+    },
+    {
+      "id": "resolution-clamped",
+      "path": "valid/resolution/resolution-clamped.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:22685e6146abf3887ea1e879dfe27a0db1e0556faa4e27837abc37bda2731e99",
+      "note": "The profile asked for a validity of 7200 seconds and the host grants 3600. The host lowers, never raises. The reason is CLAMPED."
+    },
+    {
+      "id": "resolution-daemon-unreachable",
+      "path": "valid/resolution/resolution-daemon-unreachable.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:5622321412abe1afbf8834669a25d4db4c72e60fcd1df4ab7eb5a373051aec88",
+      "note": "The producer could not reach the daemon. Whether the item is applied is unknown (null), not false. The claim record is still readable and fresh."
+    },
+    {
+      "id": "resolution-denied-capability-absent",
+      "path": "valid/resolution/resolution-denied-capability-absent.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:e14b92a693c6348883235c95bd61da7c3199c3528aea25295b4f996f6524a6cb",
+      "note": "The host has no capability that carries a graph channel."
+    },
+    {
+      "id": "resolution-denied-interval-below-floor",
+      "path": "valid/resolution/resolution-denied-interval-below-floor.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:752d407feebb5325bdd00ee538f7c9b5a64f2c6b37d701145e99358a2d992149",
+      "note": "An interval under the floor of the host is refused. The host does not apply it more often than that."
+    },
+    {
+      "id": "resolution-denied-no-identity",
+      "path": "valid/resolution/resolution-denied-no-identity.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:67db972e1b3bbef5f6a9a7828232cc43be6ba238761b67da728283f914961f8f",
+      "note": "A claim renewal acts on the claims of the consumer. A consumer that declares no executor cannot have it."
+    },
+    {
+      "id": "resolution-expired-is-stale",
+      "path": "valid/resolution/resolution-expired-is-stale.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:8c8e261fbe2496c57c88feabefdb815ae08d6b762e7bd0c50908a427db0c18b3",
+      "note": "An expired signal is stale. The renewal is enabled and the claim still expired: the evidence is old, and nothing says the consumer stopped."
+    },
+    {
+      "id": "resolution-failure-limit",
+      "path": "valid/resolution/resolution-failure-limit.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:e019d043de6a2e76a022c5bfaa5d0bc37bb58896168c2f26402e7a1c525cf3f7",
+      "note": "Renewals failed three times in a row and the policy of the item is to stop."
+    },
+    {
+      "id": "resolution-no-claim",
+      "path": "valid/resolution/resolution-no-claim.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:98286b574200267584d6fa61fb634e851e53b8ca8bb051c40327d0c17350144f",
+      "note": "The consumer holds no claim: there is nothing to renew. The item is allowed and not enabled, and nothing is observed."
+    },
+    {
+      "id": "resolution-no-profile",
+      "path": "valid/resolution/resolution-no-profile.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:16512a7df9230fab4b8753f0970f20d0be173652699f0d50639cd142fe0a01ef",
+      "note": "The workspace declares no profile: no items, and the reason."
+    },
+    {
+      "id": "resolution-no-profile-for-subject",
+      "path": "valid/resolution/resolution-no-profile-for-subject.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:37dda2aa8bb0674bd8db981f07ef5c7266dcb940841ba9585a7e4c1c94a8adbd",
+      "note": "A profile exists and none applies to this subject (and the subject is outside a workspace)."
+    },
+    {
+      "id": "resolution-not-reported",
+      "path": "valid/resolution/resolution-not-reported.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:a451888f149e17a26ba091e869517b2a13a2f9e47f814577b32ab5437a018773",
+      "note": "The daemon answered and does not report this item: enabled is unknown, and nothing was observed."
+    },
+    {
+      "id": "resolution-other-task-denied",
+      "path": "valid/resolution/resolution-other-task-denied.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:4e4b7d50f5bce5573de113ee14894c19e6ee94aac6e06ba1edfaf4f3b67abb88",
+      "note": "The profile asks for the signals of another task (c99). The host refuses with SCOPE_OTHER_TASK. Nothing is enabled and nothing is observed for it. A profile does not widen what its consumer may see."
+    },
+    {
+      "id": "resolution-other-workspace-denied",
+      "path": "valid/resolution/resolution-other-workspace-denied.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:fe9a425be08cdb7e5fabb4cb9ee5a1563d28492848731b5b746078e2a337a7ae",
+      "note": "The profile asks for events of another workspace. The host refuses with SCOPE_OTHER_WORKSPACE."
+    },
+    {
+      "id": "resolution-stopped-by-the-host",
+      "path": "valid/resolution/resolution-stopped-by-the-host.json",
+      "valid": true,
+      "format": "resolution",
+      "digest": "sha256:188ef8f3447327d8e32b44e7c0e6c968bc6dd61869a685f5f55cc87fe16a2226",
+      "note": "The claims were released, so the host stopped renewing them. That is the host ending its own application. The state of the evidence is stale, and the format says nothing about the work of the consumer."
+    },
+    {
+      "id": "event-failure",
+      "path": "valid/event/event-failure.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:87b3669ffe2473609eebd1a8ed069084306de7373eb38e7f3ef1629c85f04736",
+      "note": "Three renewals failed in a row, as the profile said to report."
+    },
+    {
+      "id": "event-first-after-resync",
+      "path": "valid/event/event-first-after-resync.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:499aef05c89b483cb650015ee0bf2811f40626079fa5342dda70ed3a6cb26240",
+      "note": "The first change after a resync with n 5."
+    },
+    {
+      "id": "event-graph-hint",
+      "path": "valid/event/event-graph-hint.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:50bbb78a092ccf8df5ec8aa473a52131e30aff7b5537926d10224823bba4d1d9",
+      "note": "The graph changed where it touches the workspace of the consumer. It names nothing: the consumer reads the graph again."
+    },
+    {
+      "id": "event-resync",
+      "path": "valid/event/event-resync.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:05e143b61742717fb58cc03d585f85865663ce9007e038b43779530c784c6af0",
+      "note": "A new subscription starts with the resolution of the consumer. The counter 5 is the one the next event chains from. A consumer that lost events or reconnected resynchronizes here."
+    },
+    {
+      "id": "event-state-change",
+      "path": "valid/event/event-state-change.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:22f7335d343810285d76bee0e3d0603d704ce27f75e715dbb815906cd8b6c264",
+      "note": "A claim that was fresh is stale. This is the only kind of event about a signal: a state that changed."
+    },
+    {
+      "id": "event-stopped-item",
+      "path": "valid/event/event-stopped-item.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:548a679d23c6cebeed4eed2a58f27cd89c3ebec4d9fb9c4ed2ae46b34444ac3f",
+      "note": "The host stopped renewing the claims because they were released."
+    },
+    {
+      "id": "event-stopped-stream",
+      "path": "valid/event/event-stopped-stream.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:f702273e0765437c02e281c35c9e525672e48828b118ea37cb2dab3e0bc5ccde",
+      "note": "The session of the consumer has no live holder: the stream ends."
+    },
+    {
+      "id": "event-task-hint",
+      "path": "valid/event/event-task-hint.json",
+      "valid": true,
+      "format": "event",
+      "digest": "sha256:57978c02cab2318bd148725bbdfa3f38e207f68ee8a5a5cf9f96132879c3ae86",
+      "note": "The active task of the workspace changed."
+    },
+    {
+      "id": "perspective-with-perception",
+      "path": "valid/perspective/perspective-with-perception.json",
+      "valid": true,
+      "format": "perspective",
+      "digest": "sha256:7cb63b7c03a526dccab510d33d29dddc1ba288e74c19534400990c47079d1fe8",
+      "note": "The perspective of an agent that carries the resolution of its profile. The scope of the resolution is the workspace and the cycle of the situation. The signal the item observes is the claim_renewal of the same document. The profile adds nothing to limits and nothing to unknowns."
+    },
+    {
+      "id": "allow-property-on-the-profile",
+      "path": "invalid/profile/allow-property-on-the-profile.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A property that says allow. A profile requests and never authorizes, so the format has no such property."
+    },
+    {
+      "id": "authorize-on-an-item",
+      "path": "invalid/profile/authorize-on-an-item.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An item that authorizes itself."
+    },
+    {
+      "id": "claim-released-on-a-heartbeat",
+      "path": "invalid/profile/claim-released-on-a-heartbeat.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q3"
+      ],
+      "note": "The claim-released condition is for a claim renewal only."
+    },
+    {
+      "id": "consumer-is-a-browser-session",
+      "path": "invalid/profile/consumer-is-a-browser-session.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A browser session of the Workstation reads only and takes no profile in this version."
+    },
+    {
+      "id": "credential-in-the-consumer",
+      "path": "invalid/profile/credential-in-the-consumer.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A credential in a profile. A profile carries none: a host holds its own."
+    },
+    {
+      "id": "duplicate-key",
+      "path": "invalid/profile/duplicate-key.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q1"
+      ],
+      "note": "A key twice in one object: two readers pick different values."
+    },
+    {
+      "id": "event-source-unknown",
+      "path": "invalid/profile/event-source-unknown.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An event source outside the closed set."
+    },
+    {
+      "id": "failure-action-unknown",
+      "path": "invalid/profile/failure-action-unknown.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A failure policy that never gives up is not one of report or stop."
+    },
+    {
+      "id": "fractional-interval",
+      "path": "invalid/profile/fractional-interval.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q1",
+        "SCHEMA"
+      ],
+      "note": "An interval written as a fraction. The profile has integers only."
+    },
+    {
+      "id": "grant-of-capabilities",
+      "path": "invalid/profile/grant-of-capabilities.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A profile that grants a capability to its consumer."
+    },
+    {
+      "id": "interval-zero",
+      "path": "invalid/profile/interval-zero.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An interval of zero."
+    },
+    {
+      "id": "item-id-used-twice",
+      "path": "invalid/profile/item-id-used-twice.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q2"
+      ],
+      "note": "An id is unique among the signals and the events of a profile."
+    },
+    {
+      "id": "items-out-of-order",
+      "path": "invalid/profile/items-out-of-order.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q2"
+      ],
+      "note": "Signals are in byte order of id."
+    },
+    {
+      "id": "overlap-through-the-cycle",
+      "path": "invalid/profile/overlap-through-the-cycle.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q5"
+      ],
+      "note": "A profile for a cycle and one for a client overlap for a client in that cycle."
+    },
+    {
+      "id": "overlapping-profiles",
+      "path": "invalid/profile/overlapping-profiles.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q5"
+      ],
+      "note": "A profile for any agent and one for claude-code both apply to a claude-code agent. There is no precedence to settle: the document is invalid."
+    },
+    {
+      "id": "profile-id-used-twice",
+      "path": "invalid/profile/profile-id-used-twice.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q2"
+      ],
+      "note": "Two profiles with the same id."
+    },
+    {
+      "id": "profiles-out-of-order",
+      "path": "invalid/profile/profiles-out-of-order.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q2"
+      ],
+      "note": "Profiles are in byte order of id."
+    },
+    {
+      "id": "scope-is-a-path",
+      "path": "invalid/profile/scope-is-a-path.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A scope that is a path. A scope is the word own or an id."
+    },
+    {
+      "id": "scope-without-task",
+      "path": "invalid/profile/scope-without-task.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A scope has both task and workspace."
+    },
+    {
+      "id": "signal-activity-evidence",
+      "path": "invalid/profile/signal-activity-evidence.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Activity evidence cannot be kept alive by a host: it is only observed."
+    },
+    {
+      "id": "signal-without-stop-condition",
+      "path": "invalid/profile/signal-without-stop-condition.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A request that never ends: no condition and no instant."
+    },
+    {
+      "id": "stop-condition-repeated",
+      "path": "invalid/profile/stop-condition-repeated.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A stop condition twice."
+    },
+    {
+      "id": "stop-condition-unknown",
+      "path": "invalid/profile/stop-condition-unknown.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A stop condition outside the closed set."
+    },
+    {
+      "id": "validity-below-interval",
+      "path": "invalid/profile/validity-below-interval.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "Q3"
+      ],
+      "note": "The evidence would expire before the next application: the signal would be stale between beats."
+    },
+    {
+      "id": "validity-beyond-a-day",
+      "path": "invalid/profile/validity-beyond-a-day.json",
+      "valid": false,
+      "format": "profile",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A validity above 86400 seconds."
+    },
+    {
+      "id": "allowed-without-granted",
+      "path": "invalid/resolution/allowed-without-granted.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An item that is allowed says what was granted."
+    },
+    {
+      "id": "clamped-but-not-lowered",
+      "path": "invalid/resolution/clamped-but-not-lowered.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "CLAMPED is for a validity that was lowered."
+    },
+    {
+      "id": "daemon-stopped",
+      "path": "invalid/resolution/daemon-stopped.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The daemon is reachable or unreachable. Unreachable is not stopped."
+    },
+    {
+      "id": "denied-but-enabled",
+      "path": "invalid/resolution/denied-but-enabled.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "An item that asks for another task, is refused, and is enabled all the same. A profile never authorizes: what is not allowed is never enabled."
+    },
+    {
+      "id": "denied-but-observed",
+      "path": "invalid/resolution/denied-but-observed.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "A refusal that still carries an observation. The host reads nothing for an item it does not allow."
+    },
+    {
+      "id": "denied-enabled-for-another-reason",
+      "path": "invalid/resolution/denied-enabled-for-another-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "An item that is not allowed is not enabled because it is not allowed, not because of another reason."
+    },
+    {
+      "id": "denied-without-reason",
+      "path": "invalid/resolution/denied-without-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A refusal says why."
+    },
+    {
+      "id": "effective-state-done",
+      "path": "invalid/resolution/effective-state-done.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "Another word for the same inference."
+    },
+    {
+      "id": "effective-state-stopped",
+      "path": "invalid/resolution/effective-state-stopped.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A state that says stopped. The format has fresh, stale and unknown only."
+    },
+    {
+      "id": "enabled-false-without-reason",
+      "path": "invalid/resolution/enabled-false-without-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An item that is not enabled says why."
+    },
+    {
+      "id": "enabled-true-with-a-reason",
+      "path": "invalid/resolution/enabled-true-with-a-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An item that is enabled has no reason to be off."
+    },
+    {
+      "id": "enabled-unknown-with-a-false-reason",
+      "path": "invalid/resolution/enabled-unknown-with-a-false-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An enabled that is unknown (null) has the reasons that say the producer could not tell."
+    },
+    {
+      "id": "evidence-from-the-future",
+      "path": "invalid/resolution/evidence-from-the-future.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q7"
+      ],
+      "note": "Evidence dated after the resolution is not evidence."
+    },
+    {
+      "id": "expired-asserted-fresh",
+      "path": "invalid/resolution/expired-asserted-fresh.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q7"
+      ],
+      "note": "The evidence expired ten minutes ago and the signal is still called fresh. Expired evidence is stale."
+    },
+    {
+      "id": "fresh-without-validity",
+      "path": "invalid/resolution/fresh-without-validity.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A fresh signal says until when it holds."
+    },
+    {
+      "id": "grant-on-the-item",
+      "path": "invalid/resolution/grant-on-the-item.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A resolution carries no grant of its own: allowed is the host's decision on the item."
+    },
+    {
+      "id": "granted-interval-changed",
+      "path": "invalid/resolution/granted-interval-changed.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "The host grants a different interval than the one asked."
+    },
+    {
+      "id": "granted-validity-above-requested",
+      "path": "invalid/resolution/granted-validity-above-requested.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "The host grants more than the profile asked."
+    },
+    {
+      "id": "granted-validity-below-interval",
+      "path": "invalid/resolution/granted-validity-below-interval.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "A grant whose validity is under its interval: the evidence would expire before the next application."
+    },
+    {
+      "id": "item-id-twice",
+      "path": "invalid/resolution/item-id-twice.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q9"
+      ],
+      "note": "An id appears once."
+    },
+    {
+      "id": "items-out-of-order",
+      "path": "invalid/resolution/items-out-of-order.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q9"
+      ],
+      "note": "Items are in byte order of id."
+    },
+    {
+      "id": "lowered-without-clamped",
+      "path": "invalid/resolution/lowered-without-clamped.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q6"
+      ],
+      "note": "A validity that was lowered says CLAMPED."
+    },
+    {
+      "id": "no-profile-with-items",
+      "path": "invalid/resolution/no-profile-with-items.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q8"
+      ],
+      "note": "A resolution without a profile has no items."
+    },
+    {
+      "id": "no-profile-without-reason",
+      "path": "invalid/resolution/no-profile-without-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q8"
+      ],
+      "note": "A resolution without a profile says why."
+    },
+    {
+      "id": "other-task-allowed",
+      "path": "invalid/resolution/other-task-allowed.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q10"
+      ],
+      "note": "A request for the task c99 from a subject in c15, and the host allowed it. A profile never widens what its consumer may see."
+    },
+    {
+      "id": "other-workspace-allowed",
+      "path": "invalid/resolution/other-workspace-allowed.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q10"
+      ],
+      "note": "A request for another workspace that was allowed."
+    },
+    {
+      "id": "other-workspace-with-the-task-reason",
+      "path": "invalid/resolution/other-workspace-with-the-task-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q10"
+      ],
+      "note": "Both scopes are other. The workspace is checked first, so the reason is SCOPE_OTHER_WORKSPACE."
+    },
+    {
+      "id": "own-task-refused-as-other",
+      "path": "invalid/resolution/own-task-refused-as-other.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q10"
+      ],
+      "note": "A request for the own task refused as another task. A refusal for scope needs a scope that is not the subject's."
+    },
+    {
+      "id": "profile-with-a-reason",
+      "path": "invalid/resolution/profile-with-a-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q8"
+      ],
+      "note": "A profile that applies has no reason to be missing."
+    },
+    {
+      "id": "stale-before-it-expired",
+      "path": "invalid/resolution/stale-before-it-expired.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "Q7"
+      ],
+      "note": "A signal called stale while it is still inside its validity."
+    },
+    {
+      "id": "unknown-without-reason",
+      "path": "invalid/resolution/unknown-without-reason.json",
+      "valid": false,
+      "format": "resolution",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An unknown observation says why."
+    },
+    {
+      "id": "change-jumps-the-counter",
+      "path": "invalid/event/change-jumps-the-counter.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q11"
+      ],
+      "note": "The event says that it follows 7 and it is the 9th. A follower that holds 7 sees that one was lost and reads again."
+    },
+    {
+      "id": "change-with-an-executor",
+      "path": "invalid/event/change-with-an-executor.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "An event has no property for another party."
+    },
+    {
+      "id": "change-without-changes",
+      "path": "invalid/event/change-without-changes.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A change event holds at least one change."
+    },
+    {
+      "id": "counter-zero",
+      "path": "invalid/event/counter-zero.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The counter starts at 1."
+    },
+    {
+      "id": "event-kind-heartbeat",
+      "path": "invalid/event/event-kind-heartbeat.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A heartbeat is not an event kind: heartbeats stay in the host."
+    },
+    {
+      "id": "event-names-another-consumer",
+      "path": "invalid/event/event-names-another-consumer.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q13"
+      ],
+      "note": "The event names an item that is the executor of another consumer.",
+      "others": [
+        "codex-7f3a9c"
+      ]
+    },
+    {
+      "id": "failure-with-zero-count",
+      "path": "invalid/event/failure-with-zero-count.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A failure is at least one."
+    },
+    {
+      "id": "first-change-chains-to-itself",
+      "path": "invalid/event/first-change-chains-to-itself.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q11"
+      ],
+      "note": "A change follows something: previous_counter is counter minus one."
+    },
+    {
+      "id": "heartbeat-as-a-change",
+      "path": "invalid/event/heartbeat-as-a-change.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q12"
+      ],
+      "note": "A signal that stayed fresh is a heartbeat. Heartbeats are not events: the consumer reads their effect in effective."
+    },
+    {
+      "id": "hint-with-another-reason",
+      "path": "invalid/event/hint-with-another-reason.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A hint is only that something changed. It names nothing."
+    },
+    {
+      "id": "instance-is-not-hex",
+      "path": "invalid/event/instance-is-not-hex.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "The daemon instance is 16 hex digits."
+    },
+    {
+      "id": "resync-with-a-source",
+      "path": "invalid/event/resync-with-a-source.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A resync has no source: it is the whole resolution."
+    },
+    {
+      "id": "resync-without-snapshot",
+      "path": "invalid/event/resync-without-snapshot.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A resync carries the resolution."
+    },
+    {
+      "id": "snapshot-of-another-task",
+      "path": "invalid/event/snapshot-of-another-task.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q10"
+      ],
+      "note": "The resolution inside a resync follows the same rules: it allowed a request for another task."
+    },
+    {
+      "id": "state-to-stopped",
+      "path": "invalid/event/state-to-stopped.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "SCHEMA"
+      ],
+      "note": "A signal moves between fresh, stale and unknown. There is no state for stopped."
+    },
+    {
+      "id": "stopped-does-not-chain",
+      "path": "invalid/event/stopped-does-not-chain.json",
+      "valid": false,
+      "format": "event",
+      "rules": [
+        "Q11"
+      ],
+      "note": "The end of the stream chains like a change."
+    },
+    {
+      "id": "perspective-denied-item-observed",
+      "path": "invalid/perspective/perspective-denied-item-observed.json",
+      "valid": false,
+      "format": "perspective",
+      "rules": [
+        "Q6"
+      ],
+      "note": "An item the host refused and a fresh observation for it, inside a perspective."
+    },
+    {
+      "id": "perspective-perception-of-another-task",
+      "path": "invalid/perspective/perspective-perception-of-another-task.json",
+      "valid": false,
+      "format": "perspective",
+      "rules": [
+        "Q10"
+      ],
+      "note": "The resolution describes another task than the situation of the same document."
+    }
+  ]
+}

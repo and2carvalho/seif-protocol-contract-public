@@ -1,0 +1,30 @@
+{
+  "protocol": "SEIF-CONTEXT-POLICY-v1",
+  "profile": "workspace",
+  "verbs": {
+    "unblock": {
+      "expand": true,
+      "layer_limits": {
+        "memory": 5
+      },
+      "min_relevance": 0.2,
+      "budget": 1000,
+      "max_age_seconds": 3600,
+      "required_layers": [
+        "invariant"
+      ]
+    },
+    "other": {
+      "expand": true,
+      "layer_limits": {
+        "memory": 5
+      },
+      "min_relevance": 0.2,
+      "budget": 1000,
+      "max_age_seconds": 3600,
+      "required_layers": [
+        "invariant"
+      ]
+    }
+  }
+}

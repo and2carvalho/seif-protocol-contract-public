@@ -1,0 +1,28 @@
+{
+  "id": "078-member-control-v1",
+  "status": "candidate",
+  "contracts": [
+    "seif.member-control.v1"
+  ],
+  "schemas": [
+    "seif-protocol/spec/core/schemas/seif.member-control.v1.schema.json"
+  ],
+  "valid": [
+    "valid/paused-with-owner-receipt.json",
+    "valid/active-with-owner-receipt.json",
+    "valid/throttled-with-owner-receipt.json"
+  ],
+  "invalid": [
+    "invalid/denied-operation.json",
+    "invalid/pending-operation.json",
+    "invalid/effect-not-applied.json",
+    "invalid/receipt-unconfirmed.json",
+    "invalid/wrong-operation-target.json",
+    "invalid/member-reference-mismatch.json",
+    "invalid/large-input-200kb.json"
+  ],
+  "fixtures": [
+    "seif-protocol-contract/corpus/077-composition-v1/valid/composition.json"
+  ],
+  "outside_conformance_baseline": true
+}

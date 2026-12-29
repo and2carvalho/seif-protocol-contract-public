@@ -1,0 +1,96 @@
+{
+  "schema": "seif.package.v1",
+  "id": "demo.editor",
+  "version": "1.0.0",
+  "digest": "sha256:dc851018e983a6161344060f679361d0e165fcc28fc687cd4099fd1c166bd362",
+  "origin": {
+    "source": {
+      "schema": "seif.object-ref.v1",
+      "kind": "package-source",
+      "id": "demo-catalog",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "license": "MIT"
+  },
+  "dependencies": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "package",
+      "id": "demo.foundation",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "requirements": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "runtime",
+      "id": "seifrt",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      },
+      "version": "1.0.0",
+      "digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "capabilities_requested": [
+    {
+      "schema": "seif.object-ref.v1",
+      "kind": "capability",
+      "id": "workspace.read",
+      "scope": {
+        "kind": "project",
+        "id": "demo"
+      }
+    }
+  ],
+  "content": [
+    {
+      "ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "package-content",
+        "id": "demo.widget.bundle",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        }
+      },
+      "media_type": "application/octet-stream",
+      "digest": "sha256:e610aa4d3ef33426c6e6be4161cc92934b690c51ea7022a08c6092adfa77ad5a",
+      "size_bytes": 128
+    }
+  ],
+  "composition_points": [
+    {
+      "id": "main-view",
+      "kind": "visual-source",
+      "ref": {
+        "schema": "seif.object-ref.v1",
+        "kind": "composition-point",
+        "id": "view.source",
+        "scope": {
+          "kind": "project",
+          "id": "demo"
+        }
+      },
+      "cardinality": "one"
+    }
+  ],
+  "scope": {
+    "kind": "project",
+    "id": "demo"
+  },
+  "provides": [
+    "player"
+  ]
+}

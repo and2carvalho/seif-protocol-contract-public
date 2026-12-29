@@ -1,0 +1,32 @@
+{
+  "name": "051-observation-evidence-v1-profile",
+  "description": "Slot 9 (P2-B): observation-evidence/v1 profile carried in SEIF-EVIDENCE-v1 metadata.observation. Produced by seif-cli@465cf3b (Go) as cross-implementation baseline vector. Canonical hash must match Python engine for same inputs. The metadata.observation object is JCS-canonicalized as part of the outer metadata object in the hash formula.",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "conformance_run:go_sign:p2b_vector_001",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "observation": {
+        "observation_type": "conformance_run",
+        "observed_at": "2026-08-24T00:00:00Z",
+        "profile": "observation-evidence/v1",
+        "sourceRevision": "465cf3b"
+      }
+    },
+    "workspace_id": "ws_p2b_obs_001"
+  },
+  "expected": {
+    "canonical_hash": "7fc864dc5976985545e267edc31bc6e2cfe8d1e2facf9c27d18da903fc29bb18",
+    "signature": "85b6fe1b9d769b8fc64c00bdf16044711dd263f0ec4e3d7b6e2980aa9cd62e50003aea92f5e8c4c7046e4ca552ab58ff817c64353d6b8525d2b6ab73a89fb10c",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "produced_by": {
+    "implementation": "seif-cli",
+    "revision": "465cf3b",
+    "language": "Go",
+    "note": "P2-B cross-implementation baseline; Python engine must produce the same canonical_hash for identical inputs (SEIF-EVIDENCE-v1 formula is deterministic over named fields + JCS metadata)"
+  }
+}

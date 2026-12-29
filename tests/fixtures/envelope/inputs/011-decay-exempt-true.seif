@@ -1,0 +1,7 @@
+---
+protocol: SEIF-DECISION-v1
+classification: INTERNAL
+decay_exempt: true
+instruction: "Decision module exempt from decay."
+---
+{"decided_at":"2026-05-23"}

@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/seed.schema.json",
+  "title": "SEIF-SEED-v3",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-SEED-v3"
+            },
+            "consumed": {
+              "type": "boolean",
+              "default": false
+            },
+            "consumed_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "generated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "primed",
+                "consumed"
+              ]
+            }
+          }
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "seed_id",
+            "session_target"
+          ],
+          "properties": {
+            "seed_id": {
+              "type": "string"
+            },
+            "generator": {
+              "type": "string"
+            },
+            "session_target": {
+              "type": "integer"
+            },
+            "parent_session": {
+              "type": "integer"
+            },
+            "parent_cycle_module": {
+              "type": "string"
+            },
+            "session_summary": {
+              "type": "string",
+              "description": "Handoff payload (amendable)."
+            },
+            "primary_anchor": {
+              "type": "string"
+            },
+            "expected_actions": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "what_NOT_to_do": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "_amendments": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              },
+              "description": "Append-only via `seif gov amend`."
+            }
+          }
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "application/json",
+  "x-frontmatter": {
+    "protocol": "SEIF-SEED-v3",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction"
+    ],
+    "status": {
+      "authoritative": true,
+      "enum": [
+        "primed",
+        "consumed"
+      ]
+    },
+    "extra": {
+      "consumed": {
+        "type": "boolean",
+        "default": false
+      },
+      "consumed_at": {
+        "type": "string",
+        "format": "date-time"
+      },
+      "generated_at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  },
+  "x-body": {
+    "type": "object",
+    "required": [
+      "seed_id",
+      "session_target"
+    ],
+    "properties": {
+      "seed_id": {
+        "type": "string"
+      },
+      "generator": {
+        "type": "string"
+      },
+      "session_target": {
+        "type": "integer"
+      },
+      "parent_session": {
+        "type": "integer"
+      },
+      "parent_cycle_module": {
+        "type": "string"
+      },
+      "session_summary": {
+        "type": "string",
+        "description": "Handoff payload (amendable)."
+      },
+      "primary_anchor": {
+        "type": "string"
+      },
+      "expected_actions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "what_NOT_to_do": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "_amendments": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "description": "Append-only via `seif gov amend`."
+      }
+    }
+  }
+}

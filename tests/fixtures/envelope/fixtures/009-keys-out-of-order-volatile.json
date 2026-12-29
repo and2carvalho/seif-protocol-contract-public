@@ -1,0 +1,9 @@
+{
+  "name": "009-keys-out-of-order-volatile",
+  "description": "Frontmatter keys written out of canonical order; volatile fields present (must not affect fingerprint)",
+  "input_file": "009-keys-out-of-order-volatile.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "1f604ded8336111b7ec78a3df0332be5a7f053b3f1bcbd1816019da7c71de4c8"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "resource": {
+    "kind": "session",
+    "id": "session-1"
+  },
+  "action": "read.context-entry.body",
+  "classification": "INTERNAL",
+  "evaluated_at": "2026-12-05T16:00:00Z",
+  "resource_owner": null,
+  "authority_available": true,
+  "grant_state": "absent",
+  "grant": null,
+  "expected": {
+    "outcome": "allowed",
+    "internal_reason": "OWN_SESSION"
+  },
+  "requester": {
+    "kind": "seif-session",
+    "id": "session-1",
+    "issuer": "session-registry"
+  },
+  "registry_target": {
+    "kind": "seif-session",
+    "id": "session-1",
+    "issuer": "session-registry"
+  }
+}

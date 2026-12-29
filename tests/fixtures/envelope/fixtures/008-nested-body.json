@@ -1,0 +1,9 @@
+{
+  "name": "008-nested-body",
+  "description": "Deeply nested JSON body objects and arrays",
+  "input_file": "008-nested-body.seif",
+  "expected": {
+    "scope": "SCOPE_V3",
+    "canonical_hash": "1ad27d9b9130b43377694571f49f178a14c77e241fe71b25468e0ed07941814e"
+  }
+}

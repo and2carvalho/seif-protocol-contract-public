@@ -1,0 +1,43 @@
+{
+  "id": "077-composition-v1",
+  "status": "candidate",
+  "contracts": [
+    "seif.composition.v1",
+    "seif.composition-lifecycle.v1"
+  ],
+  "schemas": [
+    "seif-protocol/spec/core/schemas/seif.composition.v1.schema.json",
+    "seif-protocol/spec/core/schemas/seif.composition-lifecycle.v1.schema.json"
+  ],
+  "valid": [
+    "valid/composition.json",
+    "valid/lifecycle-desired.json",
+    "valid/lifecycle-closure-resolved.json",
+    "valid/lifecycle-planned.json",
+    "valid/lifecycle-authorization-required.json",
+    "valid/lifecycle-materializing.json",
+    "valid/lifecycle-verifying.json",
+    "valid/lifecycle-observed.json",
+    "valid/lifecycle-drifted.json",
+    "valid/lifecycle-rollback-required.json",
+    "valid/lifecycle-rolling-back.json",
+    "valid/lifecycle-rolled-back.json",
+    "valid/same-package-point-distinct-targets.json"
+  ],
+  "invalid": [
+    "invalid/duplicate-member.json",
+    "invalid/composition-digest-mismatch.json",
+    "invalid/skipped-state.json",
+    "invalid/materializing-without-operations.json",
+    "invalid/observed-without-observation.json",
+    "invalid/rollback-target-missing.json",
+    "invalid/operation-ref-wrong-kind.json",
+    "invalid/duplicate-closure-member.json",
+    "invalid/unsorted-distinct-targets.json"
+  ],
+  "fixtures": [
+    "seif-protocol-contract/corpus/071-build-capability-profile/fixtures/composition-lock.json",
+    "seif-protocol-contract/corpus/076-package-v1/valid/package.json"
+  ],
+  "outside_conformance_baseline": true
+}

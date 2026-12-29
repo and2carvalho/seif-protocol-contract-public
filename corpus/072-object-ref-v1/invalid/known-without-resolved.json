@@ -1,0 +1,10 @@
+{
+  "schema": "seif.object-resolution.v1",
+  "ref": {
+    "schema": "seif.object-ref.v1",
+    "kind": "resource",
+    "id": "asset.fixture-1",
+    "scope": {"kind": "project", "id": "project:fixture"}
+  },
+  "status": "known"
+}

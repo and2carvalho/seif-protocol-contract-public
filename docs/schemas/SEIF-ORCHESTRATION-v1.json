@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schemas/SEIF-ORCHESTRATION-v1.json",
+  "title": "SEIF-ORCHESTRATION-v1",
+  "description": "Intra-workspace hybrid sync topology at umbrella root. SEIF-LINK exports/peers v1 (E5/D3).",
+  "type": "object",
+  "required": ["protocol", "sync"],
+  "$defs": {
+    "Export": {
+      "type": "object",
+      "description": "A named surface this workspace publishes to peers.",
+      "required": ["name", "kind", "classification_ceiling", "via"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "description": "Stable export id, referenced by peers' imports[].from" },
+        "kind": { "enum": ["sovereign_path", "circuit_channel", "engine_workspace"] },
+        "paths": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Glob prefixes under .seif/ (share_allowlist must allow). Required when kind=sovereign_path."
+        },
+        "channel": { "type": "string", "description": "e.g. bus/handoff. Required when kind=circuit_channel." },
+        "classification_ceiling": {
+          "enum": ["PUBLIC", "INTERNAL", "CONFIDENTIAL"],
+          "description": "Max classification permitted to cross the boundary. Enforced engine-side, fail-closed (memo D3)."
+        },
+        "via": { "enum": ["engine", "hub"], "description": "Artifact plane (engine) or Signal plane (hub)." }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "sovereign_path" } }, "required": ["kind"] },
+          "then": { "required": ["paths"] }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "circuit_channel" } }, "required": ["kind"] },
+          "then": { "required": ["channel"] }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "ImportBinding": {
+      "type": "object",
+      "description": "One binding within a peer: what to consume and where it lands.",
+      "required": ["from"],
+      "properties": {
+        "from": { "type": "string", "minLength": 1, "description": "Export name on the peer (or a local export for re-export)." },
+        "mount_as": { "type": "string", "description": "Local read-only mount prefix, e.g. memory/imported/<peer>. Required for sovereign_path imports." },
+        "subscribe": { "type": "boolean", "description": "circuit_channel: drain the peer channel into the local inbox (Signal plane; v1 phased)." }
+      },
+      "additionalProperties": false
+    },
+    "Peer": {
+      "type": "object",
+      "description": "A remote workspace this workspace imports from.",
+      "required": ["workspace_id", "trust", "imports"],
+      "properties": {
+        "workspace_id": { "type": "string", "minLength": 1, "description": "Remote engine workspace id." },
+        "workspace_root_ref": { "type": "string", "description": "Optional registry or file URI for discovery." },
+        "trust": { "enum": ["owner_ratified"], "description": "Required for any import; the owner-consent anchor (memo D4)." },
+        "imports": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ImportBinding" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "protocol": { "type": "string", "const": "SEIF-ORCHESTRATION-v1" },
+    "_doc": { "type": "string" },
+    "sync": {
+      "type": "object",
+      "required": ["primary"],
+      "properties": {
+        "primary": { "type": "string", "enum": ["engine", "hub", "hybrid"] },
+        "engine": {
+          "type": "object",
+          "properties": {
+            "url": { "type": "string" },
+            "workspace_id": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "hub": {
+          "type": "object",
+          "properties": {
+            "self": { "type": "string" },
+            "hubs": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "enum": ["writer", "observer-pull", "edge"] }
+    },
+    "quiesce_policy": { "type": "string" },
+    "exports": { "type": "array", "items": { "$ref": "#/$defs/Export" } },
+    "peers": { "type": "array", "items": { "$ref": "#/$defs/Peer" } }
+  },
+  "additionalProperties": false
+}

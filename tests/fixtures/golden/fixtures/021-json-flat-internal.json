@@ -1,0 +1,21 @@
+{
+  "description": "Slot 6: flat JSON object as content, internal",
+  "evidence": {
+    "classification": "INTERNAL",
+    "content": "{\"a\": 1, \"b\": \"two\", \"c\": [1, 2, 3]}",
+    "content_encoding": "utf-8",
+    "content_type": "application/json",
+    "kind": "evidence_frame",
+    "metadata": {
+      "schema": "test-v1"
+    },
+    "workspace_id": "ws_test_fixture_021"
+  },
+  "expected": {
+    "canonical_hash": "17adc3bfdcb780b7ba8977c6e30b1b265c5ec7da8cbb0924c993891066622242",
+    "signature": "c8d49cf38e124a696c9c1eed1c4a9d3e68ed7051adcdabec0be5bf8bb9879efe5a6916bc7a177f1bdf761e30048f3853fec16d6418216a231bb8bb9c2ce4220b",
+    "signature_public_key": "KeWDOpFaZCmk46eUhHXDOO9Dbrgr6JyS8FlwRAPbnVU=",
+    "signature_secret_key": "paWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaUp5YM6kVpkKaTjp5SEdcM470NuuCvonJLwWXBEA9udVQ=="
+  },
+  "name": "021-json-flat-internal"
+}

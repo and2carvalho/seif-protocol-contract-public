@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seifprotocol.com/schema/types/memory.schema.json",
+  "title": "SEIF-MEMORY-v1",
+  "allOf": [
+    {
+      "$ref": "../envelope.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "frontmatter": {
+          "type": "object",
+          "required": [
+            "protocol",
+            "classification",
+            "instruction",
+            "name",
+            "metadata"
+          ],
+          "properties": {
+            "protocol": {
+              "const": "SEIF-MEMORY-v1"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]+$"
+            },
+            "description": {
+              "type": "string",
+              "description": "MEMORY.md pointer hook."
+            },
+            "metadata": {
+              "type": "object",
+              "required": [
+                "type"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "feedback",
+                    "user",
+                    "project",
+                    "protocol",
+                    "science",
+                    "session",
+                    "reference"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "body": {
+          "type": "string",
+          "description": "Markdown with canonical sections: ## Rule / ## Why / ## How to apply, with Related [[slug]] wiki-links canonicalized at the end of How.",
+          "x-canonical-sections": [
+            "Rule",
+            "Why",
+            "How to apply"
+          ],
+          "x-related-format": "[[slug]] wiki-links; each slug matches ^[a-z0-9_-]+$"
+        }
+      }
+    }
+  ],
+  "x-body-encoding": "text/markdown",
+  "x-frontmatter": {
+    "protocol": "SEIF-MEMORY-v1",
+    "required": [
+      "protocol",
+      "classification",
+      "instruction",
+      "name",
+      "metadata"
+    ],
+    "extra": {
+      "name": {
+        "type": "string",
+        "pattern": "^[a-z0-9_-]+$"
+      },
+      "description": {
+        "type": "string",
+        "description": "MEMORY.md pointer hook."
+      },
+      "metadata": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "feedback",
+              "user",
+              "project",
+              "protocol",
+              "science",
+              "session",
+              "reference"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "x-body": {
+    "type": "string",
+    "description": "Markdown with canonical sections: ## Rule / ## Why / ## How to apply, with Related [[slug]] wiki-links canonicalized at the end of How.",
+    "x-canonical-sections": [
+      "Rule",
+      "Why",
+      "How to apply"
+    ],
+    "x-related-format": "[[slug]] wiki-links; each slug matches ^[a-z0-9_-]+$"
+  }
+}

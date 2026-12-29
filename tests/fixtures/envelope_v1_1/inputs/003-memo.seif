@@ -1,0 +1,14 @@
+---
+protocol: SEIF-MEMO-v1
+content_type: text/markdown
+classification: INTERNAL
+instruction: Golden v1.1 design memo.
+status: RATIFIED
+memo_id: DESIGN-MEMO-2026-07-20-golden
+as_of: 2026-07-20
+constrained_by: ["INV-ENVELOPE-V1"]
+depends_on: ["DESIGN-MEMO-2026-07-19-schema"]
+---
+# Unified envelope
+
+The memo body remains human-authored markdown.

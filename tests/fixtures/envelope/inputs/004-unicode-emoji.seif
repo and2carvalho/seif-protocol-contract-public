@@ -1,0 +1,6 @@
+---
+protocol: SEIF-MODULE-v2
+classification: PUBLIC
+instruction: "Fixture with emoji 🎯🔒 in instruction."
+---
+{"emoji_key":"🎯","note":"Status: ✅ done, pending 🚀"}
